@@ -1,0 +1,62 @@
+DEER HUNTER II HD
+=================
+
+A mod for Deer Hunter II: The Hunt Continues (1998), for Windows 10 and 11.
+
+You need your own Deer Hunter II CD, or a copy of it (an .iso, .bin or .cue
+disc image file). None of the original game's files are in this download.
+
+
+INSTALL
+-------
+
+1. Unzip this download (right-click it, "Extract All...").
+
+2. Do ONE of these:
+   - Put the Deer Hunter II CD in the drive, then double-click
+     "Install Deer Hunter II HD".
+   - Or drag your disc image file (.iso, .bin or .cue) onto
+     "Install Deer Hunter II HD" and let go.
+   - Or double-click "Install Deer Hunter II HD" and pick the disc image
+     (or "Deer Hunter 2.exe") in the window that opens.
+
+   If Windows says "Windows protected your PC", click "More info", then
+   "Run anyway". The mod isn't signed, because a certificate costs money.
+
+3. When it says it's done, click Yes to play.
+
+From then on, start the game with the "Deer Hunter II HD" icon on your
+desktop or in the Start menu.
+
+It needs about 900 MB of disk space, and a graphics card with Vulkan or
+DirectX 12.
+
+
+WHILE PLAYING
+-------------
+
+F1               The keys
+Esc              Pause, or end the hunt
+F11              Full screen on or off
+Settings page    Graphics quality, controls, and "Play the Original"
+
+All keys, the controller and the cheat codes are in "Read me.txt" in the
+game's folder.
+
+
+UPDATE
+------
+
+Install the new version the same way. Your hunters, trophies and settings
+are kept, and you don't need the CD again.
+
+
+UNINSTALL
+---------
+
+Delete the "Deer Hunter II HD" folder in your user folder
+(C:\Users\<your name>\Deer Hunter II HD) and the "Deer Hunter II HD" icons.
+
+
+This is an unofficial fan project. It is not made, endorsed or supported by
+the makers or owners of Deer Hunter.

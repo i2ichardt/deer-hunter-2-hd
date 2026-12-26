@@ -1,0 +1,123 @@
+DEER HUNTER II HD
+=================
+
+A mod for the 1998 hunting game Deer Hunter II, for Windows 10 and 11, with new graphics, sounds,
+controls and places to hunt. It needs your own copy of the original, which the installer has put
+into the folder "Original game".
+
+
+START
+-----
+
+Double-click the "Deer Hunter II HD" icon on the desktop, or "Deer Hunter II" in this folder.
+
+The game needs a graphics card with Vulkan or DirectX 12. If it runs slowly, choose a lower
+"Graphics quality" on the Settings page.
+
+
+CONTROLS
+--------
+
+You can change them in the game: Settings, then Controls.
+
+Mouse               Look around
+W A S D             Walk (the arrow keys work too)
+Shift               Run, or hold your breath while aiming
+Space               Jump. Deer hear you land
+C, or hold Ctrl     Crouch
+Right button        Raise the weapon and aim
+Left button         Shoot
+Mouse wheel         Zoom the scope or the binoculars
+R                   Reload
+B                   Binoculars, if you packed them
+1 to 6              Use what you packed in the lodge
+M                   Map. A click on it sets a mark
+G                   Mark the place where you are, if you packed the GPS
+Q                   Say what is in view
+E                   Tag a deer that is down
+F11                 Full screen
+F12                 Save a picture
+Esc                 Pause, or end the hunt
+
+
+GAME CONTROLLER
+---------------
+
+Plug it in and use it: the names on the screen change to its buttons. These are the names on an Xbox
+controller. You can change the buttons on the Controls page, too.
+
+Left stick          Walk, faster the further you push it
+Right stick         Look around
+Press left stick    Run, or hold your breath while aiming
+Press right stick   Say what is in view
+LT, RT              Aim, shoot
+A, B, X, Y          Jump, crouch, reload, binoculars
+LB                  Tag a deer that is down
+RB, D-pad sideways  Use what you packed second, third and fourth
+D-pad up, down      Zoom
+View                Map
+Start               Pause
+
+In the menus the left stick moves the pointer, the D-pad goes from button to button, A clicks and
+B goes back.
+
+
+THE ORIGINAL VERSION
+--------------------
+
+You can also play with the pictures, sounds and maps of 1998: choose "Play the Original" on the
+Settings page. "Play the new version" in the lower left corner of its main menu leads back.
+
+That comes from your copy of the game in the folder "Original game". Don't delete it: without it
+the mod asks for the original game when it starts.
+
+The keys there are the usual ones from above, and can't be changed. F1 shows them. There is no
+jumping in the original version.
+
+
+CHEAT CODES
+-----------
+
+Press Enter during a hunt, type a code and press Enter again. Trophies and hits of that hunt don't
+count. The ones with a star last until you type them again.
+
+DH2SNOW, DH2RAIN       It snows or rains for a while
+DH2LIGHT, DH2THUNDER   Lightning, thunder. They need rain
+DH2WEATHERSTOP         The weather clears
+DH2BLIZZARD *          Rain or snow comes and goes every minute
+DH2SWIG *              Your aim doesn't sway
+DH2SHOWSIGHTS *        Shows how far your aim is off
+DH2MAGICBULLET *       Shots fly straight, without drop, wind or spread
+DH2BANDOLIER *         Shots don't use up rounds
+DH2BADDREAM *          Shots crawl
+DH2DEADEYE *           The view flies along with your shot
+DH2FLASH *             You are ten times as fast
+DH2SUPAFLASH *         You are fifty times as fast
+DH2SHOEDEAL *          Running doesn't tire you
+DH2WRIGHT *            You fly where you look
+DH2FREESPACE *         Trees and walls let you through
+DH2CADDYSHACK *        You can leave the area
+DH2SHOOT               Puts you beside the nearest deer
+DH2CIRCLE *            You circle the nearest deer by looking around
+DH2TRACKER *           All deer are on the maps
+DH2SUPATRACKER *       All tracks, droppings and scrapes are on the maps
+DH2HONEY *             Every call and scent draws deer
+DH2DOOLITTLE *         Deer aren't afraid of you
+DH2DEERZILLA *         Deer are four times as large
+DH2FRIDAY13 *          Deer bleed much more
+
+
+YOUR HUNTERS
+------------
+
+Hunters and trophies are saved in "Hunter.cfg" in this folder, and your settings in
+"Settings.txt". Installing a newer version keeps both.
+
+If the game stops by itself, please send "Crash report.txt" from this folder with your report.
+
+To remove the mod, delete this folder and the two "Deer Hunter II HD" icons, on the desktop and in
+the Start menu. Nothing is installed anywhere else.
+
+
+This is an unofficial fan project. It is not made, endorsed or supported by the makers or owners of
+Deer Hunter.

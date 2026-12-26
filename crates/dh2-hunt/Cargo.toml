@@ -1,0 +1,24 @@
+[package]
+name = "dh2-hunt"
+description = "Deer Hunter II: the menus, the maps with modern graphics, and the deer, in one game"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+bytemuck = { version = "1", features = ["derive"] }
+dh2-formats = { path = "../dh2-formats" }
+dh2-game = { path = "../dh2-game" }
+dh2-menu = { path = "../dh2-menu" }
+dh2-preview = { path = "../dh2-preview" }
+dh2-sound = { path = "../dh2-sound" }
+fontdue = "0.9"
+gilrs = "0.11"
+rfd = "0.15"
+glam = { version = "0.32", features = ["bytemuck"] }
+png = "0.17"
+pollster = "0.4"
+wgpu = { version = "30", default-features = false, features = ["std", "wgsl", "vulkan", "dx12"] }
+winit = "0.30"
+
+[build-dependencies]
+winresource = "0.1"

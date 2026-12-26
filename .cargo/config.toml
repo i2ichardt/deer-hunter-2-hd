@@ -1,0 +1,3 @@
+# The game is a 32-bit (x86) program, so everything that runs inside it builds for 32-bit Windows.
+[build]
+target = "i686-pc-windows-msvc"

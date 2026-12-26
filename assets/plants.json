@@ -1,0 +1,1148 @@
+{
+ "Plant-Bare_Alder--5-0": {
+  "bark": [
+   0.2349,
+   0.2047,
+   0.1768
+  ],
+  "cards": "twigs_alder",
+  "feet": 35.0,
+  "form": "bare",
+  "girth": 0.36,
+  "spread": 0.7,
+  "stems": 2,
+  "wood": [
+   "bark_mi",
+   1
+  ]
+ },
+ "Plant-Bare_Beech--5-0": {
+  "bark": [
+   0.2349,
+   0.2047,
+   0.1768
+  ],
+  "cards": "twigs_pa",
+  "feet": 45.0,
+  "form": "bare",
+  "girth": 0.52,
+  "spread": 0.85,
+  "wood": [
+   "bark_mi",
+   1
+  ]
+ },
+ "Plant-Bare_Birch--5-0": {
+  "bark": [
+   0.7372,
+   0.6941,
+   0.6253
+  ],
+  "birch": true,
+  "cards": "twigs_pa",
+  "feet": 40.0,
+  "form": "bare",
+  "girth": 0.34,
+  "spread": 0.5,
+  "wood": [
+   "bark_mi",
+   0
+  ]
+ },
+ "Plant-Bare_Bush--5-0": {
+  "cards": "twigs",
+  "feet": 6.5,
+  "form": "shrub",
+  "snowy": "twigs_frost"
+ },
+ "Plant-Bare_Oak--5-0": {
+  "bark": [
+   0.122,
+   0.0915,
+   0.0697
+  ],
+  "cards": "twigs_pa",
+  "feet": 49.0,
+  "form": "bare",
+  "girth": 0.62,
+  "wood": [
+   "bark_mi",
+   2
+  ]
+ },
+ "Plant-Bare_Pole--5-0": {
+  "bark": [
+   0.2349,
+   0.2047,
+   0.1768
+  ],
+  "cards": "twigs_pa",
+  "feet": 23.0,
+  "form": "bare",
+  "girth": 0.15,
+  "spread": 0.6,
+  "wood": [
+   "bark_mi",
+   1
+  ]
+ },
+ "Plant-Bay_Young--5-0": {
+  "cards": "oak_live",
+  "clear": 0.08,
+  "droop": 0.12,
+  "feet": 24.0,
+  "form": "open",
+  "girth": 0.09,
+  "lean": 0.1,
+  "long": 3.8,
+  "soft": true,
+  "wet": [
+   0.5,
+   99
+  ],
+  "wide": 0.36,
+  "wood": [
+   "bark_la",
+   2
+  ]
+ },
+ "Plant-Beech_Holding--5-0": {
+  "cards": "beech_tan",
+  "clear": 0.1,
+  "droop": 0.05,
+  "feet": 25.0,
+  "form": "open",
+  "girth": 0.32,
+  "lean": 0.07,
+  "long": 5.6,
+  "wide": 0.4,
+  "wood": [
+   "bark_mi",
+   1
+  ]
+ },
+ "Plant-Beech_Young--5-0": {
+  "cards": "beech_tan",
+  "clear": 0.12,
+  "droop": 0.04,
+  "feet": 13.5,
+  "form": "open",
+  "girth": 0.1,
+  "lean": 0.08,
+  "long": 4.2,
+  "soft": true,
+  "wide": 0.36,
+  "wood": [
+   "bark_mi",
+   1
+  ]
+ },
+ "Plant-Birch--5-0": {
+  "bark": [
+   0.7372,
+   0.6941,
+   0.6253
+  ],
+  "birch": true,
+  "cards": "oval",
+  "feet": 45.0,
+  "form": "leafy",
+  "full": 0.8,
+  "tint": [
+   0.88,
+   0.72,
+   0.32
+  ]
+ },
+ "Plant-Birch_Clump--5-0": {
+  "birch": true,
+  "cards": "birch_gold",
+  "clear": 0.28,
+  "droop": 0.35,
+  "feet": 54.0,
+  "form": "open",
+  "girth": 0.42,
+  "lean": 0.2,
+  "long": 7.4,
+  "stems": 3,
+  "wide": 0.24,
+  "wood": [
+   "bark_mi",
+   0
+  ]
+ },
+ "Plant-Birch_White--5-0": {
+  "birch": true,
+  "cards": "birch_gold",
+  "clear": 0.26,
+  "droop": 0.35,
+  "feet": 55.0,
+  "form": "open",
+  "girth": 0.42,
+  "lean": 0.16,
+  "long": 7.4,
+  "wide": 0.22,
+  "wood": [
+   "bark_mi",
+   0
+  ]
+ },
+ "Plant-Branch_Fallen--5-0": {
+  "cards": "pine_long",
+  "feet": 8.2,
+  "form": "log",
+  "girth": 0.15,
+  "soft": true,
+  "wood": [
+   "bark_ga",
+   3
+  ]
+ },
+ "Plant-Branch_Oak--5-0": {
+  "cards": "twigs_pa",
+  "feet": 10.5,
+  "form": "log",
+  "girth": 0.16,
+  "soft": true,
+  "wood": [
+   "bark_mi",
+   2
+  ]
+ },
+ "Plant-Brush_Guajillo--5-0": {
+  "cards": "mesquite",
+  "clear": 0.05,
+  "droop": 0.05,
+  "feet": 12.0,
+  "form": "thorn",
+  "girth": 0.08,
+  "long": 2.4,
+  "soft": true,
+  "stems": 8,
+  "tint": [
+   0.8,
+   0.95,
+   0.8
+  ],
+  "wide": 0.62,
+  "wood": [
+   "bark_tx",
+   1
+  ]
+ },
+ "Plant-Brush_Thorn--5-0": {
+  "cards": "scrub",
+  "clear": 0.05,
+  "droop": 0.02,
+  "feet": 12.5,
+  "form": "thorn",
+  "girth": 0.09,
+  "long": 2.9,
+  "soft": true,
+  "stems": 7,
+  "wide": 0.6,
+  "wood": [
+   "bark_tx",
+   3
+  ]
+ },
+ "Plant-Bush_Brown--5-0": {
+  "cards": "low_pa_more",
+  "feet": 3.85,
+  "form": "shrub"
+ },
+ "Plant-Cedar_Old--5-0": {
+  "cards": "cedar",
+  "clear": 0.22,
+  "feet": 164.0,
+  "form": "rings",
+  "girth": 3.2,
+  "hang": 1.0,
+  "long": 8.5,
+  "snowy": "cedar_snow",
+  "wide": 0.11,
+  "wood": [
+   "bark_mi",
+   1
+  ]
+ },
+ "Plant-Cedar_Red--5-0": {
+  "cards": "cedar",
+  "clear": 0.1,
+  "feet": 102.0,
+  "form": "rings",
+  "girth": 1.1,
+  "hang": 1.0,
+  "long": 7.0,
+  "snowy": "cedar_snow",
+  "wide": 0.155,
+  "wood": [
+   "bark_mi",
+   1
+  ]
+ },
+ "Plant-Cypress_Bald--5-0": {
+  "cards": "cypress_rust",
+  "clear": 0.2,
+  "drape": [
+   "moss_hanging",
+   3.0
+  ],
+  "droop": 0.16,
+  "feet": 150.0,
+  "flare": 1.9,
+  "form": "cypress",
+  "girth": 1.75,
+  "lean": 0.03,
+  "long": 7.0,
+  "wet": [
+   -3.4,
+   1.4
+  ],
+  "wide": 0.27,
+  "wood": [
+   "bark_la",
+   0
+  ]
+ },
+ "Plant-Cypress_Knees--5-0": {
+  "cards": "cypress_rust",
+  "feet": 4.3,
+  "form": "knees",
+  "girth": 0.42,
+  "soft": true,
+  "wet": [
+   -1.5,
+   0.9
+  ],
+  "wood": [
+   "bark_la",
+   0
+  ]
+ },
+ "Plant-Cypress_Pole--5-0": {
+  "cards": "cypress_rust",
+  "clear": 0.22,
+  "drape": [
+   "moss_hanging",
+   1.6
+  ],
+  "droop": 0.16,
+  "feet": 86.0,
+  "flare": 1.9,
+  "form": "cypress",
+  "girth": 0.66,
+  "lean": 0.05,
+  "long": 5.8,
+  "wet": [
+   -2.6,
+   2.4
+  ],
+  "wide": 0.24,
+  "wood": [
+   "bark_la",
+   1
+  ]
+ },
+ "Plant-Cypress_Young--5-0": {
+  "cards": "cypress_rust",
+  "clear": 0.1,
+  "drape": [
+   "moss_hanging",
+   0.0
+  ],
+  "droop": 0.1,
+  "feet": 25.0,
+  "flare": 0.8,
+  "form": "cypress",
+  "girth": 0.16,
+  "lean": 0.06,
+  "long": 3.8,
+  "soft": true,
+  "wet": [
+   -1.0,
+   3.0
+  ],
+  "wide": 0.25,
+  "wood": [
+   "bark_la",
+   1
+  ]
+ },
+ "Plant-Fir_Douglas--5-0": {
+  "cards": "fir",
+  "clear": 0.11,
+  "feet": 118.0,
+  "form": "rings",
+  "girth": 1.0,
+  "hang": 0.8,
+  "long": 7.0,
+  "snowy": "fir_snow",
+  "wide": 0.145,
+  "wood": [
+   "bark_mi",
+   2
+  ]
+ },
+ "Plant-Fir_Old--5-0": {
+  "cards": "fir",
+  "clear": 0.26,
+  "feet": 202.0,
+  "form": "rings",
+  "girth": 2.6,
+  "hang": 0.8,
+  "long": 8.5,
+  "snowy": "fir_snow",
+  "wide": 0.085,
+  "wood": [
+   "bark_mi",
+   2
+  ]
+ },
+ "Plant-Fir_Young--5-0": {
+  "cards": "fir",
+  "clear": 0.04,
+  "feet": 27.0,
+  "form": "rings",
+  "girth": 0.2,
+  "hang": 0.6,
+  "long": 4.6,
+  "snowy": "fir_snow",
+  "wide": 0.25,
+  "wood": [
+   "bark_mi",
+   2
+  ]
+ },
+ "Plant-Hemlock_Old--5-0": {
+  "cards": "western",
+  "clear": 0.26,
+  "drape": [
+   "moss_or",
+   0.3
+  ],
+  "feet": 182.0,
+  "flare": 0.45,
+  "form": "rings",
+  "girth": 2.1,
+  "hang": 1.0,
+  "long": 9.6,
+  "wide": 0.13,
+  "wood": [
+   "bark_or",
+   1
+  ]
+ },
+ "Plant-Hemlock_Pole--5-0": {
+  "cards": "western",
+  "clear": 0.12,
+  "feet": 82.0,
+  "form": "rings",
+  "girth": 0.62,
+  "hang": 0.9,
+  "long": 7.4,
+  "wide": 0.17,
+  "wood": [
+   "bark_or",
+   1
+  ]
+ },
+ "Plant-Hemlock_Young--5-0": {
+  "cards": "western",
+  "clear": 0.04,
+  "feet": 23.0,
+  "form": "rings",
+  "girth": 0.14,
+  "hang": 0.7,
+  "long": 5.2,
+  "soft": true,
+  "wide": 0.27,
+  "wood": [
+   "bark_or",
+   1
+  ]
+ },
+ "Plant-Juniper--5-0": {
+  "cards": "juniper",
+  "clear": 0.04,
+  "droop": 0.0,
+  "feet": 22.0,
+  "form": "thorn",
+  "girth": 0.22,
+  "long": 3.3,
+  "stems": 5,
+  "wide": 0.4,
+  "wood": [
+   "bark_tx",
+   1
+  ]
+ },
+ "Plant-Log_Fallen--5-0": {
+  "cards": "pine_white",
+  "feet": 33.0,
+  "form": "log",
+  "girth": 0.62,
+  "soft": true,
+  "wood": [
+   "bark_mi",
+   2
+  ]
+ },
+ "Plant-Log_Giant--5-0": {
+  "cards": "pine_white",
+  "feet": 62.0,
+  "form": "log",
+  "girth": 1.5,
+  "soft": false,
+  "wood": [
+   "bark_mi",
+   3
+  ]
+ },
+ "Plant-Log_Mossy--5-0": {
+  "cards": "cypress_rust",
+  "feet": 35.0,
+  "form": "log",
+  "girth": 0.72,
+  "soft": true,
+  "wet": [
+   -1.2,
+   99
+  ],
+  "wood": [
+   "bark_la",
+   2
+  ]
+ },
+ "Plant-Log_Nurse--5-0": {
+  "cards": "western",
+  "drape": [
+   "moss_or",
+   1.0
+  ],
+  "feet": 86.0,
+  "form": "log",
+  "girth": 2.3,
+  "stems": 2,
+  "wood": [
+   "bark_or",
+   0
+  ]
+ },
+ "Plant-Maple_Bigleaf--5-0": {
+  "cards": "maple_or",
+  "clear": 0.2,
+  "drape": [
+   "moss_or",
+   0.75
+  ],
+  "droop": 0.1,
+  "feet": 100.0,
+  "flare": 0.5,
+  "form": "sprawl",
+  "girth": 1.7,
+  "long": 7.4,
+  "wide": 0.42,
+  "wood": [
+   "bark_or",
+   3
+  ]
+ },
+ "Plant-Maple_Gold--5-0": {
+  "cards": "maple_gold",
+  "clear": 0.22,
+  "droop": 0.12,
+  "feet": 64.0,
+  "form": "open",
+  "girth": 0.72,
+  "long": 6.2,
+  "wide": 0.29,
+  "wood": [
+   "bark_mi",
+   1
+  ]
+ },
+ "Plant-Maple_Mossy--5-0": {
+  "cards": "maple_or",
+  "clear": 0.26,
+  "droop": 0.12,
+  "feet": 60.0,
+  "form": "open",
+  "girth": 0.5,
+  "lean": 0.3,
+  "long": 6.4,
+  "stems": 2,
+  "wide": 0.34,
+  "wood": [
+   "bark_or",
+   3
+  ]
+ },
+ "Plant-Maple_Pole--5-0": {
+  "cards": "maple_gold",
+  "clear": 0.24,
+  "droop": 0.12,
+  "feet": 38.0,
+  "form": "open",
+  "girth": 0.24,
+  "lean": 0.05,
+  "long": 6.2,
+  "wide": 0.22,
+  "wood": [
+   "bark_mi",
+   1
+  ]
+ },
+ "Plant-Maple_Red--5-0": {
+  "bark": [
+   0.2349,
+   0.2047,
+   0.1768
+  ],
+  "cards": "maple",
+  "feet": 43.0,
+  "form": "leafy",
+  "tint": [
+   0.64,
+   0.25,
+   0.17
+  ]
+ },
+ "Plant-Maple_Sapling--5-0": {
+  "cards": "maple_gold",
+  "clear": 0.14,
+  "droop": 0.12,
+  "feet": 14.0,
+  "form": "open",
+  "girth": 0.085,
+  "lean": 0.08,
+  "long": 4.4,
+  "soft": true,
+  "wide": 0.32,
+  "wood": [
+   "bark_mi",
+   1
+  ]
+ },
+ "Plant-Maple_Scarlet--5-0": {
+  "cards": "maple_red",
+  "clear": 0.18,
+  "droop": 0.12,
+  "feet": 54.0,
+  "form": "open",
+  "girth": 0.58,
+  "long": 6.2,
+  "wide": 0.3,
+  "wood": [
+   "bark_mi",
+   1
+  ]
+ },
+ "Plant-Maple_Sugar--5-0": {
+  "bark": [
+   0.122,
+   0.0915,
+   0.0697
+  ],
+  "cards": "maple",
+  "feet": 51.0,
+  "form": "leafy",
+  "tint": [
+   0.84,
+   0.5,
+   0.2
+  ]
+ },
+ "Plant-Maple_Vine--5-0": {
+  "cards": "vine_or",
+  "clear": 0.12,
+  "droop": 0.12,
+  "feet": 24.0,
+  "form": "open",
+  "girth": 0.13,
+  "lean": 0.42,
+  "long": 4.2,
+  "soft": true,
+  "stems": 4,
+  "wide": 0.42,
+  "wood": [
+   "bark_or",
+   3
+  ]
+ },
+ "Plant-Maple_Young--5-0": {
+  "bark": [
+   0.2349,
+   0.2047,
+   0.1768
+  ],
+  "cards": "maple",
+  "feet": 14.5,
+  "form": "leafy",
+  "tint": [
+   0.88,
+   0.6,
+   0.25
+  ]
+ },
+ "Plant-Mesquite--5-0": {
+  "cards": "mesquite",
+  "clear": 0.2,
+  "droop": 0.3,
+  "feet": 35.0,
+  "form": "thorn",
+  "girth": 0.46,
+  "long": 3.1,
+  "stems": 3,
+  "wide": 0.56,
+  "wood": [
+   "bark_tx",
+   0
+  ]
+ },
+ "Plant-Mesquite_Fallen--5-0": {
+  "cards": "mesquite",
+  "feet": 20.0,
+  "form": "log",
+  "girth": 0.34,
+  "soft": true,
+  "wood": [
+   "bark_tx",
+   3
+  ]
+ },
+ "Plant-Mesquite_Young--5-0": {
+  "cards": "mesquite",
+  "clear": 0.12,
+  "droop": 0.24,
+  "feet": 16.0,
+  "form": "thorn",
+  "girth": 0.15,
+  "long": 3.0,
+  "soft": true,
+  "stems": 5,
+  "wide": 0.52,
+  "wood": [
+   "bark_tx",
+   1
+  ]
+ },
+ "Plant-Oak_Holding--5-0": {
+  "cards": "oak_rust",
+  "clear": 0.2,
+  "droop": 0.12,
+  "feet": 38.0,
+  "form": "open",
+  "girth": 0.4,
+  "lean": 0.05,
+  "long": 6.2,
+  "wide": 0.27,
+  "wood": [
+   "bark_mi",
+   2
+  ]
+ },
+ "Plant-Oak_Live--5-0": {
+  "cards": "oak_live",
+  "clear": 0.17,
+  "drape": [
+   "moss_hanging",
+   1.0
+  ],
+  "feet": 76.0,
+  "flare": 0.55,
+  "form": "sprawl",
+  "girth": 1.9,
+  "long": 4.7,
+  "wet": [
+   1.0,
+   99
+  ],
+  "wide": 0.47,
+  "wood": [
+   "bark_la",
+   2
+  ]
+ },
+ "Plant-Oak_Motte--5-0": {
+  "cards": "oak_tx",
+  "clear": 0.15,
+  "droop": 0.1,
+  "feet": 52.0,
+  "flare": 0.4,
+  "form": "sprawl",
+  "full": 1.6,
+  "girth": 1.15,
+  "long": 4.6,
+  "wide": 0.5,
+  "wood": [
+   "bark_tx",
+   2
+  ]
+ },
+ "Plant-Oak_Red--5-0": {
+  "bark": [
+   0.122,
+   0.0915,
+   0.0697
+  ],
+  "cards": "oak",
+  "feet": 50.0,
+  "form": "leafy",
+  "tint": [
+   0.56,
+   0.35,
+   0.21
+  ]
+ },
+ "Plant-Oak_Rust--5-0": {
+  "cards": "oak_rust",
+  "clear": 0.22,
+  "droop": 0.12,
+  "feet": 64.0,
+  "form": "open",
+  "girth": 0.8,
+  "long": 6.2,
+  "wide": 0.32,
+  "wood": [
+   "bark_mi",
+   2
+  ]
+ },
+ "Plant-Oak_Rusty--5-0": {
+  "bark": [
+   0.122,
+   0.0915,
+   0.0697
+  ],
+  "cards": "oak",
+  "feet": 35.0,
+  "form": "leafy",
+  "full": 0.3,
+  "tint": [
+   0.52,
+   0.42,
+   0.35
+  ]
+ },
+ "Plant-Oak_Scrub--5-0": {
+  "cards": "oak_turkey",
+  "clear": 0.12,
+  "droop": 0.12,
+  "feet": 11.0,
+  "form": "open",
+  "girth": 0.09,
+  "lean": 0.1,
+  "long": 4.2,
+  "soft": true,
+  "spread": 1.7,
+  "wide": 0.34,
+  "wood": [
+   "bark_ga",
+   2
+  ]
+ },
+ "Plant-Oak_Turkey--5-0": {
+  "cards": "oak_turkey",
+  "clear": 0.2,
+  "droop": 0.05,
+  "feet": 39.0,
+  "form": "open",
+  "girth": 0.5,
+  "lean": 0.08,
+  "long": 6.2,
+  "spread": 1.7,
+  "wide": 0.38,
+  "wood": [
+   "bark_ga",
+   2
+  ]
+ },
+ "Plant-Oak_Turkey_Twin--5-0": {
+  "cards": "oak_turkey",
+  "clear": 0.22,
+  "droop": 0.05,
+  "feet": 37.0,
+  "form": "open",
+  "girth": 0.44,
+  "lean": 0.2,
+  "long": 6.2,
+  "spread": 1.7,
+  "stems": 2,
+  "wide": 0.38,
+  "wood": [
+   "bark_ga",
+   2
+  ]
+ },
+ "Plant-Palmetto--5-0": {
+  "cards": "palm_leaf",
+  "feet": 8.0,
+  "form": "palm",
+  "soft": true,
+  "wet": [
+   0.5,
+   99
+  ]
+ },
+ "Plant-Pear--5-0": {
+  "cards": "pear_pads",
+  "feet": 7.8,
+  "form": "pear",
+  "soft": true
+ },
+ "Plant-Pine_Bottlebrush--5-0": {
+  "cards": "pine_bottle",
+  "clear": 0.05,
+  "feet": 10.6,
+  "form": "tall",
+  "girth": 0.1,
+  "lean": 0.06,
+  "long": 2.6,
+  "soft": true,
+  "wide": 0.2,
+  "wood": [
+   "bark_ga",
+   0
+  ]
+ },
+ "Plant-Pine_East--5-0": {
+  "cards": "pine_white",
+  "clear": 0.24,
+  "feet": 86.0,
+  "form": "rings",
+  "girth": 0.85,
+  "long": 5.2,
+  "wide": 0.2,
+  "wood": [
+   "bark_mi",
+   3
+  ]
+ },
+ "Plant-Pine_Fallen--5-0": {
+  "cards": "pine_long",
+  "feet": 42.0,
+  "form": "log",
+  "girth": 0.68,
+  "soft": true,
+  "wood": [
+   "bark_ga",
+   3
+  ]
+ },
+ "Plant-Pine_Longleaf--5-0": {
+  "cards": "pine_long",
+  "clear": 0.52,
+  "feet": 86.0,
+  "form": "tall",
+  "girth": 0.8,
+  "lean": 0.03,
+  "long": 5.6,
+  "wide": 0.225,
+  "wood": [
+   "bark_ga",
+   0
+  ]
+ },
+ "Plant-Pine_Longleaf_Pole--5-0": {
+  "cards": "pine_long",
+  "clear": 0.44,
+  "feet": 49.0,
+  "form": "tall",
+  "girth": 0.42,
+  "lean": 0.05,
+  "long": 5.2,
+  "wide": 0.22,
+  "wood": [
+   "bark_ga",
+   1
+  ]
+ },
+ "Plant-Pine_Sapling--5-0": {
+  "cards": "pine_white",
+  "clear": 0.03,
+  "feet": 12.8,
+  "form": "rings",
+  "girth": 0.11,
+  "long": 5.2,
+  "soft": true,
+  "wide": 0.34,
+  "wood": [
+   "bark_mi",
+   3
+  ]
+ },
+ "Plant-Pine_Stump--5-0": {
+  "cards": "pine_long",
+  "feet": 2.4,
+  "form": "stump",
+  "girth": 0.62,
+  "soft": true,
+  "wood": [
+   "bark_ga",
+   3
+  ]
+ },
+ "Plant-Pine_White--5-0": {
+  "bark": [
+   0.122,
+   0.0915,
+   0.0697
+  ],
+  "cards": "pine",
+  "feet": 62.0,
+  "form": "pine"
+ },
+ "Plant-Spruce_Blue--5-0": {
+  "cards": "fir",
+  "clear": 0.06,
+  "feet": 68.0,
+  "form": "rings",
+  "girth": 0.6,
+  "hang": 0.8,
+  "long": 6.0,
+  "snowy": "fir_snow",
+  "wide": 0.18,
+  "wood": [
+   "bark_mi",
+   2
+  ]
+ },
+ "Plant-Spruce_Hemlock--5-0": {
+  "cards": "hemlock",
+  "clear": 0.13,
+  "feet": 86.0,
+  "form": "rings",
+  "girth": 0.85,
+  "hang": 0.8,
+  "lean": 0.03,
+  "long": 5.6,
+  "snowy": "hemlock_snow",
+  "wide": 0.18,
+  "wood": [
+   "bark_mi",
+   2
+  ]
+ },
+ "Plant-Spruce_Sitka--5-0": {
+  "cards": "sitka",
+  "clear": 0.28,
+  "drape": [
+   "moss_or",
+   0.3
+  ],
+  "feet": 246.0,
+  "flare": 0.55,
+  "form": "rings",
+  "girth": 3.6,
+  "hang": 0.9,
+  "long": 11.0,
+  "wide": 0.115,
+  "wood": [
+   "bark_or",
+   0
+  ]
+ },
+ "Plant-Spruce_Young--5-0": {
+  "cards": "hemlock",
+  "clear": 0.05,
+  "feet": 24.0,
+  "form": "rings",
+  "girth": 0.16,
+  "hang": 0.6,
+  "long": 4.2,
+  "snowy": "hemlock_snow",
+  "wide": 0.29,
+  "wood": [
+   "bark_mi",
+   2
+  ]
+ },
+ "Plant-Stump_Cut--5-0": {
+  "cards": "pine_white",
+  "feet": 2.6,
+  "form": "stump",
+  "girth": 0.8,
+  "soft": true,
+  "wood": [
+   "bark_mi",
+   2
+  ]
+ },
+ "Plant-Stump_Giant--5-0": {
+  "cards": "pine_white",
+  "feet": 5.0,
+  "form": "stump",
+  "girth": 2.3,
+  "soft": false,
+  "wood": [
+   "bark_mi",
+   2
+  ]
+ },
+ "Plant-Stump_Nurse--5-0": {
+  "cards": "western",
+  "feet": 12.0,
+  "form": "stump",
+  "girth": 2.7,
+  "wood": [
+   "bark_or",
+   0
+  ]
+ },
+ "Plant-Sumac_Bush--5-0": {
+  "bark": [
+   0.122,
+   0.0915,
+   0.0697
+  ],
+  "cards": "oval",
+  "feet": 6.5,
+  "form": "leafy",
+  "tint": [
+   0.68,
+   0.26,
+   0.17
+  ]
+ },
+ "Plant-Tupelo--5-0": {
+  "cards": "tupelo_gold",
+  "clear": 0.3,
+  "droop": 0.1,
+  "feet": 104.0,
+  "flare": 1.6,
+  "form": "open",
+  "girth": 0.95,
+  "lean": 0.06,
+  "long": 5.4,
+  "wet": [
+   -2.6,
+   2.2
+  ],
+  "wide": 0.26,
+  "wood": [
+   "bark_la",
+   2
+  ]
+ },
+ "Plant-Tupelo_Young--5-0": {
+  "cards": "tupelo_gold",
+  "clear": 0.12,
+  "droop": 0.12,
+  "feet": 31.0,
+  "form": "open",
+  "girth": 0.1,
+  "lean": 0.1,
+  "long": 4.0,
+  "soft": true,
+  "wet": [
+   0.3,
+   99
+  ],
+  "wide": 0.34,
+  "wood": [
+   "bark_la",
+   2
+  ]
+ }
+}

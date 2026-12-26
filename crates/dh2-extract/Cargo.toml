@@ -1,0 +1,5 @@
+[package]
+name = "dh2-extract"
+description = "Takes the files out of an image of the player's own Deer Hunter II CD, for the installer"
+edition.workspace = true
+version.workspace = true

@@ -1,0 +1,25 @@
+CREDITS AND LICENCES
+====================
+
+A mod by i2ichardt, made with Claude.
+
+Voice and sound effects   Made for this version with ElevenLabs
+Pictures in the menus     Made for this version with Google Gemini
+Deer                      3D whitetail buck created with Meshy (https://www.meshy.ai), licensed
+                          under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+                          Changed: other coats, antlers and movements
+Map in the menus          Natural Earth, public domain (https://www.naturalearthdata.com)
+Lettering in the menus    Alfa Slab One by JM Sole and Bitter by Sol Matas, SIL Open Font License;
+                          Roboto Slab by Christian Robertson, Apache License 2.0
+Weapons and hands         Made for this version; some weapons after drawings made with Google Gemini
+Maps, plants, other       Made for this version
+animals, objects
+
+The original Deer Hunter II was made by Sunstorm Interactive and published by WizardWorks in 1998.
+This mod is not made, endorsed or supported by them or by the owners of the name. It contains
+none of the original's files and needs the player's own copy.
+
+The pictures, voices and sounds were made with generative AI, as listed above. The sounds are a part
+of this mod and may not be taken out and shared as sound files.
+
+

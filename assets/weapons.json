@@ -1,0 +1,60 @@
+{
+ "smoke01": [
+  {
+   "aim": [
+    128,
+    128
+   ],
+   "file": "weapons/smoke0.png"
+  },
+  {
+   "aim": [
+    128,
+    128
+   ],
+   "file": "weapons/smoke1.png"
+  },
+  {
+   "aim": [
+    128,
+    128
+   ],
+   "file": "weapons/smoke2.png"
+  },
+  {
+   "aim": [
+    128,
+    128
+   ],
+   "file": "weapons/smoke3.png"
+  },
+  {
+   "aim": [
+    128,
+    128
+   ],
+   "file": "weapons/smoke4.png"
+  },
+  {
+   "aim": [
+    128,
+    128
+   ],
+   "file": "weapons/smoke5.png"
+  },
+  {
+   "aim": [
+    128,
+    128
+   ],
+   "file": "weapons/smoke6.png"
+  },
+  {
+   "aim": [
+    128,
+    128
+   ],
+   "file": "weapons/smoke7.png"
+  }
+ ]
+}

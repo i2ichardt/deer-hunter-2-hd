@@ -1,0 +1,12 @@
+[workspace]
+resolver = "3"
+members = ["crates/dh2-ddraw", "crates/dh2-extract", "crates/dh2-formats", "crates/dh2-game", "crates/dh2-hunt", "crates/dh2-menu", "crates/dh2-preview", "crates/dh2-render", "crates/dh2-sound"]
+# The preview and the hunt are separate from the original game, and 64-bit: see docs/HUNT.md.
+default-members = ["crates/dh2-ddraw", "crates/dh2-formats", "crates/dh2-game", "crates/dh2-menu", "crates/dh2-render", "crates/dh2-sound"]
+
+[workspace.package]
+edition = "2024"
+version = "1.0.0"
+
+[profile.release]
+debug = 1

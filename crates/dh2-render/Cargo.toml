@@ -1,0 +1,8 @@
+[package]
+name = "dh2-render"
+description = "The software renderer of Deer Hunter II, rebuilt in Rust"
+edition.workspace = true
+version.workspace = true
+
+[lib]
+name = "dh2_render"

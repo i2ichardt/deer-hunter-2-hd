@@ -1,0 +1,17 @@
+[package]
+name = "dh2-formats"
+description = "Reads the data files of Deer Hunter II: textures, models and maps"
+edition.workspace = true
+version.workspace = true
+
+[lib]
+name = "dh2_formats"
+
+[[bin]]
+name = "dh2-files"
+path = "src/main.rs"
+
+[dependencies]
+png = "0.17"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

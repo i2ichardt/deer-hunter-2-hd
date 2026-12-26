@@ -1,0 +1,17 @@
+# Original game files: your own copy, never committed or shared.
+/orig/
+*.bin
+# Models made here, not from the game.
+!/assets/weapons/*.bin
+!assets/animals/*.bin
+*.cue
+*.iso
+*.exe
+*.dll
+/target/
+# Your mods, art packs and settings stay local.
+/mods/
+/dist/
+*.lnk
+__pycache__/
+*.log

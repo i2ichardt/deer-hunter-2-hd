@@ -1,0 +1,9 @@
+[package]
+name = "dh2-sound"
+description = "The sounds of Deer Hunter II: what plays, how loud, and the mixer"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+dh2-formats = { path = "../dh2-formats" }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Media", "Win32_Media_Audio", "Win32_Security", "Win32_System_Threading"] }

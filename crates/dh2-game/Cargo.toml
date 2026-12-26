@@ -1,0 +1,11 @@
+[package]
+name = "dh2-game"
+description = "The game logic of Deer Hunter II: animals and shooting"
+edition.workspace = true
+version.workspace = true
+
+[lib]
+name = "dh2_game"
+
+[dependencies]
+dh2-formats = { path = "../dh2-formats" }

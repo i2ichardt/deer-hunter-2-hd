@@ -1,0 +1,4065 @@
+{
+ "animals": {
+  "Crow": {
+   "crowding": 2,
+   "fly_mph": 21.0,
+   "males": 50,
+   "run_mph": 1.0,
+   "senses": 0.7,
+   "turning": 0.9,
+   "walk_mph": 1.0,
+   "weight": [
+    1,
+    2
+   ]
+  },
+  "Fox": {
+   "crowding": 2,
+   "males": 50,
+   "run_mph": 16.0,
+   "senses": 0.7,
+   "turning": 0.9,
+   "walk_mph": 3.0,
+   "weight": [
+    7,
+    14
+   ]
+  },
+  "Whitetail Deer": {
+   "crowding": 9,
+   "males": 40,
+   "run_mph": 33.0,
+   "senses": 0.8,
+   "turning": 0.8,
+   "walk_mph": 2.2,
+   "weight": [
+    90,
+    320
+   ]
+  }
+ },
+ "clips": {
+  "DeerPics-Buck_Model_1--19-0": [
+   1,
+   8,
+   10,
+   0,
+   2,
+   1,
+   3,
+   3,
+   6,
+   0,
+   0,
+   2,
+   1,
+   1,
+   0
+  ],
+  "crowpics-Crow_Model_1--19-0": [
+   1,
+   0,
+   0,
+   8,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   10
+  ],
+  "doepics-Doe_Model_1--19-0": [
+   1,
+   8,
+   10,
+   0,
+   2,
+   1,
+   3,
+   3,
+   6,
+   0,
+   0,
+   2,
+   1,
+   1,
+   0
+  ],
+  "foxpics-Fox_Model_1--19-0": [
+   1,
+   8,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   10,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "models": {
+  "Object-Barn--19-0": {
+   "light": {
+    "holes": [
+     [
+      [
+       -52.0,
+       27.6,
+       5.2,
+       5.6
+      ],
+      [
+       0.0,
+       27.6,
+       5.2,
+       5.6
+      ],
+      [
+       52.0,
+       27.6,
+       5.2,
+       5.6
+      ],
+      [
+       -77.6,
+       28.0,
+       0.18,
+       16.0
+      ],
+      [
+       -67.6,
+       24.0,
+       0.18,
+       12.0
+      ],
+      [
+       -32.4,
+       29.6,
+       0.18,
+       18.0
+      ],
+      [
+       -19.6,
+       26.4,
+       0.18,
+       14.0
+      ],
+      [
+       14.4,
+       28.8,
+       0.18,
+       16.0
+      ],
+      [
+       31.6,
+       24.0,
+       0.18,
+       12.0
+      ],
+      [
+       38.4,
+       30.0,
+       0.18,
+       18.0
+      ],
+      [
+       68.8,
+       28.0,
+       0.18,
+       16.0
+      ],
+      [
+       79.6,
+       25.6,
+       0.18,
+       14.0
+      ]
+     ],
+     [
+      [
+       -52.0,
+       27.6,
+       5.2,
+       5.6
+      ],
+      [
+       0.0,
+       27.6,
+       5.2,
+       5.6
+      ],
+      [
+       52.0,
+       27.6,
+       5.2,
+       5.6
+      ],
+      [
+       77.6,
+       28.0,
+       0.18,
+       16.0
+      ],
+      [
+       67.6,
+       24.0,
+       0.18,
+       12.0
+      ],
+      [
+       32.4,
+       29.6,
+       0.18,
+       18.0
+      ],
+      [
+       19.6,
+       26.4,
+       0.18,
+       14.0
+      ],
+      [
+       -14.4,
+       28.8,
+       0.18,
+       16.0
+      ],
+      [
+       -31.6,
+       24.0,
+       0.18,
+       12.0
+      ],
+      [
+       -38.4,
+       30.0,
+       0.18,
+       18.0
+      ],
+      [
+       -68.8,
+       28.0,
+       0.18,
+       16.0
+      ],
+      [
+       -79.6,
+       25.6,
+       0.18,
+       14.0
+      ]
+     ],
+     [
+      [
+       -12.4,
+       24.0,
+       12.6,
+       21.6
+      ],
+      [
+       -52.0,
+       28.0,
+       0.18,
+       12.0
+      ],
+      [
+       32.8,
+       36.0,
+       0.18,
+       16.0
+      ],
+      [
+       50.4,
+       26.0,
+       0.18,
+       14.0
+      ],
+      [
+       21.6,
+       72.0,
+       0.18,
+       10.0
+      ]
+     ],
+     [
+      [
+       -12.8,
+       18.8,
+       8.8,
+       15.6
+      ],
+      [
+       -48.0,
+       30.0,
+       0.18,
+       18.0
+      ],
+      [
+       -33.6,
+       52.0,
+       0.18,
+       18.0
+      ],
+      [
+       9.6,
+       36.0,
+       0.18,
+       22.0
+      ],
+      [
+       26.8,
+       44.0,
+       0.18,
+       26.0
+      ],
+      [
+       45.2,
+       28.0,
+       0.18,
+       16.0
+      ]
+     ]
+    ],
+    "lamps": [
+     [
+      0.0,
+      0.0,
+      37.2,
+      1.0
+     ],
+     [
+      -33.2,
+      -42.8,
+      34.0,
+      1.0
+     ]
+    ]
+   },
+   "mesh": "objects/Barn.d2m",
+   "parts": [
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "inside": true,
+     "model": "Object-BarnInside--19-0"
+    }
+   ],
+   "rests": [
+    [
+     -64.4,
+     -52.0,
+     22.4,
+     3.1416,
+     3.2
+    ],
+    [
+     -64.4,
+     0.0,
+     22.4,
+     3.1416,
+     3.2
+    ],
+    [
+     -64.4,
+     52.0,
+     22.4,
+     3.1416,
+     3.2
+    ],
+    [
+     64.4,
+     -52.0,
+     22.4,
+     0.0,
+     3.2
+    ],
+    [
+     64.4,
+     0.0,
+     22.4,
+     0.0,
+     3.2
+    ],
+    [
+     64.4,
+     52.0,
+     22.4,
+     0.0,
+     3.2
+    ]
+   ],
+   "roof": [
+    50.0,
+    107.2
+   ],
+   "scale": 4.0,
+   "skin": "Skin-Barn--5-0"
+  },
+  "Object-BarnInside--19-0": {
+   "mesh": "objects/BarnInside.d2m",
+   "scale": 4.0,
+   "skin": "Skin-BarnInside--5-0"
+  },
+  "Object-Boulder--19-0": {
+   "mesh": "objects/Boulder.d2m",
+   "scale": 4.0,
+   "skin": "Skin-Boulder--5-0"
+  },
+  "Object-BoulderPale--19-0": {
+   "mesh": "objects/Boulder.d2m",
+   "scale": 4.0,
+   "skin": "Skin-BoulderPale--5-0"
+  },
+  "Object-Bunkhouse--19-0": {
+   "decks": [
+    [
+     [
+      -59.6,
+      1.4,
+      -0.8
+     ],
+     [
+      -40.0,
+      1.4,
+      10.8
+     ],
+     [
+      -40.0,
+      9.4,
+      10.8
+     ],
+     [
+      -59.6,
+      9.4,
+      -0.8
+     ]
+    ],
+    [
+     [
+      -40.08,
+      2.4,
+      10.8
+     ],
+     [
+      -32.4,
+      2.4,
+      10.8
+     ],
+     [
+      -32.4,
+      8.4,
+      10.8
+     ],
+     [
+      -40.08,
+      8.4,
+      10.8
+     ]
+    ],
+    [
+     [
+      -33.6,
+      -7.6,
+      10.8
+     ],
+     [
+      33.6,
+      -7.6,
+      10.8
+     ],
+     [
+      33.6,
+      3.6,
+      10.8
+     ],
+     [
+      -33.6,
+      3.6,
+      10.8
+     ]
+    ],
+    [
+     [
+      -33.6,
+      -7.6,
+      10.8
+     ],
+     [
+      23.6,
+      -7.6,
+      10.8
+     ],
+     [
+      23.6,
+      10.4,
+      10.8
+     ],
+     [
+      -33.6,
+      10.4,
+      10.8
+     ]
+    ],
+    [
+     [
+      -33.6,
+      -22.8,
+      10.8
+     ],
+     [
+      -13.2,
+      -22.8,
+      10.8
+     ],
+     [
+      -13.2,
+      10.4,
+      10.8
+     ],
+     [
+      -33.6,
+      10.4,
+      10.8
+     ]
+    ],
+    [
+     [
+      13.2,
+      -22.8,
+      10.8
+     ],
+     [
+      26.4,
+      -22.8,
+      10.8
+     ],
+     [
+      26.4,
+      3.6,
+      10.8
+     ],
+     [
+      13.2,
+      3.6,
+      10.8
+     ]
+    ],
+    [
+     [
+      13.2,
+      -19.2,
+      10.8
+     ],
+     [
+      30.4,
+      -19.2,
+      10.8
+     ],
+     [
+      30.4,
+      3.6,
+      10.8
+     ],
+     [
+      13.2,
+      3.6,
+      10.8
+     ]
+    ],
+    [
+     [
+      -12.0,
+      2.0,
+      10.8
+     ],
+     [
+      -3.2,
+      2.0,
+      10.8
+     ],
+     [
+      -3.2,
+      22.8,
+      10.8
+     ],
+     [
+      -12.0,
+      22.8,
+      10.8
+     ]
+    ],
+    [
+     [
+      16.0,
+      2.0,
+      10.8
+     ],
+     [
+      23.2,
+      2.0,
+      10.8
+     ],
+     [
+      23.2,
+      22.8,
+      10.8
+     ],
+     [
+      16.0,
+      22.8,
+      10.8
+     ]
+    ]
+   ],
+   "mesh": "objects/Bunkhouse.d2m",
+   "parts": [
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "inside": true,
+     "model": "Object-BunkhouseInside--19-0"
+    },
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "model": "Object-BunkhouseRoof--19-0"
+    }
+   ],
+   "rests": [
+    [
+     -22.0,
+     -26.4,
+     21.2,
+     -1.5708,
+     4.0
+    ],
+    [
+     18.4,
+     -26.4,
+     21.2,
+     -1.5708,
+     3.6
+    ],
+    [
+     -8.0,
+     26.4,
+     21.2,
+     1.5708,
+     3.6
+    ],
+    [
+     22.4,
+     26.4,
+     21.2,
+     1.5708,
+     3.6
+    ],
+    [
+     -38.0,
+     -14.0,
+     21.2,
+     3.1416,
+     2.8
+    ],
+    [
+     38.0,
+     0.0,
+     21.2,
+     0,
+     3.6
+    ]
+   ],
+   "roof": [
+    40.8,
+    63.6
+   ],
+   "scale": 4.0,
+   "skin": "Skin-Bunkhouse--5-0"
+  },
+  "Object-BunkhouseInside--19-0": {
+   "mesh": "objects/BunkhouseInside.d2m",
+   "scale": 4.0,
+   "skin": "Skin-BunkhouseInside--5-0"
+  },
+  "Object-BunkhouseRoof--19-0": {
+   "mesh": "objects/BunkhouseRoof.d2m",
+   "scale": 4.0,
+   "skin": "Skin-BunkhouseRoof--5-0"
+  },
+  "Object-Cabin--19-0": {
+   "light": {
+    "holes": [
+     [
+      [
+       -14.0,
+       20.8,
+       6.0,
+       6.4
+      ]
+     ],
+     [],
+     [
+      [
+       0.0,
+       17.0,
+       8.2,
+       15.4
+      ],
+      [
+       -28.8,
+       20.8,
+       6.0,
+       6.4
+      ],
+      [
+       28.8,
+       20.8,
+       6.0,
+       6.4
+      ]
+     ],
+     [
+      [
+       -28.8,
+       20.8,
+       6.0,
+       6.4
+      ],
+      [
+       28.8,
+       20.8,
+       6.0,
+       6.4
+      ]
+     ]
+    ],
+    "lamps": [
+     [
+      2.4,
+      6.8,
+      16.96,
+      0.7
+     ],
+     [
+      -24.0,
+      -10.4,
+      28.48,
+      0.6
+     ]
+    ]
+   },
+   "mesh": "objects/Cabin.d2m",
+   "parts": [
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "inside": true,
+     "model": "Object-CabinInside--19-0"
+    }
+   ],
+   "rests": [
+    [
+     -28.8,
+     -34.8,
+     14.88,
+     -1.5708,
+     4.0
+    ],
+    [
+     28.8,
+     -34.8,
+     14.88,
+     -1.5708,
+     4.0
+    ],
+    [
+     -28.8,
+     34.8,
+     14.88,
+     1.5708,
+     4.0
+    ],
+    [
+     28.8,
+     34.8,
+     14.88,
+     1.5708,
+     4.0
+    ],
+    [
+     -48.8,
+     -14.0,
+     14.88,
+     3.1416,
+     4.0
+    ]
+   ],
+   "roof": [
+    35.6,
+    58.0
+   ],
+   "scale": 4.0,
+   "skin": "Skin-Cabin--5-0"
+  },
+  "Object-CabinInside--19-0": {
+   "mesh": "objects/CabinInside.d2m",
+   "scale": 4.0,
+   "skin": "Skin-CabinInside--5-0"
+  },
+  "Object-CedarFence--19-0": {
+   "mesh": "objects/CedarFence.d2m",
+   "scale": 4.0,
+   "skin": "Skin-CedarFence--5-0"
+  },
+  "Object-DonkeyEngine--19-0": {
+   "mesh": "objects/DonkeyEngine.d2m",
+   "scale": 4.0,
+   "skin": "Skin-DonkeyEngine--5-0"
+  },
+  "Object-Farmhouse--19-0": {
+   "mesh": "objects/Farmhouse.d2m",
+   "parts": [
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "inside": true,
+     "model": "Object-FarmhouseInside--19-0"
+    }
+   ],
+   "rests": [
+    [
+     -30.8,
+     -32.0,
+     16.6,
+     -1.5708,
+     4.0
+    ],
+    [
+     30.8,
+     -32.0,
+     16.6,
+     -1.5708,
+     4.0
+    ],
+    [
+     -30.4,
+     62.0,
+     16.6,
+     1.5708,
+     3.6
+    ],
+    [
+     31.2,
+     62.0,
+     16.6,
+     1.5708,
+     3.6
+    ],
+    [
+     -52.0,
+     -21.2,
+     16.6,
+     3.1416,
+     3.2
+    ],
+    [
+     -52.0,
+     21.2,
+     16.6,
+     3.1416,
+     3.2
+    ],
+    [
+     -52.0,
+     45.2,
+     16.6,
+     3.1416,
+     3.2
+    ],
+    [
+     52.0,
+     -16.4,
+     16.6,
+     0,
+     4.0
+    ],
+    [
+     52.0,
+     16.4,
+     16.6,
+     0,
+     4.0
+    ],
+    [
+     52.0,
+     45.2,
+     16.6,
+     0,
+     3.2
+    ]
+   ],
+   "roof": [
+    33.6,
+    62.4
+   ],
+   "scale": 4.0,
+   "skin": "Skin-Farmhouse--5-0"
+  },
+  "Object-FarmhouseInside--19-0": {
+   "mesh": "objects/FarmhouseInside.d2m",
+   "scale": 4.0,
+   "skin": "Skin-FarmhouseInside--5-0"
+  },
+  "Object-Fence--19-0": {
+   "mesh": "objects/Fence.d2m",
+   "scale": 4.0,
+   "skin": "Skin-Fence--5-0"
+  },
+  "Object-FireTower--19-0": {
+   "decks": [
+    [
+     [
+      -26.8,
+      -8.28,
+      0.0
+     ],
+     [
+      -13.2,
+      -8.28,
+      0.0
+     ],
+     [
+      -13.2,
+      -3.32,
+      0.0
+     ],
+     [
+      -26.8,
+      -3.32,
+      0.0
+     ]
+    ],
+    [
+     [
+      -13.2,
+      -8.28,
+      0.0
+     ],
+     [
+      13.2,
+      -8.28,
+      36.0
+     ],
+     [
+      13.2,
+      -3.32,
+      36.0
+     ],
+     [
+      -13.2,
+      -3.32,
+      0.0
+     ]
+    ],
+    [
+     [
+      13.2,
+      -8.28,
+      36.0
+     ],
+     [
+      22.0,
+      -8.28,
+      36.0
+     ],
+     [
+      22.0,
+      8.28,
+      36.0
+     ],
+     [
+      13.2,
+      8.28,
+      36.0
+     ]
+    ],
+    [
+     [
+      13.2,
+      3.32,
+      36.0
+     ],
+     [
+      -13.2,
+      3.32,
+      72.0
+     ],
+     [
+      -13.2,
+      8.28,
+      72.0
+     ],
+     [
+      13.2,
+      8.28,
+      36.0
+     ]
+    ],
+    [
+     [
+      -13.2,
+      -8.28,
+      72.0
+     ],
+     [
+      -22.0,
+      -8.28,
+      72.0
+     ],
+     [
+      -22.0,
+      8.28,
+      72.0
+     ],
+     [
+      -13.2,
+      8.28,
+      72.0
+     ]
+    ],
+    [
+     [
+      -13.2,
+      -8.28,
+      72.0
+     ],
+     [
+      13.2,
+      -8.28,
+      108.0
+     ],
+     [
+      13.2,
+      -3.32,
+      108.0
+     ],
+     [
+      -13.2,
+      -3.32,
+      72.0
+     ]
+    ],
+    [
+     [
+      13.2,
+      -8.28,
+      108.0
+     ],
+     [
+      22.0,
+      -8.28,
+      108.0
+     ],
+     [
+      22.0,
+      8.28,
+      108.0
+     ],
+     [
+      13.2,
+      8.28,
+      108.0
+     ]
+    ],
+    [
+     [
+      13.2,
+      3.32,
+      108.0
+     ],
+     [
+      -13.2,
+      3.32,
+      144.0
+     ],
+     [
+      -13.2,
+      8.28,
+      144.0
+     ],
+     [
+      13.2,
+      8.28,
+      108.0
+     ]
+    ],
+    [
+     [
+      -13.2,
+      -8.28,
+      144.0
+     ],
+     [
+      -22.0,
+      -8.28,
+      144.0
+     ],
+     [
+      -22.0,
+      8.28,
+      144.0
+     ],
+     [
+      -13.2,
+      8.28,
+      144.0
+     ]
+    ],
+    [
+     [
+      -13.2,
+      -8.28,
+      144.0
+     ],
+     [
+      7.6,
+      -8.28,
+      180.0
+     ],
+     [
+      7.6,
+      -3.32,
+      180.0
+     ],
+     [
+      -13.2,
+      -3.32,
+      144.0
+     ]
+    ],
+    [
+     [
+      7.6,
+      -14.4,
+      180.0
+     ],
+     [
+      14.4,
+      -14.4,
+      180.0
+     ],
+     [
+      14.4,
+      14.4,
+      180.0
+     ],
+     [
+      7.6,
+      14.4,
+      180.0
+     ]
+    ],
+    [
+     [
+      -14.4,
+      3.0,
+      180.0
+     ],
+     [
+      14.4,
+      3.0,
+      180.0
+     ],
+     [
+      14.4,
+      14.4,
+      180.0
+     ],
+     [
+      -14.4,
+      14.4,
+      180.0
+     ]
+    ]
+   ],
+   "mesh": "objects/FireTower.d2m",
+   "rests": [
+    [
+     18.4,
+     0.0,
+     193.68,
+     0,
+     14.4
+    ],
+    [
+     0.0,
+     18.4,
+     193.68,
+     1.5708,
+     14.4
+    ],
+    [
+     -18.4,
+     0.0,
+     193.68,
+     3.1416,
+     14.4
+    ],
+    [
+     0.0,
+     -18.4,
+     193.68,
+     -1.5708,
+     14.4
+    ]
+   ],
+   "roof": [
+    210.4,
+    221.6
+   ],
+   "scale": 4.0,
+   "skin": "Skin-FireTower--5-0"
+  },
+  "Object-FishingShack--19-0": {
+   "decks": [
+    [
+     [
+      -121.172,
+      -55.308,
+      1.2
+     ],
+     [
+      -107.62,
+      -54.184,
+      3.4
+     ],
+     [
+      -108.38,
+      -45.016,
+      3.4
+     ],
+     [
+      -121.932,
+      -46.14,
+      1.2
+     ]
+    ],
+    [
+     [
+      -107.62,
+      -54.184,
+      3.4
+     ],
+     [
+      -35.22,
+      -48.184,
+      12.8
+     ],
+     [
+      -35.98,
+      -39.016,
+      12.8
+     ],
+     [
+      -108.38,
+      -45.016,
+      3.4
+     ]
+    ],
+    [
+     [
+      -35.22,
+      -48.184,
+      12.8
+     ],
+     [
+      -31.232,
+      -47.852,
+      12.8
+     ],
+     [
+      -31.992,
+      -38.684,
+      12.8
+     ],
+     [
+      -35.98,
+      -39.016,
+      12.8
+     ]
+    ],
+    [
+     [
+      -33.6,
+      -49.2,
+      12.8
+     ],
+     [
+      32.4,
+      -49.2,
+      12.8
+     ],
+     [
+      32.4,
+      -31.6,
+      12.8
+     ],
+     [
+      -33.6,
+      -31.6,
+      12.8
+     ]
+    ],
+    [
+     [
+      -3.8,
+      -32.8,
+      12.8
+     ],
+     [
+      3.0,
+      -32.8,
+      12.8
+     ],
+     [
+      3.0,
+      -22.4,
+      12.8
+     ],
+     [
+      -3.8,
+      -22.4,
+      12.8
+     ]
+    ],
+    [
+     [
+      -3.8,
+      -24.8,
+      12.8
+     ],
+     [
+      3.0,
+      -24.8,
+      12.8
+     ],
+     [
+      3.0,
+      -8.0,
+      12.8
+     ],
+     [
+      -3.8,
+      -8.0,
+      12.8
+     ]
+    ],
+    [
+     [
+      -19.6,
+      -24.4,
+      12.8
+     ],
+     [
+      3.0,
+      -24.4,
+      12.8
+     ],
+     [
+      3.0,
+      13.2,
+      12.8
+     ],
+     [
+      -19.6,
+      13.2,
+      12.8
+     ]
+    ],
+    [
+     [
+      10.8,
+      -24.4,
+      12.8
+     ],
+     [
+      24.0,
+      -24.4,
+      12.8
+     ],
+     [
+      24.0,
+      13.2,
+      12.8
+     ],
+     [
+      10.8,
+      13.2,
+      12.8
+     ]
+    ],
+    [
+     [
+      -23.6,
+      -9.2,
+      12.8
+     ],
+     [
+      24.0,
+      -9.2,
+      12.8
+     ],
+     [
+      24.0,
+      13.2,
+      12.8
+     ],
+     [
+      -23.6,
+      13.2,
+      12.8
+     ]
+    ],
+    [
+     [
+      22.0,
+      -11.6,
+      12.8
+     ],
+     [
+      32.4,
+      -11.6,
+      12.8
+     ],
+     [
+      32.4,
+      13.2,
+      12.8
+     ],
+     [
+      22.0,
+      13.2,
+      12.8
+     ]
+    ],
+    [
+     [
+      -32.4,
+      0.0,
+      12.8
+     ],
+     [
+      -19.6,
+      0.0,
+      12.8
+     ],
+     [
+      -19.6,
+      14.8,
+      12.8
+     ],
+     [
+      -32.4,
+      14.8,
+      12.8
+     ]
+    ],
+    [
+     [
+      -12.8,
+      12.0,
+      12.8
+     ],
+     [
+      -1.2,
+      12.0,
+      12.8
+     ],
+     [
+      -1.2,
+      24.4,
+      12.8
+     ],
+     [
+      -12.8,
+      24.4,
+      12.8
+     ]
+    ]
+   ],
+   "mesh": "objects/FishingShack.d2m",
+   "parts": [
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "inside": true,
+     "model": "Object-FishingShackInside--19-0"
+    },
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "model": "Object-FishingShackWalls--19-0",
+     "snow": false
+    },
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "model": "Object-FishingShackDeck--19-0",
+     "snow": false
+    },
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "model": "Object-FishingShackBoat--19-0",
+     "snow": false
+    }
+   ],
+   "rests": [
+    [
+     -19.6,
+     -28.0,
+     23.6,
+     -1.5708,
+     3.6
+    ],
+    [
+     19.6,
+     -28.0,
+     23.6,
+     -1.5708,
+     3.6
+    ],
+    [
+     -6.8,
+     28.0,
+     23.6,
+     1.5708,
+     4.0
+    ],
+    [
+     -36.0,
+     10.8,
+     23.6,
+     3.1416,
+     3.2
+    ],
+    [
+     36.0,
+     0.0,
+     23.6,
+     0,
+     4.4
+    ],
+    [
+     23.4,
+     -51.4,
+     22.6,
+     -1.5708,
+     8.0
+    ],
+    [
+     34.8,
+     -40.0,
+     26.32,
+     0.0,
+     8.0
+    ]
+   ],
+   "roof": [
+    40.0,
+    69.2
+   ],
+   "scale": 4.0,
+   "skin": "Skin-FishingShack--5-0"
+  },
+  "Object-FishingShackBoat--19-0": {
+   "mesh": "objects/FishingShackBoat.d2m",
+   "scale": 4.0,
+   "skin": "Skin-FishingShackBoat--5-0"
+  },
+  "Object-FishingShackDeck--19-0": {
+   "mesh": "objects/FishingShackDeck.d2m",
+   "scale": 4.0,
+   "skin": "Skin-FishingShackDeck--5-0"
+  },
+  "Object-FishingShackInside--19-0": {
+   "mesh": "objects/FishingShackInside.d2m",
+   "scale": 4.0,
+   "skin": "Skin-FishingShackInside--5-0"
+  },
+  "Object-FishingShackWalls--19-0": {
+   "mesh": "objects/FishingShackWalls.d2m",
+   "scale": 4.0,
+   "skin": "Skin-FishingShackWalls--5-0"
+  },
+  "Object-LineShack--19-0": {
+   "mesh": "objects/LineShack.d2m",
+   "parts": [
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "inside": true,
+     "model": "Object-LineShackInside--19-0"
+    }
+   ],
+   "rests": [
+    [
+     -21.6,
+     -24.0,
+     14.2,
+     -1.5708,
+     3.2
+    ],
+    [
+     18.4,
+     -24.0,
+     14.2,
+     -1.5708,
+     3.6
+    ],
+    [
+     12.0,
+     24.0,
+     14.2,
+     1.5708,
+     3.6
+    ],
+    [
+     -36.0,
+     -0.8,
+     14.2,
+     3.1416,
+     3.2
+    ],
+    [
+     36.0,
+     0.0,
+     14.2,
+     0,
+     3.2
+    ]
+   ],
+   "roof": [
+    36.4,
+    54.8
+   ],
+   "scale": 4.0,
+   "skin": "Skin-LineShack--5-0"
+  },
+  "Object-LineShackInside--19-0": {
+   "mesh": "objects/LineShackInside.d2m",
+   "scale": 4.0,
+   "skin": "Skin-LineShackInside--5-0"
+  },
+  "Object-Log--19-0": {
+   "mesh": "objects/Log.d2m",
+   "scale": 4.0,
+   "skin": "Skin-Log--5-0"
+  },
+  "Object-LogBridge--19-0": {
+   "decks": [
+    [
+     [
+      -5.8,
+      -60.8,
+      0.0
+     ],
+     [
+      5.8,
+      -60.8,
+      0.0
+     ],
+     [
+      5.8,
+      -52.0,
+      2.0
+     ],
+     [
+      -5.8,
+      -52.0,
+      2.0
+     ]
+    ],
+    [
+     [
+      -5.8,
+      -52.0,
+      2.0
+     ],
+     [
+      5.8,
+      -52.0,
+      2.0
+     ],
+     [
+      5.8,
+      -39.0,
+      3.75
+     ],
+     [
+      -5.8,
+      -39.0,
+      3.75
+     ]
+    ],
+    [
+     [
+      -5.8,
+      -39.0,
+      3.75
+     ],
+     [
+      5.8,
+      -39.0,
+      3.75
+     ],
+     [
+      5.8,
+      -26.0,
+      5.0
+     ],
+     [
+      -5.8,
+      -26.0,
+      5.0
+     ]
+    ],
+    [
+     [
+      -5.8,
+      -26.0,
+      5.0
+     ],
+     [
+      5.8,
+      -26.0,
+      5.0
+     ],
+     [
+      5.8,
+      -13.0,
+      5.75
+     ],
+     [
+      -5.8,
+      -13.0,
+      5.75
+     ]
+    ],
+    [
+     [
+      -5.8,
+      -13.0,
+      5.75
+     ],
+     [
+      5.8,
+      -13.0,
+      5.75
+     ],
+     [
+      5.8,
+      0.0,
+      6.0
+     ],
+     [
+      -5.8,
+      0.0,
+      6.0
+     ]
+    ],
+    [
+     [
+      -5.8,
+      0.0,
+      6.0
+     ],
+     [
+      5.8,
+      0.0,
+      6.0
+     ],
+     [
+      5.8,
+      13.0,
+      5.75
+     ],
+     [
+      -5.8,
+      13.0,
+      5.75
+     ]
+    ],
+    [
+     [
+      -5.8,
+      13.0,
+      5.75
+     ],
+     [
+      5.8,
+      13.0,
+      5.75
+     ],
+     [
+      5.8,
+      26.0,
+      5.0
+     ],
+     [
+      -5.8,
+      26.0,
+      5.0
+     ]
+    ],
+    [
+     [
+      -5.8,
+      26.0,
+      5.0
+     ],
+     [
+      5.8,
+      26.0,
+      5.0
+     ],
+     [
+      5.8,
+      39.0,
+      3.75
+     ],
+     [
+      -5.8,
+      39.0,
+      3.75
+     ]
+    ],
+    [
+     [
+      -5.8,
+      39.0,
+      3.75
+     ],
+     [
+      5.8,
+      39.0,
+      3.75
+     ],
+     [
+      5.8,
+      52.0,
+      2.0
+     ],
+     [
+      -5.8,
+      52.0,
+      2.0
+     ]
+    ],
+    [
+     [
+      -5.8,
+      52.0,
+      2.0
+     ],
+     [
+      5.8,
+      52.0,
+      2.0
+     ],
+     [
+      5.8,
+      60.8,
+      0.0
+     ],
+     [
+      -5.8,
+      60.8,
+      0.0
+     ]
+    ]
+   ],
+   "mesh": "objects/LogBridge.d2m",
+   "scale": 4.0,
+   "skin": "Skin-LogBridge--5-0"
+  },
+  "Object-MineEntrance--19-0": {
+   "mesh": "objects/MineEntrance.d2m",
+   "roof": [
+    33.2,
+    34.0
+   ],
+   "scale": 4.0,
+   "skin": "Skin-MineEntrance--5-0",
+   "tunnel": [
+    -18.4,
+    -25.6,
+    18.4,
+    60.0
+   ]
+  },
+  "Object-RangeAmmo--19-0": {
+   "mesh": "objects/RangeAmmo.d2m",
+   "scale": 4.0,
+   "skin": "Skin-RangeAmmo--5-0"
+  },
+  "Object-RangeShack--19-0": {
+   "mesh": "objects/RangeShack.d2m",
+   "parts": [
+    {
+     "at": [
+      -42.0,
+      9.68,
+      12.2
+     ],
+     "model": "Object-RangeAmmo--19-0",
+     "snow": false
+    },
+    {
+     "at": [
+      42.0,
+      9.68,
+      12.2
+     ],
+     "model": "Object-RangeAmmo--19-0",
+     "snow": false
+    }
+   ],
+   "scale": 4.0,
+   "skin": "Skin-RangeShack--5-0"
+  },
+  "Object-Rock--19-0": {
+   "mesh": "objects/Rock.d2m",
+   "scale": 4.0,
+   "skin": "Skin-Rock--5-0"
+  },
+  "Object-RockPale--19-0": {
+   "mesh": "objects/Rock.d2m",
+   "scale": 4.0,
+   "skin": "Skin-RockPale--5-0"
+  },
+  "Object-RuinedCabin--19-0": {
+   "mesh": "objects/RuinedCabin.d2m",
+   "rests": [
+    [
+     -20.0,
+     32.0,
+     11.6,
+     1.5708,
+     3.6
+    ],
+    [
+     46.0,
+     0.0,
+     11.2,
+     0,
+     5.2
+    ]
+   ],
+   "scale": 4.0,
+   "skin": "Skin-RuinedCabin--5-0"
+  },
+  "Object-Sign--19-0": {
+   "mesh": "objects/Sign.d2m",
+   "scale": 4.0,
+   "skin": "Skin-Sign--5-0"
+  },
+  "Object-Slab--19-0": {
+   "mesh": "objects/Slab.d2m",
+   "scale": 4.0,
+   "skin": "Skin-Slab--5-0"
+  },
+  "Object-SlabPale--19-0": {
+   "mesh": "objects/Slab.d2m",
+   "scale": 4.0,
+   "skin": "Skin-SlabPale--5-0"
+  },
+  "Object-StoneShelter--19-0": {
+   "mesh": "objects/StoneShelter.d2m",
+   "rests": [
+    [
+     -39.8,
+     -18.4,
+     14.0,
+     3.1416,
+     4.8
+    ],
+    [
+     39.8,
+     -18.4,
+     14.0,
+     0.0,
+     4.8
+    ]
+   ],
+   "roof": [
+    29.2,
+    50.0
+   ],
+   "scale": 4.0,
+   "skin": "Skin-StoneShelter--5-0"
+  },
+  "Object-StoneTank--19-0": {
+   "mesh": "objects/StoneTank.d2m",
+   "scale": 4.0,
+   "skin": "Skin-StoneTank--5-0"
+  },
+  "Object-StoneWall--19-0": {
+   "mesh": "objects/StoneWall.d2m",
+   "scale": 4.0,
+   "skin": "Skin-StoneWall--5-0"
+  },
+  "Object-Stump--19-0": {
+   "mesh": "objects/Stump.d2m",
+   "scale": 4.0,
+   "skin": "Skin-Stump--5-0"
+  },
+  "Object-TrapperCabin--19-0": {
+   "mesh": "objects/TrapperCabin.d2m",
+   "parts": [
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "inside": true,
+     "model": "Object-TrapperCabinInside--19-0"
+    }
+   ],
+   "rests": [
+    [
+     -27.6,
+     -28.0,
+     15.48,
+     -1.5708,
+     3.6
+    ],
+    [
+     21.4,
+     -28.0,
+     15.48,
+     -1.5708,
+     4.6
+    ],
+    [
+     -7.6,
+     28.0,
+     15.48,
+     1.5708,
+     4.0
+    ],
+    [
+     21.6,
+     28.0,
+     15.48,
+     1.5708,
+     3.6
+    ],
+    [
+     -42.4,
+     -4.0,
+     15.48,
+     3.1416,
+     3.6
+    ],
+    [
+     42.4,
+     -17.8,
+     15.48,
+     0,
+     2.6
+    ],
+    [
+     42.4,
+     19.0,
+     15.48,
+     0,
+     2.6
+    ],
+    [
+     -29.2,
+     -55.4,
+     16.28,
+     -1.5708,
+     7.2
+    ],
+    [
+     23.2,
+     -55.4,
+     16.28,
+     -1.5708,
+     10.8
+    ]
+   ],
+   "roof": [
+    28.8,
+    58.4
+   ],
+   "scale": 4.0,
+   "skin": "Skin-TrapperCabin--5-0"
+  },
+  "Object-TrapperCabinInside--19-0": {
+   "mesh": "objects/TrapperCabinInside.d2m",
+   "scale": 4.0,
+   "skin": "Skin-TrapperCabinInside--5-0"
+  },
+  "Object-TreeStand--19-0": {
+   "mesh": "objects/TreeStand.d2m",
+   "scale": 4.0,
+   "skin": "Skin-TreeStand--5-0"
+  },
+  "Object-Trestle--19-0": {
+   "decks": [
+    [
+     [
+      -132.0,
+      -13.2,
+      36.0
+     ],
+     [
+      -152.0,
+      -13.2,
+      28.0
+     ],
+     [
+      -152.0,
+      13.2,
+      28.0
+     ],
+     [
+      -132.0,
+      13.2,
+      36.0
+     ]
+    ],
+    [
+     [
+      132.0,
+      -13.2,
+      36.0
+     ],
+     [
+      152.0,
+      -13.2,
+      28.0
+     ],
+     [
+      152.0,
+      13.2,
+      28.0
+     ],
+     [
+      132.0,
+      13.2,
+      36.0
+     ]
+    ],
+    [
+     [
+      -132.0,
+      -13.2,
+      36.0
+     ],
+     [
+      132.0,
+      -13.2,
+      36.0
+     ],
+     [
+      132.0,
+      13.2,
+      36.0
+     ],
+     [
+      -132.0,
+      13.2,
+      36.0
+     ]
+    ],
+    [
+     [
+      -12.0,
+      12.8,
+      36.0
+     ],
+     [
+      12.0,
+      12.8,
+      36.0
+     ],
+     [
+      12.0,
+      30.0,
+      36.0
+     ],
+     [
+      -12.0,
+      30.0,
+      36.0
+     ]
+    ]
+   ],
+   "mesh": "objects/Trestle.d2m",
+   "parts": [
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "model": "Object-TrestleDeck--19-0"
+    }
+   ],
+   "rests": [
+    [
+     0.0,
+     32.4,
+     48.64,
+     1.5708,
+     12.0
+    ],
+    [
+     -14.8,
+     25.2,
+     48.64,
+     3.1416,
+     4.0
+    ],
+    [
+     14.8,
+     25.2,
+     48.64,
+     0.0,
+     4.0
+    ]
+   ],
+   "scale": 4.0,
+   "skin": "Skin-Trestle--5-0"
+  },
+  "Object-TrestleDeck--19-0": {
+   "mesh": "objects/TrestleDeck.d2m",
+   "scale": 4.0,
+   "skin": "Skin-TrestleDeck--5-0"
+  },
+  "Object-Trough--19-0": {
+   "mesh": "objects/Trough.d2m",
+   "scale": 4.0,
+   "skin": "Skin-Trough--5-0"
+  },
+  "Object-Truck--19-0": {
+   "mesh": "objects/Truck.d2m",
+   "parts": [
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "model": "Object-TruckFenders--19-0",
+     "snow": true,
+     "turn": 0
+    },
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "model": "Object-TruckBed--19-0",
+     "snow": true,
+     "turn": 0
+    },
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "model": "Object-TruckBedIn--19-0",
+     "snow": true,
+     "turn": 0
+    },
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "model": "Object-TruckNose--19-0",
+     "snow": false,
+     "turn": 0
+    },
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "model": "Object-TruckBumpers--19-0",
+     "snow": true,
+     "turn": 0
+    },
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "model": "Object-TruckTrim--19-0",
+     "snow": false,
+     "turn": 0
+    },
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "glass": true,
+     "model": "Object-TruckGlass--19-0",
+     "snow": false,
+     "turn": 0
+    },
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "model": "Object-TruckInside--19-0",
+     "snow": false,
+     "turn": 0
+    },
+    {
+     "at": [
+      16.798,
+      0.0,
+      17.454
+     ],
+     "model": "Object-TruckHood--19-0",
+     "snow": true,
+     "turn": 0
+    },
+    {
+     "at": [
+      14.042,
+      12.205,
+      10.499
+     ],
+     "model": "Object-TruckDoorLeft--19-0",
+     "snow": true,
+     "turn": 0
+    },
+    {
+     "at": [
+      14.042,
+      -12.205,
+      10.499
+     ],
+     "model": "Object-TruckDoorRight--19-0",
+     "snow": true,
+     "turn": 0
+    },
+    {
+     "at": [
+      -35.302,
+      0.0,
+      8.399
+     ],
+     "model": "Object-TruckTailgate--19-0",
+     "snow": true,
+     "turn": 0
+    },
+    {
+     "at": [
+      21.654,
+      10.499,
+      5.184
+     ],
+     "model": "Object-TruckWheel--19-0",
+     "snow": false,
+     "turn": 0
+    },
+    {
+     "at": [
+      21.654,
+      -10.499,
+      5.184
+     ],
+     "model": "Object-TruckWheel--19-0",
+     "snow": false,
+     "turn": 3.1416
+    },
+    {
+     "at": [
+      -21.654,
+      10.499,
+      5.184
+     ],
+     "model": "Object-TruckWheel--19-0",
+     "snow": false,
+     "turn": 0
+    },
+    {
+     "at": [
+      -21.654,
+      -10.499,
+      5.184
+     ],
+     "model": "Object-TruckWheel--19-0",
+     "snow": false,
+     "turn": 3.1416
+    }
+   ],
+   "scale": 13.1234,
+   "skin": "Skin-Truck--5-0"
+  },
+  "Object-TruckBed--19-0": {
+   "mesh": "objects/TruckBed.d2m",
+   "scale": 13.1234,
+   "skin": "Skin-TruckBed--5-0"
+  },
+  "Object-TruckBedIn--19-0": {
+   "mesh": "objects/TruckBedIn.d2m",
+   "scale": 13.1234,
+   "skin": "Skin-TruckBedIn--5-0"
+  },
+  "Object-TruckBumpers--19-0": {
+   "mesh": "objects/TruckBumpers.d2m",
+   "scale": 13.1234,
+   "skin": "Skin-TruckBumpers--5-0"
+  },
+  "Object-TruckDoorLeft--19-0": {
+   "mesh": "objects/TruckDoorLeft.d2m",
+   "scale": 13.1234,
+   "skin": "Skin-TruckDoorLeft--5-0"
+  },
+  "Object-TruckDoorRight--19-0": {
+   "mesh": "objects/TruckDoorRight.d2m",
+   "scale": 13.1234,
+   "skin": "Skin-TruckDoorRight--5-0"
+  },
+  "Object-TruckFenders--19-0": {
+   "mesh": "objects/TruckFenders.d2m",
+   "scale": 13.1234,
+   "skin": "Skin-TruckFenders--5-0"
+  },
+  "Object-TruckGlass--19-0": {
+   "mesh": "objects/TruckGlass.d2m",
+   "scale": 13.1234,
+   "skin": "Skin-TruckGlass--5-0"
+  },
+  "Object-TruckHood--19-0": {
+   "mesh": "objects/TruckHood.d2m",
+   "scale": 13.1234,
+   "skin": "Skin-TruckHood--5-0"
+  },
+  "Object-TruckInside--19-0": {
+   "mesh": "objects/TruckInside.d2m",
+   "scale": 13.1234,
+   "skin": "Skin-TruckInside--5-0"
+  },
+  "Object-TruckNose--19-0": {
+   "mesh": "objects/TruckNose.d2m",
+   "scale": 13.1234,
+   "skin": "Skin-TruckNose--5-0"
+  },
+  "Object-TruckTailgate--19-0": {
+   "mesh": "objects/TruckTailgate.d2m",
+   "scale": 13.1234,
+   "skin": "Skin-TruckTailgate--5-0"
+  },
+  "Object-TruckTrim--19-0": {
+   "mesh": "objects/TruckTrim.d2m",
+   "scale": 13.1234,
+   "skin": "Skin-TruckTrim--5-0"
+  },
+  "Object-TruckWheel--19-0": {
+   "mesh": "objects/TruckWheel.d2m",
+   "scale": 13.1234,
+   "skin": "Skin-TruckWheel--5-0"
+  },
+  "Object-Windmill--19-0": {
+   "decks": [
+    [
+     [
+      -8.8,
+      -45.6,
+      0.0
+     ],
+     [
+      8.8,
+      -45.6,
+      0.0
+     ],
+     [
+      2.4,
+      -31.932,
+      0.0
+     ],
+     [
+      -2.4,
+      -31.932,
+      0.0
+     ]
+    ],
+    [
+     [
+      -2.2,
+      -32.6,
+      -4.8
+     ],
+     [
+      2.2,
+      -32.6,
+      -4.8
+     ],
+     [
+      2.2,
+      -22.92,
+      74.0
+     ],
+     [
+      -2.2,
+      -22.92,
+      74.0
+     ]
+    ],
+    [
+     [
+      -1.8,
+      -23.0,
+      74.0
+     ],
+     [
+      1.8,
+      -23.0,
+      74.0
+     ],
+     [
+      7.6,
+      -16.4,
+      74.0
+     ],
+     [
+      -7.6,
+      -16.4,
+      74.0
+     ]
+    ],
+    [
+     [
+      -16.6,
+      -16.6,
+      74.0
+     ],
+     [
+      16.6,
+      -16.6,
+      74.0
+     ],
+     [
+      16.6,
+      -9.2,
+      74.0
+     ],
+     [
+      -16.6,
+      -9.2,
+      74.0
+     ]
+    ],
+    [
+     [
+      -16.6,
+      9.2,
+      74.0
+     ],
+     [
+      16.6,
+      9.2,
+      74.0
+     ],
+     [
+      16.6,
+      16.6,
+      74.0
+     ],
+     [
+      -16.6,
+      16.6,
+      74.0
+     ]
+    ],
+    [
+     [
+      -16.6,
+      -16.6,
+      74.0
+     ],
+     [
+      -9.2,
+      -16.6,
+      74.0
+     ],
+     [
+      -9.2,
+      16.6,
+      74.0
+     ],
+     [
+      -16.6,
+      16.6,
+      74.0
+     ]
+    ],
+    [
+     [
+      9.2,
+      -16.6,
+      74.0
+     ],
+     [
+      16.6,
+      -16.6,
+      74.0
+     ],
+     [
+      16.6,
+      16.6,
+      74.0
+     ],
+     [
+      9.2,
+      16.6,
+      74.0
+     ]
+    ]
+   ],
+   "mesh": "objects/Windmill.d2m",
+   "parts": [
+    {
+     "at": [
+      0.0,
+      0.0,
+      122.4
+     ],
+     "model": "Object-WindmillHead--19-0",
+     "snow": false,
+     "wind": 1
+    },
+    {
+     "at": [
+      0.0,
+      0.0,
+      122.4
+     ],
+     "model": "Object-WindmillWheel--19-0",
+     "snow": false,
+     "wind": 2
+    }
+   ],
+   "rests": [
+    [
+     18.0,
+     0.0,
+     86.28,
+     0,
+     14.4
+    ],
+    [
+     0.0,
+     18.0,
+     86.28,
+     1.5708,
+     14.4
+    ],
+    [
+     -18.0,
+     0.0,
+     86.28,
+     3.1416,
+     14.4
+    ],
+    [
+     -11.4,
+     -18.0,
+     86.28,
+     -1.5708,
+     3.6
+    ],
+    [
+     11.4,
+     -18.0,
+     86.28,
+     -1.5708,
+     3.6
+    ]
+   ],
+   "scale": 4.0,
+   "skin": "Skin-Windmill--5-0"
+  },
+  "Object-WindmillHead--19-0": {
+   "mesh": "objects/WindmillHead.d2m",
+   "scale": 4.0,
+   "skin": "Skin-WindmillHead--5-0"
+  },
+  "Object-WindmillWheel--19-0": {
+   "mesh": "objects/WindmillWheel.d2m",
+   "scale": 4.0,
+   "skin": "Skin-WindmillWheel--5-0"
+  },
+  "Object-Woodpile--19-0": {
+   "mesh": "objects/Woodpile.d2m",
+   "scale": 4.0,
+   "skin": "Skin-Woodpile--5-0"
+  },
+  "Target Range-T_Decoy1--19-0": {
+   "skin": "Skin-TargetFoam--5-0"
+  },
+  "Target Range-T_Target1--19-0": {
+   "skin": "Skin-TargetDeer--5-0"
+  },
+  "Target Range-T_Target2--19-0": {
+   "skin": "Skin-TargetGrid--5-0"
+  },
+  "Target Range-T_Target3--19-0": {
+   "skin": "Skin-TargetRings--5-0"
+  }
+ },
+ "textures": {
+  "Fine-Bark--5-0": {
+   "file": "objects/FineBark.png"
+  },
+  "Fine-Burlap--5-0": {
+   "file": "objects/FineBurlap.png"
+  },
+  "Fine-Grain--5-0": {
+   "file": "objects/FineGrain.png"
+  },
+  "Fine-Metal--5-0": {
+   "file": "objects/FineMetal.png"
+  },
+  "Fine-Rings--5-0": {
+   "file": "objects/FineRings.png"
+  },
+  "Fine-Shingle--5-0": {
+   "file": "objects/FineShingle.png"
+  },
+  "Fine-Siding--5-0": {
+   "file": "objects/FineSiding.png"
+  },
+  "Fine-Stone--5-0": {
+   "file": "objects/FineStone.png"
+  },
+  "Ground-BrownTrack--5-0": {
+   "file": "ground/BrownTrack.png"
+  },
+  "Ground-BrushFloor--5-0": {
+   "file": "ground/BrushFloor.png"
+  },
+  "Ground-CrustSoil--5-0": {
+   "file": "ground/CrustSoil.png"
+  },
+  "Ground-CypressFloor--5-0": {
+   "file": "ground/CypressFloor.png"
+  },
+  "Ground-GoldField--5-0": {
+   "file": "ground/GoldField.png"
+  },
+  "Ground-GoldFloor--5-0": {
+   "file": "ground/GoldFloor.png"
+  },
+  "Ground-LeafTrail--5-0": {
+   "file": "ground/LeafTrail.png"
+  },
+  "Ground-MapleLitter--5-0": {
+   "file": "ground/MapleLitter.png"
+  },
+  "Ground-MapleMoss--5-0": {
+   "file": "ground/MapleMoss.png"
+  },
+  "Ground-MossFloor--5-0": {
+   "file": "ground/MossFloor.png"
+  },
+  "Ground-MudTrail--5-0": {
+   "file": "ground/MudTrail.png"
+  },
+  "Ground-NeedleFloor--5-0": {
+   "file": "ground/NeedleFloor.png"
+  },
+  "Ground-OakLitter--5-0": {
+   "file": "ground/OakLitter.png"
+  },
+  "Ground-OakRidge--5-0": {
+   "file": "ground/OakRidge.png"
+  },
+  "Ground-OakWoods--5-0": {
+   "file": "ground/OakWoods.png"
+  },
+  "Ground-OldField--5-0": {
+   "file": "ground/OldField.png"
+  },
+  "Ground-RedMud--5-0": {
+   "file": "ground/RedMud.png"
+  },
+  "Ground-RedWoods--5-0": {
+   "file": "ground/RedWoods.png"
+  },
+  "Ground-SandTrack--5-0": {
+   "file": "ground/SandTrack.png"
+  },
+  "Ground-SandTrail--5-0": {
+   "file": "ground/SandTrail.png"
+  },
+  "Ground-Snow--5-0": {
+   "file": "ground/Snow.png"
+  },
+  "Ground-SnowTrack--5-0": {
+   "file": "ground/SnowTrack.png"
+  },
+  "Ground-SorrelGlade--5-0": {
+   "file": "ground/SorrelGlade.png"
+  },
+  "Ground-SwampBed--5-0": {
+   "file": "ground/SwampBed.png"
+  },
+  "Ground-ThinSnow--5-0": {
+   "file": "ground/ThinSnow.png"
+  },
+  "Ground-TurkeyFloor--5-0": {
+   "file": "ground/TurkeyFloor.png"
+  },
+  "Ground-UnderSnow--5-0": {
+   "file": "ground/UnderSnow.png"
+  },
+  "Ground-WireField--5-0": {
+   "file": "ground/WireField.png"
+  },
+  "Plant-Bare_Alder--5-0": {
+   "file": "plants/Bare_Alder.png",
+   "outline": [
+    0.5,
+    0.478,
+    0.985,
+    0.522
+   ],
+   "size": [
+    7.918,
+    13.399
+   ]
+  },
+  "Plant-Bare_Beech--5-0": {
+   "file": "plants/Bare_Beech.png",
+   "outline": [
+    0.5,
+    0.4686,
+    0.985,
+    0.5314
+   ],
+   "size": [
+    9.773,
+    16.096
+   ]
+  },
+  "Plant-Bare_Birch--5-0": {
+   "file": "plants/Bare_Birch.png",
+   "outline": [
+    0.5,
+    0.478,
+    0.985,
+    0.522
+   ],
+   "size": [
+    9.05,
+    15.083
+   ]
+  },
+  "Plant-Bare_Bush--5-0": {
+   "file": "plants/Bare_Bush.png",
+   "outline": [
+    0.5,
+    0.4874,
+    0.985,
+    0.5126
+   ],
+   "size": [
+    1.421,
+    3.197
+   ]
+  },
+  "Plant-Bare_Oak--5-0": {
+   "file": "plants/Bare_Oak.png",
+   "outline": [
+    0.5,
+    0.4529,
+    0.985,
+    0.5471
+   ],
+   "size": [
+    9.475,
+    16.318
+   ]
+  },
+  "Plant-Bare_Pole--5-0": {
+   "file": "plants/Bare_Pole.png",
+   "outline": [
+    0.5,
+    0.4874,
+    0.985,
+    0.5126
+   ],
+   "size": [
+    3.876,
+    8.86
+   ]
+  },
+  "Plant-Bay_Young--5-0": {
+   "file": "plants/Bay_Young.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    1.523,
+    4.569
+   ]
+  },
+  "Plant-Beech_Holding--5-0": {
+   "file": "plants/Beech_Holding.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    2.03,
+    4.315
+   ]
+  },
+  "Plant-Beech_Young--5-0": {
+   "file": "plants/Beech_Young.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    0.635,
+    2.792
+   ]
+  },
+  "Plant-Birch--5-0": {
+   "file": "plants/Birch.png",
+   "outline": [
+    0.558,
+    0.4749,
+    0.985,
+    0.5251
+   ],
+   "size": [
+    8.949,
+    14.739
+   ]
+  },
+  "Plant-Birch_Clump--5-0": {
+   "file": "plants/Birch_Clump.png",
+   "outline": [
+    0.558,
+    0.4466,
+    0.985,
+    0.5534
+   ],
+   "size": [
+    5.352,
+    9.099
+   ]
+  },
+  "Plant-Birch_White--5-0": {
+   "file": "plants/Birch_White.png",
+   "outline": [
+    0.558,
+    0.478,
+    0.985,
+    0.522
+   ],
+   "size": [
+    5.319,
+    9.308
+   ]
+  },
+  "Plant-Branch_Fallen--5-0": {
+   "file": "plants/Branch_Fallen.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    0.558,
+    1.523
+   ]
+  },
+  "Plant-Branch_Oak--5-0": {
+   "file": "plants/Branch_Oak.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    0.635,
+    2.03
+   ]
+  },
+  "Plant-Brush_Guajillo--5-0": {
+   "file": "plants/Brush_Guajillo.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    1.015,
+    2.03
+   ]
+  },
+  "Plant-Brush_Thorn--5-0": {
+   "file": "plants/Brush_Thorn.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    1.015,
+    2.157
+   ]
+  },
+  "Plant-Bush_Brown--5-0": {
+   "file": "plants/Bush_Brown.png",
+   "outline": [
+    0.5,
+    0.4874,
+    0.985,
+    0.5126
+   ],
+   "size": [
+    0.795,
+    1.987
+   ]
+  },
+  "Plant-Cedar_Old--5-0": {
+   "file": "plants/Cedar_Old.png",
+   "outline": [
+    0.35,
+    0.4309,
+    0.985,
+    0.5691
+   ],
+   "size": [
+    15.862,
+    26.095
+   ]
+  },
+  "Plant-Cedar_Red--5-0": {
+   "file": "plants/Cedar_Red.png",
+   "outline": [
+    0.35,
+    0.4623,
+    0.985,
+    0.5377
+   ],
+   "size": [
+    4.605,
+    21.49
+   ]
+  },
+  "Plant-Cypress_Bald--5-0": {
+   "file": "plants/Cypress_Bald.png",
+   "outline": [
+    0.35,
+    0.4623,
+    0.985,
+    0.5377
+   ],
+   "size": [
+    14.898,
+    23.631
+   ]
+  },
+  "Plant-Cypress_Knees--5-0": {
+   "file": "plants/Cypress_Knees.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    0.228,
+    0.863
+   ]
+  },
+  "Plant-Cypress_Pole--5-0": {
+   "file": "plants/Cypress_Pole.png",
+   "outline": [
+    0.35,
+    0.4749,
+    0.985,
+    0.5251
+   ],
+   "size": [
+    7.645,
+    14.27
+   ]
+  },
+  "Plant-Cypress_Young--5-0": {
+   "file": "plants/Cypress_Young.png",
+   "outline": [
+    0.35,
+    0.4843,
+    0.985,
+    0.5157
+   ],
+   "size": [
+    1.287,
+    5.148
+   ]
+  },
+  "Plant-Fir_Douglas--5-0": {
+   "file": "plants/Fir_Douglas.png",
+   "outline": [
+    0.35,
+    0.4717,
+    0.985,
+    0.5283
+   ],
+   "size": [
+    4.633,
+    25.738
+   ]
+  },
+  "Plant-Fir_Old--5-0": {
+   "file": "plants/Fir_Old.png",
+   "outline": [
+    0.35,
+    0.4498,
+    0.985,
+    0.5502
+   ],
+   "size": [
+    19.995,
+    31.787
+   ]
+  },
+  "Plant-Fir_Young--5-0": {
+   "file": "plants/Fir_Young.png",
+   "outline": [
+    0.35,
+    0.478,
+    0.985,
+    0.522
+   ],
+   "size": [
+    1.802,
+    5.148
+   ]
+  },
+  "Plant-Hemlock_Old--5-0": {
+   "file": "plants/Hemlock_Old.png",
+   "outline": [
+    0.35,
+    0.4561,
+    0.985,
+    0.5439
+   ],
+   "size": [
+    17.837,
+    28.54
+   ]
+  },
+  "Plant-Hemlock_Pole--5-0": {
+   "file": "plants/Hemlock_Pole.png",
+   "outline": [
+    0.35,
+    0.4749,
+    0.985,
+    0.5251
+   ],
+   "size": [
+    6.128,
+    14.809
+   ]
+  },
+  "Plant-Hemlock_Young--5-0": {
+   "file": "plants/Hemlock_Young.png",
+   "outline": [
+    0.35,
+    0.478,
+    0.985,
+    0.522
+   ],
+   "size": [
+    1.282,
+    4.614
+   ]
+  },
+  "Plant-Juniper--5-0": {
+   "file": "plants/Juniper.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    1.777,
+    3.807
+   ]
+  },
+  "Plant-Log_Fallen--5-0": {
+   "file": "plants/Log_Fallen.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    2.284,
+    6.091
+   ]
+  },
+  "Plant-Log_Giant--5-0": {
+   "file": "plants/Log_Giant.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    4.569,
+    11.168
+   ]
+  },
+  "Plant-Log_Mossy--5-0": {
+   "file": "plants/Log_Mossy.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    2.284,
+    6.599
+   ]
+  },
+  "Plant-Log_Nurse--5-0": {
+   "file": "plants/Log_Nurse.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    6.599,
+    15.228
+   ]
+  },
+  "Plant-Maple_Bigleaf--5-0": {
+   "file": "plants/Maple_Bigleaf.png",
+   "outline": [
+    0.702,
+    0.4309,
+    0.985,
+    0.5691
+   ],
+   "size": [
+    9.683,
+    15.799
+   ]
+  },
+  "Plant-Maple_Gold--5-0": {
+   "file": "plants/Maple_Gold.png",
+   "outline": [
+    0.594,
+    0.4623,
+    0.985,
+    0.5377
+   ],
+   "size": [
+    6.202,
+    10.337
+   ]
+  },
+  "Plant-Maple_Mossy--5-0": {
+   "file": "plants/Maple_Mossy.png",
+   "outline": [
+    0.63,
+    0.4623,
+    0.985,
+    0.5377
+   ],
+   "size": [
+    5.221,
+    10.442
+   ]
+  },
+  "Plant-Maple_Pole--5-0": {
+   "file": "plants/Maple_Pole.png",
+   "outline": [
+    0.558,
+    0.4843,
+    0.985,
+    0.5157
+   ],
+   "size": [
+    3.429,
+    6.594
+   ]
+  },
+  "Plant-Maple_Red--5-0": {
+   "file": "plants/Maple_Red.png",
+   "outline": [
+    0.612,
+    0.4655,
+    0.985,
+    0.5345
+   ],
+   "size": [
+    8.371,
+    14.126
+   ]
+  },
+  "Plant-Maple_Sapling--5-0": {
+   "file": "plants/Maple_Sapling.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    0.761,
+    2.792
+   ]
+  },
+  "Plant-Maple_Scarlet--5-0": {
+   "file": "plants/Maple_Scarlet.png",
+   "outline": [
+    0.612,
+    0.4655,
+    0.985,
+    0.5345
+   ],
+   "size": [
+    5.2,
+    8.84
+   ]
+  },
+  "Plant-Maple_Sugar--5-0": {
+   "file": "plants/Maple_Sugar.png",
+   "outline": [
+    0.594,
+    0.4592,
+    0.985,
+    0.5408
+   ],
+   "size": [
+    10.127,
+    17.055
+   ]
+  },
+  "Plant-Maple_Vine--5-0": {
+   "file": "plants/Maple_Vine.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    1.777,
+    4.315
+   ]
+  },
+  "Plant-Maple_Young--5-0": {
+   "file": "plants/Maple_Young.png",
+   "outline": [
+    0.72,
+    0.478,
+    0.985,
+    0.522
+   ],
+   "size": [
+    2.364,
+    5.253
+   ]
+  },
+  "Plant-Mesquite--5-0": {
+   "file": "plants/Mesquite.png",
+   "outline": [
+    0.675,
+    0.4372,
+    0.985,
+    0.5628
+   ],
+   "size": [
+    3.45,
+    5.838
+   ]
+  },
+  "Plant-Mesquite_Fallen--5-0": {
+   "file": "plants/Mesquite_Fallen.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    1.523,
+    3.553
+   ]
+  },
+  "Plant-Mesquite_Young--5-0": {
+   "file": "plants/Mesquite_Young.png",
+   "outline": [
+    0.765,
+    0.4372,
+    0.985,
+    0.5628
+   ],
+   "size": [
+    1.289,
+    2.837
+   ]
+  },
+  "Plant-Oak_Holding--5-0": {
+   "file": "plants/Oak_Holding.png",
+   "outline": [
+    0.63,
+    0.4686,
+    0.985,
+    0.5314
+   ],
+   "size": [
+    3.139,
+    6.801
+   ]
+  },
+  "Plant-Oak_Live--5-0": {
+   "file": "plants/Oak_Live.png",
+   "outline": [
+    0.72,
+    0.4247,
+    0.985,
+    0.5753
+   ],
+   "size": [
+    7.816,
+    11.984
+   ]
+  },
+  "Plant-Oak_Motte--5-0": {
+   "file": "plants/Oak_Motte.png",
+   "outline": [
+    0.72,
+    0.4247,
+    0.985,
+    0.5753
+   ],
+   "size": [
+    5.2,
+    8.32
+   ]
+  },
+  "Plant-Oak_Red--5-0": {
+   "file": "plants/Oak_Red.png",
+   "outline": [
+    0.585,
+    0.4561,
+    0.985,
+    0.5439
+   ],
+   "size": [
+    9.722,
+    15.862
+   ]
+  },
+  "Plant-Oak_Rust--5-0": {
+   "file": "plants/Oak_Rust.png",
+   "outline": [
+    0.585,
+    0.4561,
+    0.985,
+    0.5439
+   ],
+   "size": [
+    6.128,
+    10.213
+   ]
+  },
+  "Plant-Oak_Rusty--5-0": {
+   "file": "plants/Oak_Rusty.png",
+   "outline": [
+    0.648,
+    0.4623,
+    0.985,
+    0.5377
+   ],
+   "size": [
+    6.857,
+    11.605
+   ]
+  },
+  "Plant-Oak_Scrub--5-0": {
+   "file": "plants/Oak_Scrub.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    0.761,
+    2.03
+   ]
+  },
+  "Plant-Oak_Turkey--5-0": {
+   "file": "plants/Oak_Turkey.png",
+   "outline": [
+    0.675,
+    0.4686,
+    0.985,
+    0.5314
+   ],
+   "size": [
+    3.436,
+    6.871
+   ]
+  },
+  "Plant-Oak_Turkey_Twin--5-0": {
+   "file": "plants/Oak_Turkey_Twin.png",
+   "outline": [
+    0.675,
+    0.4623,
+    0.985,
+    0.5377
+   ],
+   "size": [
+    3.401,
+    6.278
+   ]
+  },
+  "Plant-Palmetto--5-0": {
+   "file": "plants/Palmetto.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    0.66,
+    1.371
+   ]
+  },
+  "Plant-Pear--5-0": {
+   "file": "plants/Pear.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    0.66,
+    1.32
+   ]
+  },
+  "Plant-Pine_Bottlebrush--5-0": {
+   "file": "plants/Pine_Bottlebrush.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    0.406,
+    2.284
+   ]
+  },
+  "Plant-Pine_East--5-0": {
+   "file": "plants/Pine_East.png",
+   "outline": [
+    0.35,
+    0.4655,
+    0.985,
+    0.5345
+   ],
+   "size": [
+    8.17,
+    13.788
+   ]
+  },
+  "Plant-Pine_Fallen--5-0": {
+   "file": "plants/Pine_Fallen.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    3.046,
+    7.614
+   ]
+  },
+  "Plant-Pine_Longleaf--5-0": {
+   "file": "plants/Pine_Longleaf.png",
+   "outline": [
+    0.35,
+    0.478,
+    0.985,
+    0.522
+   ],
+   "size": [
+    8.681,
+    13.277
+   ]
+  },
+  "Plant-Pine_Longleaf_Pole--5-0": {
+   "file": "plants/Pine_Longleaf_Pole.png",
+   "outline": [
+    0.35,
+    0.4843,
+    0.985,
+    0.5157
+   ],
+   "size": [
+    4.375,
+    8.236
+   ]
+  },
+  "Plant-Pine_Sapling--5-0": {
+   "file": "plants/Pine_Sapling.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    0.457,
+    2.792
+   ]
+  },
+  "Plant-Pine_Stump--5-0": {
+   "file": "plants/Pine_Stump.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    0.203,
+    0.406
+   ]
+  },
+  "Plant-Pine_White--5-0": {
+   "file": "plants/Pine_White.png",
+   "outline": [
+    0.35,
+    0.4686,
+    0.985,
+    0.5314
+   ],
+   "size": [
+    11.325,
+    20.59
+   ]
+  },
+  "Plant-Spruce_Blue--5-0": {
+   "file": "plants/Spruce_Blue.png",
+   "outline": [
+    0.35,
+    0.4749,
+    0.985,
+    0.5251
+   ],
+   "size": [
+    3.07,
+    14.327
+   ]
+  },
+  "Plant-Spruce_Hemlock--5-0": {
+   "file": "plants/Spruce_Hemlock.png",
+   "outline": [
+    0.35,
+    0.4717,
+    0.985,
+    0.5283
+   ],
+   "size": [
+    3.589,
+    18.457
+   ]
+  },
+  "Plant-Spruce_Sitka--5-0": {
+   "file": "plants/Spruce_Sitka.png",
+   "outline": [
+    0.35,
+    0.4372,
+    0.985,
+    0.5628
+   ],
+   "size": [
+    24.609,
+    38.452
+   ]
+  },
+  "Plant-Spruce_Young--5-0": {
+   "file": "plants/Spruce_Young.png",
+   "outline": [
+    0.35,
+    0.478,
+    0.985,
+    0.522
+   ],
+   "size": [
+    1.538,
+    4.614
+   ]
+  },
+  "Plant-Stump_Cut--5-0": {
+   "file": "plants/Stump_Cut.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    0.228,
+    0.431
+   ]
+  },
+  "Plant-Stump_Giant--5-0": {
+   "file": "plants/Stump_Giant.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    0.406,
+    0.863
+   ]
+  },
+  "Plant-Stump_Nurse--5-0": {
+   "file": "plants/Stump_Nurse.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    0.761,
+    2.284
+   ]
+  },
+  "Plant-Sumac_Bush--5-0": {
+   "file": "plants/Sumac_Bush.png",
+   "outline": [
+    0.828,
+    0.4843,
+    0.985,
+    0.5157
+   ],
+   "size": [
+    1.353,
+    3.045
+   ]
+  },
+  "Plant-Tupelo--5-0": {
+   "file": "plants/Tupelo.png",
+   "outline": [
+    0.54,
+    0.4623,
+    0.985,
+    0.5377
+   ],
+   "size": [
+    10.464,
+    16.742
+   ]
+  },
+  "Plant-Tupelo_Young--5-0": {
+   "file": "plants/Tupelo_Young.png",
+   "outline": [
+    0.35,
+    0.49,
+    0.985,
+    0.51
+   ],
+   "size": [
+    1.777,
+    6.091
+   ]
+  },
+  "Skin-Barn--5-0": {
+   "file": "objects/Barn.png"
+  },
+  "Skin-BarnInside--5-0": {
+   "file": "objects/BarnInside.png"
+  },
+  "Skin-Boulder--5-0": {
+   "file": "objects/Boulder.png"
+  },
+  "Skin-BoulderPale--5-0": {
+   "file": "objects/BoulderPale.png"
+  },
+  "Skin-Bunkhouse--5-0": {
+   "file": "objects/Bunkhouse.png"
+  },
+  "Skin-BunkhouseInside--5-0": {
+   "file": "objects/BunkhouseInside.png"
+  },
+  "Skin-BunkhouseRoof--5-0": {
+   "file": "objects/BunkhouseRoof.png"
+  },
+  "Skin-Cabin--5-0": {
+   "file": "objects/Cabin.png"
+  },
+  "Skin-CabinInside--5-0": {
+   "file": "objects/CabinInside.png"
+  },
+  "Skin-CedarFence--5-0": {
+   "file": "objects/CedarFence.png"
+  },
+  "Skin-DonkeyEngine--5-0": {
+   "file": "objects/DonkeyEngine.png"
+  },
+  "Skin-Farmhouse--5-0": {
+   "file": "objects/Farmhouse.png"
+  },
+  "Skin-FarmhouseInside--5-0": {
+   "file": "objects/FarmhouseInside.png"
+  },
+  "Skin-Fence--5-0": {
+   "file": "objects/Fence.png"
+  },
+  "Skin-FireTower--5-0": {
+   "file": "objects/FireTower.png"
+  },
+  "Skin-FishingShack--5-0": {
+   "file": "objects/FishingShack.png"
+  },
+  "Skin-FishingShackBoat--5-0": {
+   "file": "objects/FishingShackBoat.png"
+  },
+  "Skin-FishingShackDeck--5-0": {
+   "file": "objects/FishingShackDeck.png"
+  },
+  "Skin-FishingShackInside--5-0": {
+   "file": "objects/FishingShackInside.png"
+  },
+  "Skin-FishingShackWalls--5-0": {
+   "file": "objects/FishingShackWalls.png"
+  },
+  "Skin-LineShack--5-0": {
+   "file": "objects/LineShack.png"
+  },
+  "Skin-LineShackInside--5-0": {
+   "file": "objects/LineShackInside.png"
+  },
+  "Skin-Log--5-0": {
+   "file": "objects/Log.png"
+  },
+  "Skin-LogBridge--5-0": {
+   "file": "objects/LogBridge.png"
+  },
+  "Skin-MineEntrance--5-0": {
+   "file": "objects/MineEntrance.png"
+  },
+  "Skin-RangeAmmo--5-0": {
+   "file": "objects/RangeAmmo.png"
+  },
+  "Skin-RangeShack--5-0": {
+   "file": "objects/RangeShack.png"
+  },
+  "Skin-Rock--5-0": {
+   "file": "objects/Rock.png"
+  },
+  "Skin-RockPale--5-0": {
+   "file": "objects/RockPale.png"
+  },
+  "Skin-RuinedCabin--5-0": {
+   "file": "objects/RuinedCabin.png"
+  },
+  "Skin-Sign--5-0": {
+   "file": "objects/Sign.png"
+  },
+  "Skin-Slab--5-0": {
+   "file": "objects/Slab.png"
+  },
+  "Skin-SlabPale--5-0": {
+   "file": "objects/SlabPale.png"
+  },
+  "Skin-StoneShelter--5-0": {
+   "file": "objects/StoneShelter.png"
+  },
+  "Skin-StoneTank--5-0": {
+   "file": "objects/StoneTank.png"
+  },
+  "Skin-StoneWall--5-0": {
+   "file": "objects/StoneWall.png"
+  },
+  "Skin-Stump--5-0": {
+   "file": "objects/Stump.png"
+  },
+  "Skin-TargetDeer--5-0": {
+   "file": "objects/TargetDeer.png"
+  },
+  "Skin-TargetFoam--5-0": {
+   "file": "objects/TargetFoam.png"
+  },
+  "Skin-TargetGrid--5-0": {
+   "file": "objects/TargetGrid.png"
+  },
+  "Skin-TargetRings--5-0": {
+   "file": "objects/TargetRings.png"
+  },
+  "Skin-TrapperCabin--5-0": {
+   "file": "objects/TrapperCabin.png"
+  },
+  "Skin-TrapperCabinInside--5-0": {
+   "file": "objects/TrapperCabinInside.png"
+  },
+  "Skin-TreeStand--5-0": {
+   "file": "objects/TreeStand.png"
+  },
+  "Skin-Trestle--5-0": {
+   "file": "objects/Trestle.png"
+  },
+  "Skin-TrestleDeck--5-0": {
+   "file": "objects/TrestleDeck.png"
+  },
+  "Skin-Trough--5-0": {
+   "file": "objects/Trough.png"
+  },
+  "Skin-Truck--5-0": {
+   "file": "objects/Truck.png"
+  },
+  "Skin-TruckBed--5-0": {
+   "file": "objects/TruckBed.png"
+  },
+  "Skin-TruckBedIn--5-0": {
+   "file": "objects/TruckBedIn.png"
+  },
+  "Skin-TruckBumpers--5-0": {
+   "file": "objects/TruckBumpers.png"
+  },
+  "Skin-TruckDoorLeft--5-0": {
+   "file": "objects/TruckDoorLeft.png"
+  },
+  "Skin-TruckDoorRight--5-0": {
+   "file": "objects/TruckDoorRight.png"
+  },
+  "Skin-TruckFenders--5-0": {
+   "file": "objects/TruckFenders.png"
+  },
+  "Skin-TruckGlass--5-0": {
+   "file": "objects/TruckGlass.png"
+  },
+  "Skin-TruckHood--5-0": {
+   "file": "objects/TruckHood.png"
+  },
+  "Skin-TruckInside--5-0": {
+   "file": "objects/TruckInside.png"
+  },
+  "Skin-TruckNose--5-0": {
+   "file": "objects/TruckNose.png"
+  },
+  "Skin-TruckTailgate--5-0": {
+   "file": "objects/TruckTailgate.png"
+  },
+  "Skin-TruckTrim--5-0": {
+   "file": "objects/TruckTrim.png"
+  },
+  "Skin-TruckWheel--5-0": {
+   "file": "objects/TruckWheel.png"
+  },
+  "Skin-Windmill--5-0": {
+   "file": "objects/Windmill.png"
+  },
+  "Skin-WindmillHead--5-0": {
+   "file": "objects/WindmillHead.png"
+  },
+  "Skin-WindmillWheel--5-0": {
+   "file": "objects/WindmillWheel.png"
+  },
+  "Skin-Woodpile--5-0": {
+   "file": "objects/Woodpile.png"
+  }
+ }
+}

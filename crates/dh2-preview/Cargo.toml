@@ -1,0 +1,17 @@
+[package]
+name = "dh2-preview"
+description = "Shows the maps of Deer Hunter II with modern graphics"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+bytemuck = { version = "1", features = ["derive"] }
+dh2-formats = { path = "../dh2-formats" }
+dh2-game = { path = "../dh2-game" }
+glam = { version = "0.32", features = ["bytemuck"] }
+png = "0.17"
+pollster = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wgpu = { version = "30", default-features = false, features = ["std", "wgsl", "vulkan", "dx12"] }
+winit = "0.30"

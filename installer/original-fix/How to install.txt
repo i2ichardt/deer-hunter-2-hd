@@ -1,0 +1,40 @@
+DEER HUNTER II FOR WINDOWS 10 AND 11
+====================================
+
+You need your own Deer Hunter II CD (the 1998 game), or a copy of it (an .iso
+disc image file).
+
+
+INSTALL
+-------
+
+1. Unzip this download (right-click it, "Extract All...").
+
+2. Do ONE of these:
+   - Put the Deer Hunter II CD in the drive (or double-click its .iso file),
+     then double-click "Install Deer Hunter II".
+   - Or drag the .iso file onto "Install Deer Hunter II" and let go.
+
+   If Windows says "Windows protected your PC", click "More info", then
+   "Run anyway".
+
+3. When it says it's done, click Yes to play.
+
+From then on, use the "Deer Hunter II" icon on your desktop or in the Start
+menu. Don't start the game from the CD itself: that is what crashes.
+
+
+WHILE PLAYING
+-------------
+
+Arrow keys       Walk and turn
+Click the gun    Raise it, then click again to shoot. Right-click puts it down
+Walk & Look      Look around with the mouse. Right-click gives the pointer back
+Ctrl+Shift+F12   Closes the game at any time
+
+
+UNINSTALL
+---------
+
+Delete the "Deer Hunter II" folder in your user folder
+(C:\Users\<your name>\Deer Hunter II) and the "Deer Hunter II" icons.
