@@ -227,6 +227,8 @@ pub struct Menu {
     /// The weapon and the piece of equipment being looked at.
     weapon: u32,
     item: u32,
+    /// After how many milliseconds the main menu starts to scroll by itself.
+    pub scrolls_after: u32,
     scroll: i32,
     scrolling: bool,
     scroll_step: u32,
@@ -272,6 +274,8 @@ impl Menu {
             time: 0,
             weapon: 0,
             item: 1,
+            // 100 ticks of a timer of 0.1 seconds, and then one more.
+            scrolls_after: 10_000,
             scroll: 0,
             bare: false,
             scrolling: false,
@@ -371,7 +375,8 @@ impl Menu {
         name.ends_with(".png").then_some((name, SIDE + self.scrolled()))
     }
 
-    fn scrolled(&self) -> i32 {
+    /// How far the main menu has scrolled, of 640.
+    pub fn scrolled(&self) -> i32 {
         if self.screen == Screen::Main { self.scroll } else { 0 }
     }
 
@@ -607,8 +612,7 @@ impl Menu {
         if self.screen != Screen::Main {
             return;
         }
-        // 100 ticks of a timer of 0.1 seconds, and then one more.
-        if self.scroll == 0 && now.wrapping_sub(self.opened) > 10_000 {
+        if self.scroll == 0 && now.wrapping_sub(self.opened) > self.scrolls_after {
             self.scrolling = true;
         }
         if now.wrapping_sub(self.scroll_step) > 10 {

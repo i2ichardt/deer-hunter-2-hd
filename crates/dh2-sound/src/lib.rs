@@ -339,7 +339,7 @@ mod tests {
         assert_eq!(events::find("ASSkylark"), Some(76));
         assert_eq!(events::catalog_name(196).unwrap(), "OtherSounds-OSRutCall--20-0");
         assert_eq!(events::catalog_name(events::CRITTERS + 9).unwrap(), "CritterSounds-CSLeaves--20-0");
-        assert_eq!(events::all().count(), 195 + 14);
+        assert_eq!(events::all().count(), 195 + 26);
     }
 
     #[test]

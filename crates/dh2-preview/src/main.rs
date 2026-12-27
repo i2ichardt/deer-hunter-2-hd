@@ -42,6 +42,7 @@ dh2-preview GAME MAP --shot OUT.png [OPTIONS]     takes a picture without a wind
   --row CLIP,SECONDS  every kind of deer in a row instead: clip 0 stands, 1 walks, 2 feeds,
                   3 runs, 4 falls, 5 scrapes, 6 and 7 look around, 8 jumps
   --tree NUMBER,FEET  so far from one of the trees near the truck
+  --kind NAME,FEET,PITCH  so far from the first big plant of that kind near the truck, looking up so many degrees
   --strike COUNT,DEGREES,SIZE  so many shots into what is ahead, so far apart: SIZE is half a
                   bullet's width in units of 3 inches, or 0 for arrows
   --film CLIP,COUNT  so many moments of a clip side by side instead
@@ -128,6 +129,19 @@ fn shot(game: &Path, map: &str, out: &Path, options: &[String]) -> Any<()> {
                 all.sort_by(|a, b| a.distance(mid).total_cmp(&b.distance(mid)));
                 let p = *all.get(n as usize).ok_or("there aren't so many trees")? + glam::Vec2::from_angle(0.8) * far * 4.0;
                 (cam.eye.x, cam.eye.y, cam.yaw, cam.pitch) = (p.x, p.y, 0.8 + std::f32::consts::PI, 0.0);
+            }
+            "--kind" => {
+                let (name, rest) = v.split_once(',').ok_or("--kind needs a name")?;
+                let [far, pitch] = numbers(rest)?;
+                let kind = scene.kind_names.iter().position(|n| n.contains(name)).ok_or(format!("there is no {name}"))?;
+                let mid = scene.truck.map_or(cam.eye.truncate(), |t| t.0);
+                let at = |i: &dh2_preview::scene::Instance| glam::Vec2::new(i.pos[0], i.pos[1]);
+                let mut all: Vec<_> = scene.plants.iter().filter(|p| p.0 == kind).map(|p| (at(&p.1), p.1.size)).collect();
+                let big = all.iter().map(|p| p.1).fold(0.0, f32::max) * 0.8;
+                all.retain(|p| p.1 > big);
+                all.sort_by(|a, b| a.0.distance(mid).total_cmp(&b.0.distance(mid)));
+                let p = all.first().ok_or("none of them grows here")?.0 + glam::Vec2::from_angle(0.8) * far * 4.0;
+                (cam.eye.x, cam.eye.y, cam.yaw, cam.pitch) = (p.x, p.y, 0.8 + std::f32::consts::PI, pitch.to_radians());
             }
             "--thing" => {
                 let (name, rest) = v.split_once(',').ok_or("--thing needs a name")?;

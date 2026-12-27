@@ -20,6 +20,7 @@ mod keys;
 mod settings;
 mod rest;
 mod solid;
+mod splash;
 mod test;
 mod voice;
 mod weapon;
@@ -138,10 +139,11 @@ struct App {
 impl App {
     fn open(&mut self, events: &ActiveEventLoop) -> Any<()> {
         let full = self.full.then_some(Fullscreen::Borderless(None));
-        let look = Window::default_attributes().with_title("Deer Hunter II").with_inner_size(winit::dpi::LogicalSize::new(1600, 900)).with_fullscreen(full).with_active(!self.quiet).with_skip_taskbar(self.quiet).with_window_icon(Icon::from_resource(1, None).ok());
+        let look = Window::default_attributes().with_title("Deer Hunter II").with_inner_size(winit::dpi::LogicalSize::new(1600, 900)).with_fullscreen(full).with_active(!self.quiet).with_skip_taskbar(self.quiet).with_window_icon(Icon::from_resource(1, None).ok()).with_visible(false);
         // A test isn't to be in anybody's way.
         let look = if self.quiet { look.with_position(winit::dpi::PhysicalPosition::new(-20000, -20000)) } else { look };
         let window = Arc::new(events.create_window(look)?);
+        let splash = splash::Splash::show(&window, &self.dir);
         let (Card { device, queue, adapter }, surface) = card(Some(&window))?;
         let surface = surface.ok_or("the window can't be drawn to")?;
         let size = window.inner_size();
@@ -166,7 +168,7 @@ impl App {
             (game, _) => game?,
         };
         game.is_full_screen(self.full);
-        game.open();
+        game.open(&splash);
         window.set_min_inner_size(Some(winit::dpi::LogicalSize::new(640, 480)));
         self.shown = Some(Shown { window, surface, config, device, queue, game });
         self.last = Instant::now();
@@ -422,7 +424,15 @@ fn run(mut args: Vec<String>) -> Any<()> {
     let full = !window && !quiet && settings::Settings::beside(&save).full_screen;
     let mut app = App { dir, save, full, quiet, shown: None, last: Instant::now(), pointer: None, front: !quiet, failed: None, copying: None, pads: if quiet { None } else { pads::Pads::open() } };
     EventLoop::new()?.run_app(&mut app)?;
-    app.failed.map_or(Ok(()), |e| Err(e.into()))
+    let failed = app.failed.take();
+    // The window must not cover the message, if there is one.
+    if let Some(s) = &app.shown {
+        s.window.set_visible(false);
+    }
+    // The program ends right after this. Taking the graphics card's things apart first would only
+    // give the driver's own threads a chance to crash: NVIDIA's did, with DirectX 12.
+    std::mem::forget(app);
+    failed.map_or(Ok(()), |e| Err(e.into()))
 }
 
 fn main() {

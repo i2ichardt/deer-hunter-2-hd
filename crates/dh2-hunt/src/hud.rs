@@ -4,6 +4,7 @@
 use std::f32::consts::FRAC_PI_2;
 use crate::art::fade_edges;
 use crate::cheats::Cheat;
+use crate::kit::GPS;
 use crate::keys::{Action, Keys};
 use crate::hunt::{FOOT, Hunt};
 use crate::overlay::{Align, Color, Image, Overlay, WHITE};
@@ -26,6 +27,8 @@ const DARK: Color = [0.02, 0.025, 0.03, 1.0];
 const TEXT: Color = [0.88, 0.90, 0.92, 1.0];
 const FAINT: Color = [0.60, 0.64, 0.68, 0.85];
 const GOLD: Color = [0.98, 0.78, 0.42, 1.0];
+/// What the GPS shows.
+const GREEN: Color = [0.62, 0.95, 0.45, 1.0];
 
 /// Places to the left and to the right of the screen, and how far everything is from its edges.
 const MARGIN: f32 = 50.0;
@@ -128,6 +131,9 @@ impl Hud {
         }
         for p in [h.kit.decoy.map(|d| d.0), h.kit.dripper].into_iter().flatten().filter_map(|p| on(p, false)) {
             dot(o, p, 3.0, [0.35, 0.85, 0.35, 1.0]);
+        }
+        for p in h.places.iter().filter(|_| h.kit.has(GPS)).filter_map(|m| on(m.1, true)) {
+            dot(o, p, 3.4, GREEN);
         }
         if let Some(p) = more.truck.and_then(|p| on(p, true)) {
             dot(o, p, 4.0, [0.10, 0.35, 0.90, 1.0]);
@@ -286,6 +292,7 @@ fn compass(o: &mut Overlay, h: &Hunt, view: &Camera, s: Vec2, u: f32) {
         o.pointer([m.x - r, m.y - r, m.x + r, m.y + r], WHITE, (to - heading).to_radians());
         below += 28.0 * u;
     }
+    marks(o, h, view, s, u);
     let Some(herd) = &h.herd else { return };
     for i in h.hit.iter().filter(|&&i| herd.world.deer[i].lying) {
         let d = herd.place(*i).0 - Vec2::new(view.eye.x, view.eye.y);
@@ -293,6 +300,32 @@ fn compass(o: &mut Overlay, h: &Hunt, view: &Camera, s: Vec2, u: f32) {
         let x = x + to / 90.0 * half;
         o.shape([x - 4.0 * u, y + 12.0 * u, x + 4.0 * u, y + 20.0 * u], GOLD, [0.0; 4], 4.0 * u, 0.0);
         o.text(&format!("{:.0} ft", d.length() / FOOT), x, below + 14.0 * u, 18.0 * u, GOLD, Align::Middle);
+    }
+}
+
+/// Over the compass, the marks on the GPS: in which direction they are, and how far. Those behind
+/// the hunter are at its ends, with an arrow.
+fn marks(o: &mut Overlay, h: &Hunt, view: &Camera, s: Vec2, u: f32) {
+    let mut taken: Vec<[f32; 3]> = Vec::new();
+    for (name, to, far) in h.bearings(view) {
+        let end = to.abs() > 80.0;
+        let x = s.x / 2.0 + to.clamp(-80.0, 80.0) / 90.0 * 400.0 * u;
+        let feet = format!("{far:.0} ft");
+        let text = match () {
+            _ if !end => feet,
+            _ if to < 0.0 => format!("\u{2039} {feet}"),
+            _ => format!("{feet} \u{203a}"),
+        };
+        let half = (o.width(&text, 16.0 * u) + 28.0 * u) / 2.0 + 5.0 * u;
+        o.shape([x - 1.5 * u, 50.0 * u, x + 1.5 * u, 58.0 * u], GREEN, [0.0; 4], 1.5 * u, 0.0);
+        // Nearer ones come first; the others go above them, or only have a line on the compass.
+        let Some(y) = [38.0, 13.0].map(|y| y * u).into_iter().find(|y| taken.iter().all(|t| t[1] != *y || (t[0] - x).abs() > t[2] + half + 3.0 * u)) else { continue };
+        taken.push([x, y, half]);
+        o.shape([x - half, y - 11.0 * u, x + half, y + 11.0 * u], SLATE, [GREEN[0], GREEN[1], GREEN[2], 0.45], 11.0 * u, 1.0 * u);
+        let at = x - half + 11.0 * u;
+        o.shape([at - 9.0 * u, y - 9.0 * u, at + 9.0 * u, y + 9.0 * u], GREEN, [0.0; 4], 9.0 * u, 0.0);
+        o.letters(&name.to_string(), at, y, 15.0 * u, DARK, Align::Middle);
+        o.text(&text, at + 14.0 * u, y, 16.0 * u, TEXT, Align::Left);
     }
 }
 

@@ -2,6 +2,7 @@
 //! place that was struck, which the shader draws again with a hole in it. Arrows stay in there.
 
 use crate::scene::{Instance, Scene, Vertex};
+use crate::truck::{self, Kind, Pane};
 use glam::{Mat3, Quat, Vec2, Vec3};
 
 /// More holes than this are forgotten, the oldest first, and so are those of so many corners.
@@ -27,6 +28,8 @@ pub enum Stuff {
     Rubber,
     /// Not struck, but what sticks in there.
     Arrow,
+    /// Pieces of a broken window or lamp.
+    Shard,
 }
 
 impl Stuff {
@@ -71,7 +74,49 @@ pub struct Hole {
     pub stuff: Stuff,
     pub corners: Vec<Corner>,
     pub place: Instance,
+    /// The object that was struck, and the first corner of its face.
+    pub object: Option<(usize, usize)>,
+    /// What still flies.
+    bits: Vec<Bit>,
+    falls: Option<Fall>,
 }
+
+/// Something that falls to the ground in one piece.
+#[derive(Debug, Clone)]
+struct Fall {
+    age: f32,
+    /// How long it takes.
+    time: f32,
+    velocity: Vec3,
+    /// How it lies then, and around what it turns once on its way.
+    end: Quat,
+    axis: Vec3,
+    /// Its corners and the way they look, as it was.
+    was: Vec<[Vec3; 2]>,
+}
+
+/// A piece of glass in the air, which is a triangle.
+#[derive(Debug, Clone)]
+struct Bit {
+    at: Vec3,
+    velocity: Vec3,
+    axis: Vec3,
+    turn: f32,
+    spin: f32,
+    size: f32,
+    /// Where it comes to lie.
+    floor: f32,
+}
+
+impl Bit {
+    fn corners(&self) -> [Vec3; 3] {
+        let q = if self.spin == 0.0 { Quat::from_rotation_z(self.turn) } else { Quat::from_axis_angle(self.axis, self.turn) };
+        [Vec3::X, Vec3::new(-0.6, 0.7, 0.0), Vec3::new(-0.3, -0.8, 0.0)].map(|p| self.at + q * p * self.size)
+    }
+}
+
+/// World units a second faster each second.
+const FALL: f32 = 128.7;
 
 /// What made it.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -174,11 +219,13 @@ impl Hole {
         }
         let faces = |r: &std::ops::Range<u32>| (r.start as usize..r.end as usize).step_by(3);
         let face = |i: &Instance, k: usize| [0, 1, 2].map(|c| world(s, i, &s.vertices[k + c]));
+        let gone = |k: usize| truck::is_gone(&s.vertices[k]);
         let mut best: Option<(f32, Vec3, usize, usize)> = None;
         // Straight on first. A trunk may be thinner there than what stopped the shot.
         for (n, (r, i, _)) in all.iter().enumerate() {
             for k in faces(r) {
-                if let Some(t) = through(face(i, k), from, line)
+                if !gone(k)
+                    && let Some(t) = through(face(i, k), from, line)
                     && best.is_none_or(|b| t < b.0)
                 {
                     best = Some((t, from + line * t, n, k));
@@ -187,7 +234,7 @@ impl Hole {
         }
         if best.is_none() {
             for (n, (r, i, _)) in all.iter().enumerate() {
-                for k in faces(r) {
+                for k in faces(r).filter(|k| !gone(*k)) {
                     let p = nearest(face(i, k), at);
                     let d = p.distance(at);
                     if d < NEAR && best.is_none_or(|b| d < b.0) {
@@ -228,7 +275,7 @@ impl Hole {
         } * stuff.around();
         let mut corners = Vec::new();
         let back = Quat::from_rotation_z(-place.angle);
-        for k in faces(range) {
+        for k in faces(range).filter(|k| !gone(*k)) {
             let f = face(place, k);
             let own = f.map(|p| axes.transpose() * (p - hit) / wide);
             let (low, high) = own.iter().fold((Vec3::MAX, Vec3::MIN), |(a, b), p| (a.min(*p), b.max(*p)));
@@ -257,7 +304,7 @@ impl Hole {
                 corners.extend([piece[0].0, piece[i - 1].0, piece[i].0]);
             }
         }
-        let mut made = vec![Hole { at: hit, stuff, corners, place: **place }];
+        let mut made = vec![Hole { at: hit, stuff, corners, place: **place, object: object.map(|o| (o, k)), bits: Vec::new(), falls: None }];
         if shot == Shot::Arrow && !matches!(stuff, Stuff::Stone | Stuff::Metal | Stuff::Glass) {
             made.push(Hole::arrow(hit, way, 1.4, seed));
         }
@@ -298,7 +345,133 @@ impl Hole {
             face([a, b, c], n, color);
             face([a, c, e], n, color);
         }
-        Hole { at, stuff: Stuff::Arrow, corners, place: Instance { pos: at.into(), size: 1.0, angle: 0.0, seed: 0.0, layer: 0.0, mirror: 0.0 } }
+        Hole { at, stuff: Stuff::Arrow, corners, place: Instance { pos: at.into(), size: 1.0, angle: 0.0, seed: 0.0, layer: 0.0, mirror: 0.0 }, object: None, bits: Vec::new(), falls: None }
+    }
+
+    /// The pieces that fly when glass breaks, most of them on the way of the shot.
+    pub fn burst(s: &Scene, pane: &Pane, way: Vec3, seed: f32) -> Hole {
+        let place = s.objects[pane.object].1;
+        let way = way.normalize_or(Vec3::X);
+        let mut state = (seed * 1000.0) as u32 * 7919 + 1;
+        let mut rand = || {
+            state = state.wrapping_mul(1664525).wrapping_add(1013904223);
+            (state >> 8) as f32 / (1 << 24) as f32
+        };
+        let faces: Vec<[Vec3; 3]> = pane.corners.chunks_exact(3).map(|c| [0, 1, 2].map(|i| world(s, &place, &s.vertices[c[i].0]))).collect();
+        let sizes: Vec<f32> = faces.iter().map(|[a, b, c]| (*b - *a).cross(*c - *a).length()).collect();
+        let all: f32 = sizes.iter().sum();
+        let mid = faces.iter().zip(&sizes).map(|(f, w)| (f[0] + f[1] + f[2]) / 3.0 * *w).sum::<Vec3>() / all.max(1e-6);
+        let window = pane.kind.is_window();
+        let (count, size) = if window { (150, 0.42) } else { (40, 0.24) };
+        let (mut bits, mut corners) = (Vec::new(), Vec::new());
+        for _ in 0..count {
+            let mut left = rand() * all;
+            let n = sizes.iter().position(|w| { left -= w; left <= 0.0 }).unwrap_or(0);
+            let (mut u, mut v) = (rand(), rand());
+            if u + v > 1.0 {
+                (u, v) = (1.0 - u, 1.0 - v);
+            }
+            let [a, b, c] = faces[n];
+            let at = a + (b - a) * u + (c - a) * v;
+            let any = Vec3::new(rand() - 0.5, rand() - 0.5, rand() - 0.5);
+            // Some of it flies back to who shot.
+            let push = if rand() < 0.35 { -10.0 } else { 14.0 };
+            let velocity = way * push * (0.3 + rand()) + any * 26.0;
+            // Where it falls: on the floor of the cab, or beside the truck.
+            let floor = |p: Vec3| match s.truck {
+                Some((t, turn)) if window && { let q = Vec2::from_angle(-turn).rotate(p.truncate() - t); q.x.abs() < 14.0 && q.y.abs() < 10.5 } => s.ground(t.x, t.y) + 9.0,
+                _ => s.ground(p.x, p.y) + 0.12,
+            };
+            let time = ((velocity.z + (velocity.z.powi(2) + 2.0 * FALL * (at.z - s.ground(at.x, at.y)).max(0.1)).sqrt()) / FALL).max(0.0);
+            let bit = Bit { at: at - mid, velocity, axis: any.normalize_or(Vec3::X), turn: rand() * 6.0, spin: 4.0 + 14.0 * rand(), size: size * (0.4 + 0.8 * rand()), floor: floor(at + velocity * time) - mid.z };
+            // It keeps the color that it had there.
+            let uv = s.vertices[pane.corners[n * 3].0].uv;
+            for p in bit.corners() {
+                corners.push(Corner { thing: Vertex { pos: p.extend(1.0).into(), normal: [0.0, 0.0, 1.0, crate::scene::OBJECT], uv: [uv[0], uv[1], 0.0, 0.0] }, mark: [if matches!(pane.kind, Kind::Taillight | Kind::Blinker) { 1.0 } else { 0.0 }, rand(), Stuff::Shard as u8 as f32, seed] });
+            }
+            bits.push(bit);
+        }
+        Hole { at: mid, stuff: Stuff::Shard, corners, place: Instance { pos: mid.into(), size: 1.0, angle: 0.0, seed: 0.0, layer: place.layer, mirror: 0.0 }, object: None, bits, falls: None }
+    }
+
+    /// A side mirror that was knocked off its arm. Its glass, which breaks, ends up on top.
+    pub fn fallen(s: &Scene, pane: &Pane, way: Vec3, seed: f32) -> Hole {
+        let place = s.objects[pane.object].1;
+        let glass = pane.glass(s).map_or(Vec::new(), |g| g.marks(s));
+        let turn = Quat::from_rotation_z(place.angle);
+        let all: Vec<(Vec3, Vertex)> = pane.corners.iter().map(|c| (world(s, &place, &s.vertices[c.0]), s.vertices[c.0])).collect();
+        let (low, high) = all.iter().fold((Vec3::MAX, Vec3::MIN), |(a, b), p| (a.min(p.0), b.max(p.0)));
+        let mid = (low + high) / 2.0;
+        let mut was = Vec::new();
+        let mut corners = Vec::new();
+        let mut looks = Vec3::ZERO;
+        for ((p, mut v), (k, _)) in all.into_iter().zip(&pane.corners) {
+            let n = turn * Vec3::from_slice(&v.normal[..3]);
+            if let Some((_, mark)) = glass.iter().find(|c| c.0 == *k) {
+                v.uv[2..].copy_from_slice(mark);
+                // Its front is its largest side, and looks back along the truck.
+                looks += n * n.dot(turn * -Vec3::X).max(0.0).powi(4);
+            }
+            was.push([p - mid, n]);
+            corners.push(Corner { thing: v, mark: [0.0, 0.0, 0.0, seed] });
+        }
+        let looks = looks.normalize_or(turn * -Vec3::X);
+        // Away from the truck, however it was struck.
+        let out = s.truck.map_or(Vec2::X, |(t, turn)| { let side = Vec2::from_angle(turn).perp(); side * (mid.truncate() - t).dot(side).signum() });
+        let push = way.truncate().normalize_or_zero() * 11.0;
+        let push = push + out * (9.0 - push.dot(out)).max(0.0);
+        let lies = (mid.truncate() + push * 0.55).extend(0.0);
+        let down = (mid.z - s.ground(lies.x, lies.y) - 0.75).max(1.0);
+        let up = 14.0;
+        let time = (up + (up * up + 2.0 * FALL * down).sqrt()) / FALL;
+        let falls = Some(Fall { age: 0.0, time, velocity: push.extend(up), end: Quat::from_rotation_arc(looks, Vec3::Z), axis: way.cross(Vec3::Z).normalize_or(Vec3::X), was });
+        let mut all = Hole { at: mid, stuff: Stuff::Metal, corners, place: Instance { pos: mid.into(), size: 1.0, angle: 0.0, seed: 0.0, layer: place.layer, mirror: 0.0 }, object: None, bits: Vec::new(), falls };
+        all.fly(0.0);
+        all
+    }
+
+    /// Goes on with what flies, and says whether anything did.
+    fn fly(&mut self, dt: f32) -> bool {
+        if let Some(f) = &mut self.falls {
+            f.age = (f.age + dt).min(f.time);
+            let t = f.age / f.time;
+            let q = Quat::IDENTITY.slerp(f.end, t) * Quat::from_axis_angle(f.axis, t * std::f32::consts::TAU);
+            let at = f.velocity * f.age - Vec3::Z * FALL * f.age * f.age / 2.0;
+            for (c, [p, n]) in self.corners.iter_mut().zip(&f.was) {
+                c.thing.pos = (at + q * *p).extend(1.0).into();
+                c.thing.normal[..3].copy_from_slice(&(q * *n).to_array());
+            }
+            if t >= 1.0 {
+                self.falls = None;
+            }
+            return true;
+        }
+        if self.bits.is_empty() {
+            return false;
+        }
+        let mut left = false;
+        for (b, corners) in self.bits.iter_mut().zip(self.corners.chunks_exact_mut(3)) {
+            if b.spin == 0.0 {
+                continue;
+            }
+            b.velocity.z -= FALL * dt;
+            b.at += b.velocity * dt;
+            b.turn += b.spin * dt;
+            if b.at.z <= b.floor {
+                (b.at.z, b.spin) = (b.floor, 0.0);
+            }
+            left |= b.spin != 0.0;
+            let p = b.corners();
+            let n = (p[1] - p[0]).cross(p[2] - p[0]).normalize_or(Vec3::Z);
+            for (c, p) in corners.iter_mut().zip(p) {
+                c.thing.pos = p.extend(1.0).into();
+                c.thing.normal[..3].copy_from_slice(&n.to_array());
+            }
+        }
+        if !left {
+            self.bits.clear();
+        }
+        true
     }
 }
 
@@ -339,6 +512,13 @@ impl Holes {
             self.all.remove(0);
         }
         self.changed = true;
+    }
+
+    /// Lets pieces of glass fly on.
+    pub fn fly(&mut self, dt: f32) {
+        for h in &mut self.all {
+            self.changed |= h.fly(dt);
+        }
     }
 
     /// Takes the arrows away.

@@ -6,7 +6,7 @@ default-members = ["crates/dh2-ddraw", "crates/dh2-formats", "crates/dh2-game", 
 
 [workspace.package]
 edition = "2024"
-version = "1.0.0"
+version = "2.1.0"
 
 [profile.release]
 debug = 1

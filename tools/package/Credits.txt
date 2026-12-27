@@ -4,7 +4,7 @@ CREDITS AND LICENCES
 A mod by i2ichardt, made with Claude.
 
 Voice and sound effects   Made for this version with ElevenLabs
-Pictures in the menus     Made for this version with Google Gemini
+Pictures in the menus     Made for this version with Google Gemini, like the one at the start
 Deer                      3D whitetail buck created with Meshy (https://www.meshy.ai), licensed
                           under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
                           Changed: other coats, antlers and movements

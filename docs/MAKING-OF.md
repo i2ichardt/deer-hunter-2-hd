@@ -317,6 +317,39 @@ Vulkan would, it crashed at the first step into the forest. A part of Windows th
 loop over a single question that the grass asks: is there a stream here? It asked twice. Now it asks once, the pictures
 are the same to the last dot, and the crash is gone.
 
+## 11. The first complaint
+
+Version 2.0 went public on December 26 at 2:04 PM. 23 minutes later i2ichardt had played it:
+
+> tree texture is to repetitive. the walking in water sound sounds like a hammer hitting a table. The map is terrain all
+> looks the same with no hills, gullies, etc.
+
+All three were true, and no test had noticed. The tests knew that the bark was there, that the sound was played and that
+nobody got stuck. They didn't know that it was dull.
+
+The land was the worst of it. Louisiana rose only 11 feet from one end of the map to the other. Georgia and Michigan had
+about half the hills of the original from 1998. Now there are ridges above the swamp, draws in Texas and steep
+ravines in Oregon, and the older states are about as hilly as they were in 1998.
+
+![The land and the bark before and after](images/making/18-land-and-bark.jpg)
+
+> the game is still missing a splashscreen image, currently it is a white square
+
+For that Claude wrote one more prompt, and 56 seconds later Gemini's picture was there: a buck at sunrise, and far
+behind him, half hidden in the mist, a hunter. The game opens with it now.
+
+![The picture at the start of the game](images/screens/splash.jpg)
+
+And because a mod needs a secret:
+
+> Can you make the tires on the truck deflate if you shoot them, and the
+> glass in the headlights, taillights, and windows as a sort of easter egg
+
+You can, and since the next request the mirrors too. The truck leans to the side of the flat tire, and it is whole
+again at the next hunt.
+
+![The truck after a bad day](images/screens/truck.jpg)
+
 ## What we would tell someone who tries this
 
 1. **Rebuild first, repaint later.** Everything new stands on code that was compared with the original, picture by picture.
@@ -325,6 +358,7 @@ are the same to the last dot, and the crash is gone.
 4. **When a result is dull, look for the word that made it dull.** For us it was "exactly".
 5. **Say what's wrong, plainly.** "was floating, animations were strecthing model" was all it took.
 6. **Test like a stranger.** The worst crash was found by installing our own download.
+7. **Then play it.** 23 minutes with the game found what hundreds of checks had not.
 
 ## What isn't perfect
 

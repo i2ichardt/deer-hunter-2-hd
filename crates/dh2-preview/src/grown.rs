@@ -73,6 +73,24 @@ struct Builder<'a> {
     moss: usize,
     /// How often the bark goes around the trunk, and how often it repeats up along it.
     around: Option<[f32; 2]>,
+    /// Where the last piece of wood ended, so that the next one goes on from there without a seam.
+    joint: Option<Joint>,
+}
+
+struct Joint {
+    at: Vec3,
+    side: Vec3,
+    /// How far up the picture of the bark it is, and how often that goes around.
+    up: f32,
+    times: f32,
+    wide: f32,
+    ring: Vec<Vec3>,
+}
+
+/// How much larger the pattern of the bark is on thick wood, whose plates and cracks are coarser.
+/// `r`: half its width in feet.
+fn coarse(r: f32) -> f32 {
+    (r / 0.5).max(0.0).powf(0.6).clamp(1.0, 2.4)
 }
 
 /// What `uv.w` of wood is: a picture of bark goes around it; the same, but it lies on the ground
@@ -128,21 +146,32 @@ fn strip(h: &Hold, material: f32, half: f32, snow: f32, when: f32) -> Vec<Vertex
 
 impl Builder<'_> {
     fn limb(&mut self, a: Vec3, b: Vec3, wide: [f32; 2], sides: usize, light: f32) {
+        #[cfg(test)]
+        tests::LIMBS.with_borrow_mut(|l| l.push((a, b, wide)));
         let dir = (b - a).normalize_or(Vec3::Z);
-        let x = dir.any_orthonormal_vector();
+        // It goes on from the piece before, which gives its bark and its corners.
+        let before = self.joint.take().filter(|j| j.at.distance(a) < 1e-4 && (j.wide - wide[0]).abs() < 0.25 * j.wide);
+        let x = before.as_ref().map_or(Vec3::ZERO, |j| j.side - dir * j.side.dot(dir)).try_normalize().unwrap_or(dir.any_orthonormal_vector());
         let y = dir.cross(x);
         let [r, g, bl] = self.g.bark;
         // The plants without a build of their own are measured in feet twice as long: see plants.py.
         let feet = self.g.feet * if matches!(self.g.form, Form::Bare | Form::Spruce) { 2.0 } else { 1.0 };
-        let whole = (TAU * wide[0].max(wide[1]) * feet / BARK_WIDE).max(0.02);
-        let [times, rate] = self.around.unwrap_or([whole.round().max(1.0), (whole.round().max(1.0) / whole).clamp(1.0, 5.0) / BARK_HIGH]);
+        let size = coarse(wide[0].max(wide[1]) * feet);
+        let whole = (TAU * wide[0].max(wide[1]) * feet / BARK_WIDE / size).max(0.02);
+        // Until it is much thinner, as many pictures go around it as before.
+        let times = before.as_ref().map(|j| j.times).filter(|t| *t < whole * 1.8 + 0.6).unwrap_or(whole.round().max(1.0));
+        let [times, rate] = self.around.unwrap_or([times, (times / whole).clamp(0.6, 5.0) / BARK_HIGH / size]);
+        let start = before.as_ref().map_or_else(|| (a.dot(Vec3::new(311.0, 173.0, 97.0))).sin().abs() * 7.0, |j| j.up);
+        let ring = before.filter(|j| j.ring.len() == sides).map(|j| j.ring);
+        let length = (b - a).length() * feet * rate;
         let lying = if matches!(self.g.form, Form::Log | Form::Stump) { LYING } else if self.g.birch { BIRCH } else { BARK };
         let corner = |p: Vec3, r2: f32, k: usize| {
             let t = k as f32 / sides as f32 * TAU;
             let n = x * t.cos() + y * t.sin();
-            let q = p + n * r2;
+            let foot = p == a;
+            let q = ring.as_ref().filter(|_| foot).map_or(p + n * r2, |r| r[k % sides]);
             Vertex { pos: [q.x, q.y, q.z, light], normal: [n.x, n.y, n.z, TRUNK], uv: match self.bark {
-                Some([layer, _]) => [k as f32 / sides as f32 * times, q.dot(dir) * feet * rate, layer as f32, lying],
+                Some([layer, _]) => [k as f32 / sides as f32 * times, start + if foot { 0.0 } else { length }, layer as f32, lying],
                 None => [r, g, bl, if self.g.birch { 2.0 } else { 1.0 }],
             } }
         };
@@ -150,6 +179,8 @@ impl Builder<'_> {
             let q = [corner(a, wide[0], k), corner(a, wide[0], k + 1), corner(b, wide[1], k + 1), corner(b, wide[1], k)];
             self.wood.extend([q[0], q[1], q[2], q[0], q[2], q[3]]);
         }
+        let ring = (0..sides).map(|k| Vec3::from_slice(&corner(b, wide[1], k).pos)).collect();
+        self.joint = Some(Joint { at: b, side: x, up: start + length, times, wide: wide[1], ring });
         self.pieces.push((self.wood.len(), wide[0].max(wide[1]) * feet));
     }
 
@@ -181,7 +212,8 @@ impl Builder<'_> {
     /// Gives back its joints.
     fn fluted(&mut self, lean: Vec3, tall: f32, r: f32, end: f32, dice: &mut Dice) -> Vec<Vec3> {
         let feet = self.g.feet;
-        let high = (6.0 / feet).min(0.12);
+        // It ends well below the top, also where a tree forks low.
+        let high = (6.0 / feet).min(0.12).min(tall / 4.6);
         let folds = (6.0 + dice.roll() * 3.0) as usize;
         let sides = folds * 5;
         // The valleys are on corners.
@@ -203,11 +235,15 @@ impl Builder<'_> {
             middle(z) + Vec3::new(b.cos(), b.sin(), 0.0) * wide
         };
         let steps = [-0.35, 0.0, 0.25, 0.55, 0.95, 1.5, 2.3, 3.6].map(|s| s * high);
-        let whole = TAU * r * feet / BARK_WIDE;
+        let size = coarse(r * feet);
+        let whole = TAU * r * feet / BARK_WIDE / size;
         // More of the bark's picture goes around the foot than around the trunk, but it stays the same all the way up.
         let around = (whole * (1.0 + flare * 0.35)).round().max(1.0);
-        let rate = 1.0 / BARK_HIGH / 2.4;
+        // Folds and fibres are long there.
+        let rate = 1.0 / BARK_HIGH / size / 1.9;
         let Some([layer, _]) = self.bark else { return vec![Vec3::ZERO, Vec3::Z * tall] };
+        #[cfg(test)]
+        tests::LIMBS.with_borrow_mut(|l| l.push((middle(0.0), middle(steps[7]), [round(0.0), round(steps[7])])));
         for s in steps.windows(2) {
             let corner = |k: usize, z: f32| {
                 let (k, e) = (k as f32, high * 0.05);
@@ -231,7 +267,8 @@ impl Builder<'_> {
         for i in 1..=count {
             let z = first + (tall - first) * i as f32 / count as f32;
             let to = middle(z) + Vec3::new(dice.between(-1.0, 1.0), dice.between(-1.0, 1.0), 0.0) * 0.003;
-            self.limb(from, to, [wide, round(z)], if feet > 25.0 { 12 } else { 7 }, 0.92);
+            // It tapers out, unless it divides there.
+            self.limb(from, to, [wide, round(z) * if i == count && end < 0.5 { 0.15 } else { 1.0 }], if feet > 25.0 { 12 } else { 7 }, 0.92);
             self.pieces.last_mut().into_iter().for_each(|p| p.1 = f32::INFINITY);
             (from, wide) = (to, round(z));
             joints.push(to);
@@ -328,8 +365,15 @@ impl Builder<'_> {
         let much = g.drape.as_ref().map_or(0.0, |d| d.1);
         let fork = g.clear;
         let a = dice.roll() * TAU;
-        let joints = self.fluted(Vec3::new(a.cos(), a.sin(), 0.0) * 0.12, fork * 1.18, r, 0.82, dice);
-        let top = joints[7];
+        let joints = self.fluted(Vec3::new(a.cos(), a.sin(), 0.0) * 0.12, fork * 1.02, r, 0.82, dice);
+        let end = joints[joints.len() - 1];
+        // The trunk is round on top, where one sees it between the limbs.
+        let (dome, light) = ([(0.0, 0.82), (0.22, 0.70), (0.38, 0.45), (0.45, 0.02)], 0.62);
+        for d in dome.windows(2) {
+            self.limb(end + Vec3::Z * r * d[0].0, end + Vec3::Z * r * d[1].0, [r * d[0].1, r * d[1].1], 12, light);
+            self.pieces.last_mut().into_iter().for_each(|w| w.1 = f32::INFINITY);
+        }
+        let top = end - Vec3::Z * r * 0.30;
         let mains = 5 + (dice.roll() * 2.0) as usize;
         for i in 0..mains {
             let b = a + (i as f32 + dice.between(-0.28, 0.28)) / mains as f32 * TAU;
@@ -346,7 +390,7 @@ impl Builder<'_> {
                     + across * reach * 0.07 * (v * 7.5 + wave * 1.7).sin() * (v * 3.0).min(1.0)
             };
             let base = r * dice.between(0.50, 0.66);
-            let wide = |v: f32| base * (1.0 - 0.80 * v.powf(0.8));
+            let wide = |v: f32| base * (1.0 - 0.80 * v.powf(0.8)) * if v > 0.99 { 0.2 } else { 1.0 };
             let pieces = 9;
             for k in 0..pieces {
                 let (p, q) = (k as f32 / pieces as f32, (k + 1) as f32 / pieces as f32);
@@ -460,6 +504,7 @@ impl Builder<'_> {
                     d = (d + dice.direction() * if deep == 0 { 0.30 } else { 0.38 } + Vec3::Z * 0.06).normalize_or(d);
                     let q = p + d * long / pieces as f32;
                     if deep > 0 && dome(q) > 0.92 {
+                        self.limb(p, p.lerp(q, 0.6), [w, w * 0.15], 3, 0.58 + 0.25 * p.z);
                         break;
                     }
                     let next = w * if k + 1 == pieces { 0.72 } else { 0.90 };
@@ -629,8 +674,9 @@ impl Builder<'_> {
         let pine = self.g.form == Form::Pine;
         let r = if self.bark.is_some() { self.g.girth / self.g.feet } else { (s.trunk * 0.9).min(0.9 / self.g.feet + 0.006) };
         if self.bark.is_some() {
-            let whole = TAU * r * self.g.feet * 2.0 / BARK_WIDE;
-            self.around = Some([whole.round().max(1.0), whole.round().max(1.0) / whole / BARK_HIGH]);
+            let size = coarse(r * self.g.feet * 2.0);
+            let whole = TAU * r * self.g.feet * 2.0 / BARK_WIDE / size;
+            self.around = Some([whole.round().max(1.0), whole.round().max(1.0) / whole / BARK_HIGH / size]);
         }
         let steps = 9;
         let mut at = Vec3::Z * -0.02;
@@ -737,7 +783,7 @@ impl Builder<'_> {
         for i in 0..pieces {
             d = (d + dice.direction() * 0.13 + Vec3::Z * 0.05).normalize_or(d);
             let q = p + d * long / pieces as f32;
-            let at = |i: usize| wide * (1.0 - 0.38 * i as f32 / pieces as f32);
+            let at = |i: usize| wide * (1.0 - 0.38 * i as f32 / pieces as f32) * if depth == 0 && i == pieces { 0.3 } else { 1.0 };
             self.limb(p, q, [at(i), at(i + 1)], if depth > 3 { 9 } else if depth > 1 { 5 } else { 3 }, 0.9);
             p = q;
             joints.push((p, d));
@@ -801,9 +847,10 @@ impl Builder<'_> {
     /// A trunk from the ground up that gets thinner, with its bark all in one. Gives back its joints.
     fn trunk(&mut self, foot: Vec3, lean: Vec3, tall: f32, r: f32, end: f32, dice: &mut Dice) -> Vec<Vec3> {
         let steps = 8;
-        let whole = TAU * r * self.g.feet / BARK_WIDE;
+        let size = coarse(r * self.g.feet);
+        let whole = TAU * r * self.g.feet / BARK_WIDE / size;
         // The bark of the longleaf pine is on a higher picture.
-        let high = BARK_HIGH * if self.g.form == Form::Tall { 1.9 } else { 1.0 };
+        let high = size * BARK_HIGH * if self.g.form == Form::Tall { 1.9 } else { 1.0 };
         self.around = Some([whole.round().max(1.0), whole.round().max(1.0) / whole.max(0.1) / high]);
         let mut joints = vec![foot - Vec3::Z * 0.012];
         let thick = |t: f32| r * (1.0 - (1.0 - end) * t.powf(1.25));
@@ -812,7 +859,7 @@ impl Builder<'_> {
             // Leaning trunks turn up again.
             let sway = Vec3::new(dice.between(-1.0, 1.0), dice.between(-1.0, 1.0), 0.0) * 0.0045;
             let next = foot + Vec3::Z * tall * t + lean * tall * (t - 0.35 * t * t) + sway;
-            self.limb(joints[i], next, [thick(t - 1.0 / steps as f32) * if i == 0 { 1.38 } else { 1.0 }, thick(t)], if self.g.feet > 25.0 { 10 } else { 5 }, if i == 0 { 0.8 } else { 0.92 });
+            self.limb(joints[i], next, [thick(t - 1.0 / steps as f32) * if i == 0 { 1.38 } else { 1.0 }, thick(t) * if i + 1 == steps { 0.15 } else { 1.0 }], if self.g.feet > 25.0 { 10 } else { 5 }, if i == 0 { 0.8 } else { 0.92 });
             joints.push(next);
             // It always shows, also its thin end.
             self.pieces.last_mut().into_iter().for_each(|p| p.1 = f32::INFINITY);
@@ -829,6 +876,8 @@ impl Builder<'_> {
         let card = (g.long / feet).min(0.5);
         let stems = g.stems.max(1);
         let turn = dice.roll() * TAU;
+        // No twig is thinner than half an inch, or the leaves on it would seem to hang in the air.
+        let least = 0.021 / feet;
         for one in 0..stems {
             let a = turn + one as f32 / stems as f32 * TAU + dice.between(-0.3, 0.3);
             let out = Vec3::new(a.cos(), a.sin(), 0.0);
@@ -867,7 +916,7 @@ impl Builder<'_> {
                 let pieces = 4;
                 for k in 0..pieces {
                     let (p, q) = (k as f32 / pieces as f32, (k + 1) as f32 / pieces as f32);
-                    self.limb(along(p), along(q), [thick * (1.0 - 0.8 * p), thick * (1.0 - 0.8 * q)], if k < 2 { 5 } else { 3 }, 0.62);
+                    self.limb(along(p), along(q), [p, q].map(|v| (thick * (1.0 - 0.8 * v)).max(least * (1.6 - 0.6 * v))), if k < 2 { 5 } else { 3 }, 0.62);
                 }
                 // Light reaches the outside and the top.
                 let light = |p: Vec3| {
@@ -892,7 +941,7 @@ impl Builder<'_> {
                     let d = (away + across * (bend + s * dice.between(0.7, 1.3)) + Vec3::Z * dice.between(0.0, 0.55)).normalize_or(away);
                     let long = (reach * 0.42).max(card * 0.35) * dice.between(0.7, 1.2) * (1.15 - 0.5 * v);
                     let end = p + d * long;
-                    self.limb(p, end, [thick * 0.34, thick * 0.14], 3, 0.6);
+                    self.limb(p, end, [(thick * 0.34).max(least), (thick * 0.14).max(least * 0.7)], 3, 0.6);
                     if dice.roll() < g.full {
                         leaves(self, dice, p + d * long * 0.55, d, [0.75, 1.05]);
                     }
@@ -979,7 +1028,7 @@ impl Builder<'_> {
                 let thick = r * (0.26 - 0.12 * u);
                 for q in 0..3 {
                     let (a, c) = (q as f32 / 3.0, (q + 1) as f32 / 3.0);
-                    self.limb(along(a * 0.9), along(c * 0.9), [thick * (1.0 - 0.8 * a), thick * (1.0 - 0.8 * c)], if q == 0 { 4 } else { 3 }, 0.6);
+                    self.limb(along(a * 0.9), along(c * 0.9), [thick * (1.0 - 0.8 * a), thick * (1.0 - 0.8 * c) * if q == 2 { 0.4 } else { 1.0 }], if q == 0 { 4 } else { 3 }, 0.6);
                 }
                 if much > 0.0 && dice.roll() < much * (1.0 - u) {
                     self.drape(along(0.15), along(0.62), dice.between(2.0, 6.0) / feet, 0.70, dice);
@@ -1153,8 +1202,9 @@ impl Builder<'_> {
         let steps = 9;
         // Huge ones would show their edges.
         let sides = if self.g.girth > 1.8 { 14 } else { 9 };
-        let whole = TAU * r * feet / BARK_WIDE;
-        self.around = Some([whole.round().max(1.0), whole.round().max(1.0) / whole.max(0.1) / BARK_HIGH]);
+        let size = coarse(r * feet);
+        let whole = TAU * r * feet / BARK_WIDE / size;
+        self.around = Some([whole.round().max(1.0), whole.round().max(1.0) / whole.max(0.1) / BARK_HIGH / size]);
         let bow = dice.between(-0.025, 0.025);
         let at = |t: f32| Vec3::new(t - 0.5, bow * (t * 5.0).sin(), r * 0.36);
         let thick = |t: f32| r * (1.12 - 0.62 * t);
@@ -1217,8 +1267,9 @@ impl Builder<'_> {
 
     fn stump(&mut self, dice: &mut Dice) {
         let r = self.g.girth / self.g.feet;
-        let whole = TAU * r * self.g.feet / BARK_WIDE;
-        self.around = Some([whole.round().max(1.0), whole.round().max(1.0) / whole.max(0.1) / BARK_HIGH]);
+        let size = coarse(r * self.g.feet);
+        let whole = TAU * r * self.g.feet / BARK_WIDE / size;
+        self.around = Some([whole.round().max(1.0), whole.round().max(1.0) / whole.max(0.1) / BARK_HIGH / size]);
         let at = |t: f32| Vec3::new(0.0, 0.0, t);
         for (a, b, w) in [(-0.05, 0.12, [1.65, 1.28]), (0.12, 0.4, [1.28, 1.05]), (0.4, 0.92, [1.05, 1.0])] {
             self.limb(at(a), at(b), w.map(|w| w * r), 11, 0.95);
@@ -1337,7 +1388,7 @@ pub struct Near {
 pub fn plant(rgba: &[u8], outline: [f32; 4], g: &Grown, layer: usize, snow: usize, sprigs: Option<(usize, usize)>, bark: Option<[usize; 2]>, moss: usize, seed: u32) -> (Vec<Vertex>, u32, Near) {
     let s = Shape::new(rgba, outline);
     let mut dice = Dice::new(seed);
-    let mut b = Builder { wood: Vec::new(), cards: Vec::new(), layer, snow: snow as f32, near: Vec::new(), sprigs: sprigs.filter(|_| matches!(g.form, Form::Spruce | Form::Pine)), own: Dice::new(seed ^ 0x5a5a), g, bark, around: None, pieces: Vec::new(), moss };
+    let mut b = Builder { wood: Vec::new(), cards: Vec::new(), layer, snow: snow as f32, near: Vec::new(), sprigs: sprigs.filter(|_| matches!(g.form, Form::Spruce | Form::Pine)), own: Dice::new(seed ^ 0x5a5a), g, bark, around: None, joint: None, pieces: Vec::new(), moss };
     match g.form {
         Form::Spruce | Form::Pine => b.conifer(&s, &mut dice),
         Form::Bare => b.bare(&s, &mut dice),
@@ -1494,8 +1545,51 @@ pub fn portrait(corners: &[Vertex], layers: &[Vec<u8>], base: f32, winter: bool)
 mod tests {
     use super::*;
 
+    thread_local! {
+        /// Every piece of wood of the plant that grows now: from where, to where, and half its width there.
+        pub static LIMBS: std::cell::RefCell<Vec<(Vec3, Vec3, [f32; 2])>> = const { std::cell::RefCell::new(Vec::new()) };
+    }
+
+    /// The thickest end of wood, in feet, that neither goes on nor is inside other wood.
+    fn bluntest(limbs: &[(Vec3, Vec3, [f32; 2])], feet: f32) -> (f32, f32) {
+        let open = |i: usize| {
+            let (a, b, [_, r]) = limbs[i];
+            !limbs.iter().enumerate().any(|(k, &(p, q, [m, n]))| {
+                let t = ((b - p).dot(q - p) / (q - p).length_squared().max(1e-12)).clamp(0.0, 1.0);
+                // What starts here goes on only if it doesn't turn back.
+                let on = (q - p).normalize_or(Vec3::Z).dot((b - a).normalize_or(Vec3::Z)) > -0.3;
+                k != i && ((t > 0.0 && t < 1.0 && b.distance(p.lerp(q, t)) + 0.5 * r < m + (n - m) * t) || (on && b.distance(p) < 0.6 * r.max(m) && m > 0.45 * r))
+            })
+        };
+        (0..limbs.len()).filter(|&i| limbs[i].2[1] * feet > 0.02 && open(i)).map(|i| (limbs[i].2[1] * feet, limbs[i].1.z * feet)).fold((0.0, 0.0), |a, b| if b.0 > a.0 { b } else { a })
+    }
+
+    /// No tree ends like a sawn-off post: a trunk divides or tapers out.
     #[test]
-    fn plants_stay_near_their_outline() {
+    fn no_wood_ends_like_a_post() {
+        let assets = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets");
+        let all = dh2_formats::pack::plants(&assets).unwrap();
+        assert!(all.len() > 50);
+        let rgba = picture_of_a_tree();
+        let mut names: Vec<_> = all.iter().filter(|p| !matches!(p.1.form, Form::Log | Form::Stump | Form::Knees)).collect();
+        names.sort_by(|a, b| a.0.cmp(b.0));
+        let mut bad = Vec::new();
+        for (name, g) in names {
+            let feet = g.feet * if matches!(g.form, Form::Bare | Form::Spruce) { 2.0 } else { 1.0 };
+            let worst = (0..24).map(|i| {
+                LIMBS.with_borrow_mut(Vec::clear);
+                plant(&rgba, [0.1, 0.48, 0.99, 0.52], g, 0, 0, Some((4, 1)), Some([0, 1]), 0, i * 77 + 5);
+                LIMBS.with_borrow(|l| bluntest(l, feet))
+            }).fold((0.0, 0.0), |a: (f32, f32), b| if b.0 > a.0 { b } else { a });
+            println!("{name:28} {:?} half as thick as {:.2} feet, {:.0} feet up", g.form, worst.0, worst.1);
+            if worst.0 > 0.12 {
+                bad.push(name);
+            }
+        }
+        assert!(bad.is_empty(), "{bad:?}");
+    }
+
+    fn picture_of_a_tree() -> Vec<u8> {
         let n = PICTURE;
         let mut rgba = vec![0; n * n * 4];
         for y in 0..n {
@@ -1506,6 +1600,12 @@ mod tests {
                 }
             }
         }
+        rgba
+    }
+
+    #[test]
+    fn plants_stay_near_their_outline() {
+        let (n, rgba) = (PICTURE, picture_of_a_tree());
         for form in [Form::Spruce, Form::Pine, Form::Bare, Form::Shrub, Form::Leafy, Form::Open, Form::Rings, Form::Tall, Form::Log, Form::Stump, Form::Cypress, Form::Sprawl, Form::Knees, Form::Palm, Form::Thorn, Form::Pear] {
             let g = Grown { form, feet: 40.0, ..Default::default() };
             let (all, wood, near) = plant(&rgba, [0.1, 0.48, 0.99, 0.52], &g, 0, 0, Some((4, 1)), Some([0, 1]), 0, 3);

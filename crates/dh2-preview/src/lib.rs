@@ -12,6 +12,7 @@ pub mod rooms;
 pub mod scene;
 pub mod tracks;
 pub mod trees;
+pub mod truck;
 pub mod wild;
 
 use deer::{Herd, Model};
@@ -25,7 +26,7 @@ use std::path::{Path, PathBuf};
 /// as people: a truck is 26 high.
 pub const EYES: f32 = 22.0;
 
-/// Beside the truck, looking at it from the most open side.
+/// Beside the truck, looking at it from the most open side, where no rise of the ground hides it.
 pub fn start(s: &Scene) -> Camera {
     use glam::Vec2;
     let at = s.truck.map_or(Vec2::splat(32768.0), |t| t.0);
@@ -33,20 +34,35 @@ pub fn start(s: &Scene) -> Camera {
         .plants
         .iter()
         .map(|p| (Vec2::new(p.1.pos[0], p.1.pos[1]), p.1.size))
-        .filter(|p| p.1 > 40.0 && p.0.distance(at) < 900.0)
+        .filter(|p| p.1 > 12.0 && p.0.distance(at) < 900.0)
         .collect();
+    // The middle of the truck, and how high the line from the eyes to its lower half runs over the ground.
+    let middle = s.ground(at.x, at.y) + 13.0;
+    let eyes = |p: Vec2| s.ground(p.x, p.y) + EYES;
+    let hidden = |yaw: f32| {
+        let p = at - Vec2::from_angle(yaw) * 260.0;
+        let over = |i: i32| {
+            let (t, q) = (i as f32 / 16.0, p.lerp(at, i as f32 / 16.0));
+            eyes(p) + (middle - 5.0 - eyes(p)) * t - s.ground(q.x, q.y)
+        };
+        let least = (1..14).map(over).fold(f32::MAX, f32::min);
+        // Nor does one stand far above or below it.
+        (7.0 - least).max(0.0) * 25.0 + ((eyes(p) - middle).abs() - 40.0).max(0.0) * 4.0
+    };
     let room = |yaw: &f32| {
         let (p, d) = (at - Vec2::from_angle(*yaw) * 260.0, Vec2::from_angle(*yaw));
         let clear = |(q, size): &(Vec2, f32)| {
             let along = (*q - p).dot(d).clamp(0.0, 260.0);
             (p + d * along).distance(*q) - size * 0.2
         };
-        near.iter().map(clear).fold(400.0, f32::min)
+        near.iter().map(clear).fold(400.0, f32::min) - hidden(*yaw)
     };
     let yaws = (0..48).map(|i| i as f32 * std::f32::consts::TAU / 48.0);
     let yaw = yaws.max_by(|a, b| room(a).total_cmp(&room(b))).unwrap_or(0.0);
     let p = at - Vec2::from_angle(yaw) * 260.0;
-    Camera::new(Vec3::new(p.x, p.y, s.ground(p.x, p.y) + EYES), yaw, 0.03)
+    // Level ground is seen as ever; on a slope one looks up or down to the truck.
+    let up = ((middle - s.ground(p.x, p.y) - 13.0) / 260.0).atan().clamp(-0.5, 0.5);
+    Camera::new(Vec3::new(p.x, p.y, eyes(p)), yaw, 0.03 + up)
 }
 
 /// The deer's model, from the folder beside the program. Without it there are no deer.

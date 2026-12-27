@@ -37,10 +37,12 @@ version the same way: hunters, trophies and settings are kept. To remove it, del
 
 - **21 hunting areas in seven states**: Michigan, Georgia, Pennsylvania, Washington, and new ones in Louisiana, Texas and
   Oregon. Barns, cabins, a mine and a windmill can be entered or climbed, and hunted from.
+- **Land with a shape**: ridges above the bayous, draws in Texas, ravines in Oregon, and hills like those of 1998.
 - **Deer that behave as in 1998.** They were compared with the original on all of its maps, with all its weapons and
   seasons. New are the looks, the antlers with as many points as they score, and small animals around them.
 - **Tracks** of you and the deer in snow and mud, that fresh snow fills in. Rain, snow and thunder.
 - **Nine weapons** with new models, reloading round by round, and bullet holes in trees and the truck.
+- **Marks on the map** that the compass shows with their distance, if you packed the GPS.
 - **Modern controls**: W A S D and mouse, keys you can change, or an Xbox controller.
 - **The original too.** "Play the Original" on the Settings page plays the pictures, sounds and maps of 1998 from your copy.
 - Cheat codes, a target range, a trophy room, and Bigfoot, if you listen.

@@ -7,6 +7,9 @@ import os
 import struct
 
 import numpy as np
+from scipy import sparse
+from scipy.ndimage import distance_transform_edt, map_coordinates
+from scipy.sparse import linalg
 from scipy.spatial import cKDTree
 
 SIZE = 256
@@ -70,6 +73,61 @@ class Land:
         d = distance(self.run)
         self.h -= deep * np.exp(-((d / 13) ** 2))
         self.valley = d
+
+    def carve(self, low, base, steep, spacing, wide, uneven=0.6, rounds=90, bench=None):
+        """Lets the land rise and rain wear it down at the same time, until ridges, draws and gullies lead all of the
+        water to `low`, whose heights are `base`, in real feet. It has dice of its own, so that trails, woods and
+        buildings stay where they are.
+        `steep`: degrees of the steepest tenth of it. `spacing`: more of it rounds the hills and moves the gullies
+        apart. `wide`: how many cells apart high and low country are, and `uneven`: how much they differ."""
+        r = np.random.default_rng(self.seed + 9000)
+        n = SIZE * SIZE
+        rise = np.clip(1 + uneven * 1.6 * noise(r, wide) + 0.35 * uneven * noise(r, wide / 3), 0.15, None).ravel()
+        # Harder and softer rock.
+        hard = np.exp(0.7 * noise(r, wide / 2)).ravel()
+        fixed = low.ravel()
+        h = np.where(fixed, 0, 0.4 * r.random(n) + 0.6 * (noise(r, 9).ravel() + 2))
+        i = np.arange(n).reshape(SIZE, SIZE)
+        ways = [(y, x) for y in (-1, 0, 1) for x in (-1, 0, 1) if y or x]
+        p = np.pad(i, 1, mode="constant", constant_values=-1)
+        near = np.stack([p[1 + y : SIZE + 1 + y, 1 + x : SIZE + 1 + x].ravel() for y, x in ways], 1)
+        far = np.array([np.hypot(y, x) for y, x in ways])
+        one = sparse.identity(n, format="csc")
+        for round_ in range(rounds):
+            # No two years are alike, or the gullies would all run along the cells.
+            h = h + np.where(fixed, 0, 0.5 * noise(r, 2.5).ravel() * (round_ < rounds - 12))
+            # Every place gives its water to the lowest one beside it.
+            drop = np.where(near < 0, -1e9, (h[:, None] - h[near]) / far)
+            k = drop.argmax(1)
+            to = near[np.arange(n), k]
+            flows = (drop[np.arange(n), k] > 0) & ~fixed
+            who = np.flatnonzero(flows)
+            much = linalg.spsolve((one - sparse.csc_matrix((np.ones(len(who)), (to[who], who)), (n, n))).tocsc(), np.ones(n), permc_spec="COLAMD")
+            f = np.zeros(n)
+            f[who] = 0.55 * hard[who] * much[who] ** 0.5 / far[k[who]]
+            m = sparse.diags(1 + f) - sparse.csc_matrix((f[who], (who, to[who])), (n, n))
+            h = linalg.spsolve(m.tocsc(), h + np.where(fixed, 0, rise), permc_spec="COLAMD")
+            for _ in range(spacing):
+                h = np.where(fixed, h, 0.5 * h + 0.5 * blur(h.reshape(SIZE, SIZE)).ravel())
+        h = h.reshape(SIZE, SIZE)
+        # They wind.
+        e = np.minimum(1, distance_transform_edt(~low) / 5)
+        j = np.clip(np.stack([Y + e * 2.4 * noise(r, 7), X + e * 2.4 * noise(r, 7)]), 0, SIZE - 1)
+        h = np.where(low, h, blur(map_coordinates(h, j, order=1)))
+        if bench:
+            # Harder layers, which stand out as steps here and there.
+            step, share = bench
+            q = h / step + 0.3 * noise(r, 20)
+            h = h + share * step * smoothstep(-0.2, 0.5, noise(r, 16)) * (smoothstep(0.3, 1.0, q % 1) - q % 1)
+        slope = np.hypot(*np.gradient(h / 64))[8:-8, 8:-8]
+        h = h * np.tan(np.radians(steep)) / np.quantile(slope[~low[8:-8, 8:-8]], 0.9)
+        # Nothing is much steeper than that: what is, slides down.
+        most = 64 * np.tan(np.radians(steep * 1.35))
+        for _ in range(80):
+            p = np.pad(h, 1, mode="edge")
+            for y, x in ways:
+                h = np.minimum(h, p[1 + y : SIZE + 1 + y, 1 + x : SIZE + 1 + x] + most * np.hypot(y, x))
+        return base + np.where(low, h, blur(h))
 
     def track(self, a, b, bend=10, rng=None):
         points = curve(rng or self.rng, a, b, bend)
@@ -309,6 +367,19 @@ def thick(area):
     stones = np.random.default_rng(seed + 77)
     m.hills(s["high"], s["steep"], s["ridges"])
     m.creek((r.uniform(40, 216), -10), (r.uniform(40, 216), 266), s["high"] * 0.16)
+    if file in RELIEF:
+        if state == "OR":
+            m.h = m.carve(*valley(m, 60), **RELIEF[file]) / 2
+        else:
+            # Into the large hills that are there already, whose ridges stay.
+            low, _ = valley(m, 0)
+            m.gentle = m.h
+            m.h = 0.65 * m.h + m.carve(low, 0.0, **RELIEF[file]) / 2
+            soft = m.h
+            for _ in range(8):
+                soft = blur(soft)
+            k = np.exp(-((distance_transform_edt(~low) / 2.2) ** 2))
+            m.h = m.h * (1 - k) + soft * k
     enter, leave = (-14, r.uniform(60, 196)), (270, r.uniform(60, 196))
     road = m.trail(curve(r, enter, leave, 26), 3.0, 0.6, ring=False)[:-4]
     middle = int(len(road) * r.uniform(0.4, 0.6))
@@ -412,7 +483,8 @@ def thick(area):
     if file == "WA-Old-Growth":
         mine(m, wide_, stones)
 
-    slope = np.hypot(*np.gradient(m.h))
+    # Fields and woods stay where they were before the rain carved the land.
+    slope = np.hypot(*np.gradient(getattr(m, "gentle", m.h)))
     open_ = noise(r, 26) - slope / (np.median(slope) + 1e-6) * 0.12 + 0.15 * noise(r, 7)
     if state in ("PA", "WA", "OR"):
         # The woods close over the run.
@@ -582,6 +654,45 @@ def washington(m, r, a):
     return first, more
 
 
+# The shape of the land, see `Land.carve`. No two of these are alike.
+RELIEF = {
+    # First how high the banks of the bayou are, in feet.
+    "LA-Atchafalaya": (3.5, dict(steep=7, spacing=3, wide=22)),
+    "LA-Cypress-Bend": (6.0, dict(steep=10, spacing=4, wide=18, uneven=0.8)),
+    "LA-Oak-Ridge": (4.0, dict(steep=13, spacing=6, wide=26, uneven=0.7)),
+    # First how high the banks of the creek are, in half feet.
+    "TX-Mesquite-Flat": (6, dict(steep=9, spacing=12, wide=40, uneven=0.5)),
+    "TX-Nueces-Draw": (10, dict(steep=18, spacing=4, wide=30, uneven=0.6)),
+    "TX-Windmill-Pasture": (7, dict(steep=14, spacing=7, wide=22, uneven=0.9, bench=(9, 0.5))),
+    # About as steep as the original's maps of these states.
+    "GA-Briar-Creek": dict(steep=10, spacing=9, wide=34, uneven=0.6),
+    "GA-Cane-Hollow": dict(steep=11, spacing=5, wide=26, uneven=0.7),
+    "GA-Longleaf": dict(steep=7, spacing=14, wide=44, uneven=0.5),
+    "MI-Amber-Ridge": dict(steep=16, spacing=8, wide=30, uneven=0.8),
+    "MI-Old-Orchard": dict(steep=12, spacing=12, wide=36, uneven=0.7),
+    "MI-Whitepine": dict(steep=15, spacing=5, wide=24, uneven=0.8),
+    "PA-Hemlock-Run": dict(steep=15, spacing=7, wide=34, uneven=0.7),
+    "PA-Miller-Farm": dict(steep=11, spacing=12, wide=40, uneven=0.7),
+    "PA-Stony-Gap": dict(steep=18, spacing=5, wide=30, uneven=0.9, bench=(9, 0.6)),
+    "OR-Alder-Fork": dict(steep=24, spacing=8, wide=40, uneven=0.6, bench=(9, 0.6)),
+    "OR-Camp-Creek": dict(steep=27, spacing=6, wide=30, uneven=0.7, bench=(8, 0.6)),
+    "OR-Fern-Hollow": dict(steep=29, spacing=4, wide=24, uneven=0.8),
+}
+
+
+def valley(m, fall):
+    """Where the water leaves a map, and how high that is: along its run, which falls by so many feet, and here and
+    there over the edge."""
+    d, k = cKDTree(m.run).query(np.dstack([X, Y]))
+    r = np.random.default_rng(m.seed + 9200)
+    border = np.minimum(np.minimum(X, 255 - X), np.minimum(Y, 255 - Y)) < 1
+    low = (d < 0.8) | (border & (noise(r, 14) > 0.25))
+    base = fall * (1 - k / len(m.run))
+    for _ in range(60):
+        base = blur(base)
+    return low, base
+
+
 def oregon(m, r, a):
     """The oldest spruces and hemlocks, crooked maples full of moss where it is wet, and logs with young trees on them."""
     find, any_, age, dice, wood, rank, field = (a[k] for k in ("find", "any", "age", "dice", "wood", "rank", "field"))
@@ -731,6 +842,14 @@ def swamp(area):
     bank = m.h + 1.2 * np.exp(-(((d - 2.8) / 1.2) ** 2))
     m.h = bank + (np.minimum(bank, -7.5) - bank) * np.exp(-((np.maximum(d - wide * 0.45, 0) / 0.9) ** 2))
     natural = m.h.copy()
+    # The land above the water: ridges, which rain has cut gullies into on its way to the swamp.
+    levee, relief = RELIEF[file]
+    shore = distance_transform_edt(m.h > 1.0)
+    own = np.random.default_rng(seed + 9100)
+    raised = natural + smoothstep(0.0, 2.5, shore) * m.carve(shore < 1.5, 0.0, **relief)
+    # The bayou has built its own banks, with gaps where it runs over into the woods.
+    broken = smoothstep(-0.25, 0.10, noise(own, 11))
+    raised = np.maximum(raised, natural + levee * broken * np.exp(-(((d - 2.6) / 1.1) ** 2)))
 
     enter, leave = (-14, r.uniform(80, 176)), (270, r.uniform(80, 176))
     road = m.trail(curve(r, enter, leave, 22), 2.6, 0.6, ring=False)[:-4]
@@ -780,11 +899,19 @@ def swamp(area):
         i0 = int(np.argmin(np.hypot(*(beside - foot).T)))
         m.trail([local(-70, -14), foot, local(-31, -11.6), local(-70, -10), beside[i0] + (0.1, 0.1), beside[i0] - (0.1, 0.1)], 0.8, 0.0)
 
+        # The ground there stays as low as those who made the shack know it.
+        far_ = smoothstep(3, 9, np.hypot(X - c[0], Y - c[1]))
+        raised = natural * (1 - far_) + raised * far_
+    natural = raised
+
     # Trails run on low banks that are nearly always dry, and through the bayou where it is shallow.
     trod = 1.55 + 1.0 * noise(r, 9)
-    up = np.maximum(natural * 0.9, np.where(d < 1.6, -1.3, trod))
+    soft = natural.copy()
+    for _ in range(4):
+        soft = blur(soft)
+    up = np.maximum(np.minimum(natural, soft) * 0.95, np.where(d < 1.6, -1.3, trod))
     k = np.exp(-((np.maximum(m.near - 0.35, 0) / 0.62) ** 2))
-    m.h = natural * (1 - k) + np.maximum(up, natural) * k
+    m.h = natural * (1 - k) + np.where(natural > 3, up, np.maximum(up, natural)) * k
     m.h = np.where((d < 1.8) & (m.near < 1.2), np.maximum(m.h, -1.7), m.h)
     e = np.hypot(X - truck[0], Y - truck[1])
     k = 1 - smoothstep(1.2, 3.6, e)
@@ -829,6 +956,17 @@ def swamp(area):
         (np.where(dice() < 0.42, full("Palmetto"), np.where(dice() < 0.5, full("Bay_Young"), full("Tupelo_Young"))), age(0, 255), wood * (0.45 + 0.50 * high), 11),
         (np.where(dice() < 0.8, full("Log_Mossy"), full("Cypress_Young")), age(0, 255), wood * 0.55, 3),
     ]
+    # What needs wet feet doesn't grow on the ridges, and the game leaves it out there. Others take some of its place, so the woods stay as thick as on flat land.
+    limit = {"Cypress_Bald": 1.4, "Cypress_Knees": 0.9, "Cypress_Pole": 2.4, "Cypress_Young": 3.0, "Tupelo": 2.2}
+    def dry_feet(kinds, tall):
+        kinds = np.array(np.broadcast_to(kinds, H.shape))
+        roll = own.random(H.shape)
+        instead = np.where(roll < 0.25, find("Oak_Live"), np.where(roll < 0.65, find("Bay_Young"), find("Tupelo_Young"))) if tall else np.where(roll < 0.45, find("Palmetto"), np.where(roll < 0.75, find("Bay_Young"), find("Tupelo_Young")))
+        for name, most in limit.items():
+            kinds = np.where((kinds == find(name)) & (H > most - 0.1) & (own.random(H.shape) < (0.45 if tall else 0.15)), instead, kinds)
+        return kinds
+    slots = [(dry_feet(k, True), *rest) for k, *rest in slots]
+    m.more = [(dry_feet(k, i == 0), *rest) for i, (k, *rest) in enumerate(m.more)]
     m.level = 0.0
     m.h = m.h / 2
     return file, m, ground, THICK[state]["ground"], plants, slots, properties_of(area)
@@ -841,6 +979,8 @@ def brush(area):
     r = m.rng
     m.hills(46, 0.8, 0.1)
     m.creek((r.uniform(60, 196), -14), (r.uniform(60, 196), 270), 9)
+    bank, relief = RELIEF[file]
+    m.h = m.carve(*valley(m, 25), **relief) / 2
     enter, leave = (-14, r.uniform(80, 176)), (270, r.uniform(80, 176))
     road = m.trail(curve(r, enter, leave, 20), 3.4, 0.5, ring=False)[:-4]
     d = np.hypot(*(road[:, None] - m.run[None]).transpose(2, 0, 1)).min(1)
@@ -862,7 +1002,7 @@ def brush(area):
     h = np.convolve(np.pad(h, 12, mode="edge"), np.ones(25) / 25, "valid")
     d, k = cKDTree(run).query(np.dstack([X, Y]))
     w = np.exp(-((d / 4) ** 2))
-    m.h = m.h * (1 - w) + h[k] * w + 4.5 * (1 - np.exp(-((d / 0.85) ** 2))) * np.exp(-((d / 7) ** 2))
+    m.h = m.h * (1 - w) + h[k] * w + bank * (1 - np.exp(-((d / 0.85) ** 2))) * np.exp(-((d / 7) ** 2))
     m.valley = d
     # A trail beside it.
     inside = [i for i in range(8, len(run) - 8) if 14 < run[i][0] < 242 and 14 < run[i][1] < 242]

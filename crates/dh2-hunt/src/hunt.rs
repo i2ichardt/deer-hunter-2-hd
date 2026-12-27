@@ -20,10 +20,11 @@ use dh2_game::{Rand, below};
 use dh2_preview::deer::{Drawn, Herd, Model, Presence, Trunks};
 use dh2_preview::render::{self, Camera, FOV, Mood};
 use dh2_preview::holes::{self, Hole};
+use dh2_preview::truck::{self, Pane};
 use dh2_preview::scene::Scene;
 use dh2_preview::tracks::{Kind as Foot, Print, Walker};
 use dh2_preview::critters::Critters;
-use dh2_sound::events::{CRITTERS, MILL, SPLASH, WADE};
+use dh2_sound::events::{CRITTERS, DEEP_WADE, LAMP, MILL, MIRROR, SPLASH, TIRE, WADE, WADES, WINDOW};
 use dh2_preview::wild::{self, Leaving};
 use dh2_preview::EYES;
 use glam::{Vec2, Vec3};
@@ -42,6 +43,8 @@ const HIGH: f32 = 15.0 * FOOT;
 /// Nobody goes where the water is deeper, and from which depth on one wades.
 const DEEP: f32 = 2.5 * forest::FOOT;
 const SHALLOW: f32 = 0.25 * forest::FOOT;
+/// Deeper than this a leg is pushed through the water instead of being put into it.
+const KNEE: f32 = 1.2 * forest::FOOT;
 /// How fast a jump begins, for a hop of a little more than a foot with all that gear on, and how
 /// fast one falls, in world units.
 const LEAP: f32 = 68.0;
@@ -252,6 +255,8 @@ pub struct Hunt {
     pub footstep: u32,
     /// How deep the water is that the hunter stands in.
     pub wading: f32,
+    /// Which of the sounds of a step in the water was the last.
+    waded: u32,
     /// Whether they know that it is too deep ahead.
     sank: bool,
     /// How much the scope enlarges now.
@@ -267,6 +272,17 @@ pub struct Hunt {
     pub marks: Vec<Mark>,
     /// Holes and arrows that are new, for the new version. The renderer takes them.
     pub holes: Vec<Hole>,
+    /// How much air is in the tires of the truck, and which of them lose it.
+    pub tires: [f32; 4],
+    leaks: [bool; 4],
+    /// What broke of its windows and lamps since it was last drawn, and the first corner and
+    /// the size of all that ever did.
+    pub smashed: Vec<Pane>,
+    gone: Vec<(usize, usize)>,
+    /// Whether its windshield has a crack.
+    cracked: bool,
+    /// Whether one of its mirrors is broken.
+    unlucky: bool,
     /// The arrows have been pulled out.
     pub pulled: bool,
     pub signs: Vec<Sign>,
@@ -382,6 +398,7 @@ impl Hunt {
             breath: BREATH,
             footstep: 0,
             wading: 0.0,
+            waded: 0,
             sank: false,
             zoom: kind.scope.unwrap_or(1.0),
             bob: 0.0,
@@ -392,6 +409,12 @@ impl Hunt {
             seconds: 0.0,
             marks: Vec::new(),
             holes: Vec::new(),
+            tires: [1.0; 4],
+            leaks: [false; 4],
+            smashed: Vec::new(),
+            gone: Vec::new(),
+            cracked: false,
+            unlucky: false,
             pulled: false,
             signs: Vec::new(),
             messages: Vec::new(),
@@ -619,6 +642,19 @@ impl Hunt {
         (0..h.len()).filter(|&i| h.world.deer[i].alive()).map(|i| (h.place(i).0, name(&h.world.deer[i]))).collect()
     }
 
+    /// The marks on the GPS, if it is in the pack, the nearest first: how many degrees to the right
+    /// of the middle of the view they are, and how many feet away.
+    pub fn bearings(&self, view: &Camera) -> Vec<(char, f32, f32)> {
+        let marks = self.places.iter().filter(|_| self.kit.has(GPS));
+        let mut all: Vec<_> = marks.map(|(name, at)| {
+            let d = *at - view.eye.truncate();
+            let to = (view.yaw - d.y.atan2(d.x)).to_degrees();
+            (*name, (to + 180.0).rem_euclid(360.0) - 180.0, d.length() / FOOT)
+        }).collect();
+        all.sort_by(|a, b| a.2.total_cmp(&b.2));
+        all
+    }
+
     /// How far the aim is off by breath and recoil, in degrees.
     pub fn off(&self) -> Vec2 {
         // Without a minus before a zero.
@@ -720,6 +756,10 @@ impl Hunt {
         while self.owing >= TICK {
             self.owing -= TICK;
             self.fly(scene, model);
+        }
+        for (air, _) in self.tires.iter_mut().zip(self.leaks).filter(|(_, l)| *l) {
+            // Fast at first, and slower as less is left.
+            *air = (*air - dt * (0.08 + 0.45 * *air)).max(0.0);
         }
         self.marks.iter_mut().for_each(|m| m.age += dt);
         self.marks.retain(|m| m.age < 2.5);
@@ -994,7 +1034,13 @@ impl Hunt {
                 _ if speed == RUN => -300,
                 _ => -1100,
             };
-            let sound = if self.wading > SHALLOW { WADE + steps(bob) % 2 } else { self.footstep };
+            let sound = if self.wading > SHALLOW {
+                // Any but the last one, so that no two steps in a row are alike.
+                self.waded = (self.waded + 1 + (steps(bob).wrapping_mul(0x9E37_79B1) >> 16) % (WADES - 1)) % WADES;
+                self.waded + if self.wading > KNEE { DEEP_WADE } else { WADE }
+            } else {
+                self.footstep
+            };
             self.noises.push(Noise { sound, at: None, volume });
         }
         self.bob = bob;
@@ -1283,7 +1329,7 @@ impl Hunt {
             {
                 first = Some((t as f32, Struck::Tree, None));
             }
-            if let Some(t) = self.things.iter().filter_map(|b| b.hit(from, to)).min_by(f32::total_cmp)
+            if let Some(t) = self.things.iter().filter_map(|b| self.struck_thing(scene, b, from, to)).min_by(f32::total_cmp)
                 && first.is_none_or(|f| t < f.0)
             {
                 first = Some((t, Struck::Thing, None));
@@ -1382,18 +1428,96 @@ impl Hunt {
         }
     }
 
+    /// Where a line goes into something, which may be a truck that has come down on flat tires.
+    fn struck_thing(&self, scene: &Scene, b: &Thing, from: Vec3, to: Vec3) -> Option<f32> {
+        let near = b.at.truncate();
+        let down = truck::drop(scene, self.tires, near);
+        if down == 0.0 {
+            return b.hit(from, to);
+        }
+        let way = (to - from).truncate();
+        let on = |t: f32| Vec3::Z * truck::drop(scene, self.tires, (from + (to - from) * t).truncate());
+        // Where the line passes the middle, and then where it strikes.
+        let t = ((near - from.truncate()).dot(way) / way.length_squared().max(1e-6)).clamp(0.0, 1.0);
+        let t = b.hit(from + on(t), to + on(t))?;
+        Some(b.hit(from + on(t), to + on(t)).unwrap_or(t))
+    }
+
+    /// The hunter's own truck was struck. Whether the hole there is still one.
+    fn harm(&mut self, scene: &Scene, (object, corner): (usize, usize), at: Vec3, way: Vec3, seed: f32) -> bool {
+        if let Some(k) = truck::wheel(scene, object) {
+            let i = &scene.objects[object].1;
+            let up = at.z + truck::drop(scene, self.tires, at.truncate()) - i.pos[2];
+            let far = at.truncate().distance(Vec2::new(i.pos[0], i.pos[1]));
+            if Vec2::new(far, up).length() > truck::RIM && !std::mem::replace(&mut self.leaks[k], true) {
+                self.noises.push(Noise { sound: TIRE, at: Some(at), volume: 0 });
+                self.say(match self.leaks.iter().filter(|l| **l).count() {
+                    1 => "That was a tire of your own truck.",
+                    2 => "Two flat tires, and only one spare.",
+                    3 => "Three flat tires. Why stop now?",
+                    _ => "Four flat tires. It's a long walk home.",
+                });
+            }
+            return true;
+        }
+        let Some(pane) = truck::pane(scene, object, corner) else { return true };
+        let first = (pane.corners[0].0, pane.corners.len());
+        if self.gone.contains(&first) {
+            return false;
+        }
+        if pane.kind == truck::Kind::Windshield && !std::mem::replace(&mut self.cracked, true) {
+            self.noises.push(Noise { sound: LAMP, at: Some(at), volume: -600 });
+            self.say("That was your own windshield.");
+            return true;
+        }
+        let sound = match pane.kind {
+            _ if pane.kind.is_window() => WINDOW,
+            truck::Kind::Housing => MIRROR,
+            _ => LAMP,
+        };
+        self.noises.push(Noise { sound, at: Some(at), volume: 0 });
+        if matches!(pane.kind, truck::Kind::Mirror | truck::Kind::Housing) && !std::mem::replace(&mut self.unlucky, true) {
+            self.say("Your own mirror. That's seven years of bad luck.");
+        } else if self.gone.is_empty() && !self.cracked {
+            self.say("That was your own truck.");
+        }
+        self.gone.push(first);
+        // The next shots go through.
+        if let Some(t) = self.things.iter_mut().find(|t| t.object == object) {
+            let start = scene.objects[object].0.start as usize;
+            pane.corners.chunks_exact(3).for_each(|c| t.faces[(c[0].0 - start) / 3] = [Vec3::ZERO; 3]);
+        }
+        self.holes.retain(|h| !pane.has(h));
+        if pane.kind == truck::Kind::Housing {
+            // Its glass breaks now, if it hasn't yet.
+            if let Some(g) = pane.glass(scene).filter(|g| !self.gone.contains(&(g.corners[0].0, g.corners.len()))) {
+                self.holes.push(Hole::burst(scene, &g, way, seed));
+            }
+            self.holes.push(Hole::fallen(scene, &pane, way, seed));
+        } else {
+            self.holes.push(Hole::burst(scene, &pane, way, seed));
+        }
+        self.smashed.push(pane);
+        false
+    }
+
     /// What a shot leaves behind in the new version.
     fn hole(&mut self, scene: &Scene, at: Vec3, way: Vec3, what: Struck, shot: holes::Shot) {
         if scene.growth.is_none() {
             return;
         }
         let seed = below(&mut self.rand, 1000) as f32 / 1000.0;
-        let new = match what {
-            Struck::Tree | Struck::Thing => Hole::new(scene, at, way, shot, seed),
+        let mut new = match what {
+            Struck::Tree | Struck::Thing => Hole::new(scene, at + Vec3::Z * truck::drop(scene, self.tires, at.truncate()), way, shot, seed),
             Struck::Ground if shot == holes::Shot::Arrow => vec![Hole::arrow(at, way, 3.0, seed)],
             Struck::Target if shot == holes::Shot::Arrow => vec![Hole::arrow(at, way, 2.5, seed)],
             _ => return,
         };
+        if let Some(o) = new.first().and_then(|h| h.object).filter(|_| what == Struck::Thing)
+            && !self.harm(scene, o, at, way, seed)
+        {
+            new.clear();
+        }
         self.holes.extend(new);
     }
 
@@ -1520,6 +1644,8 @@ struct Thing {
     /// No corner is farther from the middle.
     reach: f32,
     faces: Vec<[Vec3; 3]>,
+    /// Its number in the scene.
+    object: usize,
 }
 
 fn things(s: &Scene) -> Vec<Thing> {
@@ -1528,7 +1654,7 @@ fn things(s: &Scene) -> Vec<Thing> {
         let (range, i) = &s.objects[n];
         let corners: Vec<Vec3> = s.vertices[range.start as usize..range.end as usize].iter().map(|v| Vec3::new(v.pos[0], v.pos[1], v.pos[2]) * i.size).collect();
         let reach = corners.iter().map(|p| p.length()).fold(0.0, f32::max);
-        Thing { at: i.pos.into(), angle: i.angle, reach, faces: corners.chunks_exact(3).map(|c| [c[0], c[1], c[2]]).collect() }
+        Thing { at: i.pos.into(), angle: i.angle, reach, object: n, faces: corners.chunks_exact(3).map(|c| [c[0], c[1], c[2]]).collect() }
     };
     (0..s.objects.len()).filter(solid).map(of).collect()
 }
@@ -1566,7 +1692,7 @@ mod tests {
     fn a_wall_stops_a_bullet() {
         // A wall across x, 40 wide and 20 high, turned by a quarter so that it lies across y.
         let c = [Vec3::new(0.0, -20.0, 0.0), Vec3::new(0.0, 20.0, 0.0), Vec3::new(0.0, 20.0, 20.0), Vec3::new(0.0, -20.0, 20.0)];
-        let wall = Thing { at: Vec3::new(100.0, 100.0, 5.0), angle: std::f32::consts::FRAC_PI_2, reach: 30.0, faces: vec![[c[0], c[1], c[2]], [c[0], c[2], c[3]]] };
+        let wall = Thing { at: Vec3::new(100.0, 100.0, 5.0), angle: std::f32::consts::FRAC_PI_2, reach: 30.0, object: 0, faces: vec![[c[0], c[1], c[2]], [c[0], c[2], c[3]]] };
         let (from, to) = (Vec3::new(105.0, 0.0, 12.0), Vec3::new(105.0, 200.0, 12.0));
         assert!((wall.hit(from, to).unwrap() - 0.5).abs() < 1e-4);
         assert!((wall.hit(to, from).unwrap() - 0.5).abs() < 1e-4);

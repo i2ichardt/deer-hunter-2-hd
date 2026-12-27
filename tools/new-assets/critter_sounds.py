@@ -170,14 +170,58 @@ def drops(rng, seconds, count, low, high, first=0.0, fade=3.0):
     return lay(parts, seconds)
 
 
-def wade(rng, seconds=0.62):
-    """A leg goes into the water, and water runs off it."""
+def rough(rng, n, rate, depth=1.0):
+    """Loudness that wanders at random, about `rate` times a second: water never sounds even."""
+    k = max(int(n / R * rate) + 4, 4)
+    x = np.interp(np.arange(n), np.linspace(0, n, k), rng.gamma(1.3, 1 / 1.3, k))
+    return 1 - depth + depth * x
+
+
+def bubbles(rng, seconds, count, low, high, at, width, rings, less):
+    """Air that is pulled under: each bubble rings `rings` times, the longer the bigger it is, and
+    gets higher as it comes up. Most of what one hears of water is this."""
+    parts = []
+    for _ in range(count):
+        f = low * (high / low) ** rng.random()
+        fade = rings / (np.pi * f)
+        t = np.arange(int(min(6 * fade, 0.15) * R)) / R
+        rise = 1 + rng.uniform(0, 0.5) * np.minimum(t / fade / 6, 1)
+        ring = np.sin(2 * np.pi * np.cumsum(f * rise) / R) * np.exp(-t / fade) * np.minimum(t * f / 1.5, 1)
+        begin = np.clip(at + width * (rng.gamma(2, 0.5) - 0.6), 0.005, seconds - 0.02)
+        parts.append((begin, ring, rng.uniform(0.1, 1.0) ** 2 * (low / f) ** less))
+    x = lay(parts, seconds)
+    return x / np.abs(x).max() * 10**0.5
+
+
+def swell(n, at, up, down):
+    """Rises to its loudest at `at` seconds without a beginning one could hear, and dies away."""
+    t = np.arange(n) / R - at
+    return np.where(t < 0, np.exp(-((t / up) ** 2)), np.exp(-np.maximum(t, 0) / down))
+
+
+def in_water(rng, seconds, at, noise, up, down, wander, foam, low, high, width, rings, less, first, late):
+    """A step: noise that swells, foam, the bubbles it makes, and water that runs off."""
     n = int(seconds * R)
-    t = np.arange(n) / R
-    push = band(rng.standard_normal(n), 180, 1500) * np.minimum(t / 0.03, 1) * np.exp(-t / 0.10)
-    flutter = np.convolve(rng.standard_normal(n + 400), np.ones(401) / 401**0.5, "valid")
-    run = band(rng.standard_normal(n), 900, 4200) * bell(n, up=0.4, down=0.5) * np.clip(1 + 0.8 * flutter, 0, 3)
-    return push / push.std() * 0.7 + run / run.std() * 0.22 + 2.2 * drops(rng, seconds, 34, 350, 1700, 0.04, 2.0)
+    at *= rng.uniform(0.9, 1.1)
+    hiss = lambda a, b: (lambda x: x / x.std())(band(rng.standard_normal(n), a, b))
+    x = noise[0] * hiss(*noise[1:]) * swell(n, at, up, down * rng.uniform(0.8, 1.2)) * rough(rng, n, *wander)
+    x += foam[0] * hiss(2500, 8500) * swell(n, at + 0.06, 0.06, foam[1]) * rough(rng, n, *wander)
+    x += first[1] * bubbles(rng, seconds, first[0], low, high, at, width, rings, less)
+    x += late[1] * bubbles(rng, seconds, late[0], low * 2, high * 1.4, at + 0.35 * seconds, 0.2 * seconds, rings, less)
+    x[-1500:] *= np.linspace(1, 0, 1500)
+    return x
+
+
+# The numbers were looked for with a program that recognizes sounds, until it heard water in a walk
+# and in a run made of these steps, and nothing that strikes.
+def wade(rng):
+    """A foot in shallow water: a light splash as it goes in, and drops as it comes out."""
+    return in_water(rng, 0.75, 0.114, (0.64, 670, 3240), 0.049, 0.058, (48, 0.45), (0.10, 0.19), 506, 5690, 0.086, 25, 0.73, (250, 2.6), (250, 0.71))
+
+
+def slosh(rng):
+    """A leg pushes through deep water: slow and low, with big bubbles."""
+    return in_water(rng, 1.05, 0.218, (0.19, 206, 1190), 0.124, 0.156, (96, 0.62), (0.11, 0.09), 326, 2470, 0.135, 21, 0.82, (81, 0.70), (22, 1.13))
 
 
 def splash(rng, seconds=1.2):
@@ -218,6 +262,77 @@ def mill(rng, seconds=2.1):
 
 # What the hunter does in the water. They come after the animals' in the game's list too.
 ALL |= {"CSWade1": (wade, 0.055, 60), "CSWade2": (wade, 0.055, 60), "CSSplash": (splash, 0.10, 400), "CSMill": (mill, 0.045, 420)}
+ALL |= {f"CSWade{i}": (wade, 0.055, 60) for i in (3, 4, 5)} | {f"CSDeep{i}": (slosh, 0.055, 60) for i in (1, 2, 3, 4, 5)}
+
+
+
+def tire(rng, seconds=4.6):
+    """A shot goes through a tire: a dull clap, and the air hisses out, ever slower and lower."""
+    n = int(seconds * R)
+    t = np.arange(n) / R
+    clap = band(rng.standard_normal(n), 60, 900) * np.exp(-t / 0.035) + 1.5 * np.sin(2 * np.pi * np.cumsum(62 + 70 * np.exp(-t / 0.03)) / R) * np.exp(-t / 0.06)
+    # Two winds, a bright one that dies first and a lower one.
+    left = np.clip(1 - t / (seconds - 0.1), 0, 1)
+    norm = lambda x: x / x.std()
+    bright = norm(band(rng.standard_normal(n), 3400, 9500)) * left**2.2
+    low = norm(band(rng.standard_normal(n), 1100, 3600)) * left**1.2 * (1 - left**3 * 0.6)
+    slow = np.interp(t, np.linspace(0, seconds, 60), rng.uniform(0.85, 1.1, 60))
+    # The rubber flutters as the last of it goes.
+    flutter = 1 - 0.12 * (1 - left) * (0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(30 - 14 * (1 - left)) / R))
+    air = (bright + 0.6 * low) * slow * flutter * np.clip(t / 0.02, 0, 1)
+    return 1.4 * clap / np.abs(clap).max() + 0.45 * air
+
+
+def pings(rng, n, count, start, wide, low, high, ring):
+    """Small pieces of glass that strike something: each rings high, in a few tones that don't fit."""
+    x = np.zeros(n)
+    for _ in range(count):
+        i = int((start + rng.exponential(wide)) * R)
+        m = int(6 * ring * R)
+        if i + m >= n:
+            continue
+        s = np.arange(m) / R
+        f = np.exp(rng.uniform(np.log(low), np.log(high)))
+        y = sum(a * np.sin(2 * np.pi * min(f * q, 10400) * s + rng.uniform(0, 6)) * np.exp(-s * q / ring) for q, a in ((1, 1), (1.58, 0.7), (2.41, 0.5)))
+        x[i : i + m] += y * rng.uniform(0.15, 1) ** 2 * np.minimum(s / 0.0004, 1)
+    return x
+
+
+def shatter(rng, seconds, big, small, late, low, ring):
+    n = int(seconds * R)
+    t = np.arange(n) / R
+    crack = band(rng.standard_normal(n), 900, 9500) * np.exp(-t / 0.012)
+    burst = band(rng.standard_normal(n), 2600, 9800) * np.exp(-t / 0.085) * np.clip(t / 0.004, 0, 1)
+    x = 1.5 * crack / np.abs(crack).max() + 0.9 * burst / np.abs(burst).max()
+    x += 0.20 * pings(rng, n, big, 0.004, 0.07, low, 5200, ring) + 0.16 * pings(rng, n, small, 0.03, 0.16, 3600, 8600, ring * 0.6)
+    # What falls comes down half a second later.
+    return x + 0.22 * pings(rng, n, late, 0.42, 0.14, 3000, 8200, ring * 0.8)
+
+
+def window(rng):
+    return shatter(rng, 1.7, 40, 160, 70, 1500, 0.03)
+
+
+def lamp(rng):
+    return shatter(rng, 1.1, 12, 40, 16, 2300, 0.024)
+
+
+
+def knocked(rng, seconds=1.5):
+    """A mirror is torn off its arm, breaks, and strikes the ground."""
+    n = int(seconds * R)
+    t = np.arange(n) / R
+    x = np.zeros(n)
+    for at, loud, low in ((0.0, 1.0, 1.0), (0.58, 0.45, 0.62), (0.69, 0.16, 0.7)):
+        i = int(at * R)
+        s = t[: n - i]
+        clank = sum(a * np.sin(2 * np.pi * f * low * s + rng.uniform(0, 6)) * np.exp(-s / d) for f, a, d in ((410, 0.7, 0.035), (923, 0.8, 0.045), (1710, 0.6, 0.03), (2790, 0.4, 0.022)))
+        x[i:] += loud * (clank + 0.9 * band(rng.standard_normal(n), 300, 6000)[: n - i] * np.exp(-s / 0.012)) * np.minimum(s / 0.0004, 1)
+    return x + 0.7 * shatter(rng, seconds, 14, 40, 18, 2100, 0.022)
+
+
+# The hunter's own truck.
+ALL |= {"CSTire": (tire, 0.10, 300), "CSWindow": (window, 0.10, 400), "CSLamp": (lamp, 0.08, 300), "CSMirror": (knocked, 0.09, 300)}
 
 
 def make(folder=A):

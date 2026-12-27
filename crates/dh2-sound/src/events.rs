@@ -226,8 +226,20 @@ const GROUPS: [(u32, &str, &[&str]); 8] = [
         "CSLeaves",
         "CSWade1",
         "CSWade2",
+        "CSWade3",
+        "CSWade4",
+        "CSWade5",
+        "CSDeep1",
+        "CSDeep2",
+        "CSDeep3",
+        "CSDeep4",
+        "CSDeep5",
         "CSSplash",
         "CSMill",
+        "CSTire",
+        "CSWindow",
+        "CSLamp",
+        "CSMirror",
     ]),
 ];
 
@@ -255,8 +267,16 @@ pub fn all() -> impl Iterator<Item = u32> {
 pub const CRITTERS: u32 = 197;
 /// Two steps through water, and what falls or shoots into it.
 pub const WADE: u32 = CRITTERS + 10;
-pub const SPLASH: u32 = WADE + 2;
+pub const WADES: u32 = 5;
+pub const DEEP_WADE: u32 = WADE + WADES;
+pub const SPLASH: u32 = DEEP_WADE + WADES;
 /// The wheel of a windmill.
 pub const MILL: u32 = SPLASH + 1;
+/// The hunter's own truck: a tire loses its air, a window and a lamp break.
+pub const TIRE: u32 = MILL + 1;
+pub const WINDOW: u32 = TIRE + 1;
+pub const LAMP: u32 = WINDOW + 1;
+/// One of its mirrors is knocked off.
+pub const MIRROR: u32 = LAMP + 1;
 pub const HOVER: u32 = 6;
 pub const CLICK: u32 = 3;

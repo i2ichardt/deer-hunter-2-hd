@@ -51,7 +51,8 @@ pub struct Instance {
     pub angle: f32,
     pub seed: f32,
     pub layer: f32,
-    /// 1 for a plant that is mirrored, 2 for a vane and 3 for the wheel of a windmill.
+    /// 1 for a plant that is mirrored, 2 for a vane and 3 for the wheel of a windmill. -1 for the
+    /// hunter's truck, and -2 to -5 for its wheels.
     pub mirror: f32,
 }
 
@@ -103,6 +104,8 @@ pub struct Scene {
     /// How deep each kind of footprint is, pixel by pixel.
     pub prints: Vec<Vec<u8>>,
     pub plants: Vec<(usize, Instance)>,
+    /// What the kinds of plants are called.
+    pub kind_names: Vec<String>,
     /// Range of `vertices` and the instance of each object, in world units.
     pub objects: Vec<(std::ops::Range<u32>, Instance)>,
     pub truck: Option<(Vec2, f32)>,
@@ -379,6 +382,7 @@ impl Scene {
             softness: Vec::new(),
             prints: Vec::new(),
             plants: Vec::new(),
+            kind_names: map.plants.clone(),
             objects: Vec::new(),
             places: map.objects.iter().map(|o| (o.name.clone(), Vec2::from(o.position), o.angle)).collect(),
             houses: Vec::new(),
@@ -690,6 +694,11 @@ impl Scene {
             let sunk = if s.growth.is_none() || !o.name.contains("Truck") { 0.0 } else if matches!(s.state.as_str(), "PA" | "WA") { 1.0 } else { 0.45 };
             let aside = Vec2::from_angle(o.angle).rotate(Vec2::new(at[0], at[1]));
             let i = Instance { pos: [x + aside.x, y + aside.y, s.ground(x, y) + o.height + at[2] - sunk], size, angle: o.angle + turn, seed: if inside { 0.1 } else if part.is_some_and(|p| p.glass) { GLASS } else if part.is_none_or(|p| p.snow) { 0.5 } else { 0.0 }, layer, mirror: part.map_or(0.0, |p| if p.wind > 0 { p.wind as f32 + 1.0 } else { 0.0 }) };
+            let mut i = i;
+            if s.growth.is_some() && s.truck == Some((Vec2::new(x, y), o.angle)) && name.contains("Truck") {
+                let wheels = s.names.iter().filter(|n| n.contains("TruckWheel")).count();
+                i.mirror = if name.contains("TruckWheel") { -2.0 - wheels as f32 } else { -1.0 };
+            }
             let plain = part.is_none() && ![parts.contains_key(name), rests.contains_key(name), roofs.contains_key(name), decks.contains_key(name)].contains(&true) && size == 1.0;
             if plain && !o.name.contains("Truck") {
                 stored.insert((name, o.scale.to_bits()), (start..s.vertices.len() as u32, layer));

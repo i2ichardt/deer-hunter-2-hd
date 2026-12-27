@@ -173,6 +173,32 @@ prompt. These are the messages that steered the project, in their order. Times a
 
 > It isn't it's own game, it is a mod you have to use the original game with like how we did with deer hunter 1. Have the release installer work the same way.
 
+After version 2.0 was out:
+
+**Dec 26, 2:27 PM**
+
+> tree texture is to repetitive. the walking in water sound sounds like a hammer hitting a table. The map is terrain all looks the same with no hills, gullies, etc. Are the deer location supposed to show on the map by default? When you make waypoints on the map have them show up on the navigation bar
+
+**Dec 26, 2:30 PM**
+
+> have the waypoints only show up on the navigation bar if you have the gps with you.
+
+**Dec 26, 2:30 PM**
+
+> the game is still missing a splashscreen image, currently it is a white square
+
+**Dec 26, 6:06 PM**
+
+> Looks better. The water sounds are right. Olny thing i see is that these trees end at a stump looking thing at the top which i don't think is natural?
+
+**Dec 26, 6:07 PM**
+
+> Can you make the tires on the truck deflate if you shoot them, and the glass in the headlights, taillights, and windows as a sort of easter egg
+
+**Dec 26, 6:50 PM**
+
+> The truck destruction looks and works good. There is layer fighting on the side mirrors, and make them destroyable as well.
+
 (In the first and one later message, the start of a folder's path was cut off.)
 
 ## 2. Pictures of the forests, made with Gemini
@@ -291,6 +317,14 @@ Photorealistic eye-level view of an abandoned logging camp in a Pacific Northwes
 
 ```text
 Reference sheet of separate, photorealistic natural items on a pure white background, evenly lit, no shadows, sharp focus, no text, none overlapping, portrait format. Include: a Sitka spruce branch, a western hemlock branch, a bigleaf maple branch with green leaves, a single yellow bigleaf maple leaf, hanging club moss, a whole sword fern, a single sword fern frond, a deer fern, a vine maple branch with red leaves, a salal branch, a huckleberry branch, a patch of clover-like oxalis, a mossy log with small seedlings, a square patch of thick green moss, a flat section of Sitka spruce bark.
+```
+
+### The picture at the start
+
+For version 2.1. The title was added afterwards by a program:
+
+```text
+Photorealistic, cinematic splash screen art for a deer hunting game. A majestic whitetail buck with a large, symmetrical ten-point rack stands alert on a low mossy rise, slightly right of center, looking toward the viewer, breath visible in the cold air. Misty autumn hardwood forest at sunrise, golden light rays between tall trunks, orange and red leaves, a small creek with wet stones in the foreground. In the far distance, blurred and small, a hunter in camouflage beside a tree. The upper left third is calm, darker misty forest, left empty for a title. Rich natural colors, sharp detail on the buck, soft background. No text, no logo, no watermark, no border. 16:9, highest resolution.
 ```
 
 ## 3. Weapons and the truck
@@ -740,7 +774,7 @@ the original game's names for the places where they are heard.
 
 8 more have no prompt, because a short program computes them from tones and noise: mi snd add, mi snd attention, mi snd click, mi snd confirm, mi snd delete, mi snd mouseover, os snd beep, os snd breath in. (The last one is silence, as the
 breath out already has both.) The voices of the
-small animals, such as squirrels and birds, are computed too ([critter_sounds.py](../tools/new-assets/critter_sounds.py)).
+small animals, such as squirrels and birds, of the steps in water, and of the truck's tires and glass, are computed too ([critter_sounds.py](../tools/new-assets/critter_sounds.py)).
 
 ## 6. The guide's voice
 

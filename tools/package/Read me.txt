@@ -31,8 +31,9 @@ Mouse wheel         Zoom the scope or the binoculars
 R                   Reload
 B                   Binoculars, if you packed them
 1 to 6              Use what you packed in the lodge
-M                   Map. A click on it sets a mark
-G                   Mark the place where you are, if you packed the GPS
+M                   Map. A click on it sets a mark, if you packed the GPS
+G                   Mark the place where you are, if you packed the GPS. Marks show on the
+                    compass at the top, with their distance
 Q                   Say what is in view
 E                   Tag a deer that is down
 F11                 Full screen

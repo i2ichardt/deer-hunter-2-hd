@@ -258,7 +258,12 @@ fn critters(p: &mut Player, map: &str) -> Any<()> {
     let mut sounds = crate::ears::sounds(p.game.folder())?;
     let (Some(s), Some(m), Some(h)) = (p.game.scene(), p.game.model(), p.game.hunt.as_ref()) else { return Err("there is no hunt".into()) };
     let mut all = Critters::new(s, m, 5);
-    let (start, dt) = (h.cam.eye.truncate(), 1.0 / 60.0);
+    let trees: Vec<Vec2> = s.plants.iter().filter(|p| p.1.size > 40.0).map(|p| Vec2::new(p.1.pos[0], p.1.pos[1])).collect();
+    // Some hunts start in the middle of a wide field, where no squirrel lives. Then the walk is at the nearest wood.
+    let wooded = |p: Vec2| trees.iter().filter(|t| t.distance(p - Vec2::X * 700.0) < 900.0).count() > 100;
+    let near = (0..400).map(|i| h.cam.eye.truncate() + Vec2::from_angle(i as f32 * 2.4) * (i as f32).sqrt() * 500.0);
+    let (start, dt) = (near.clone().filter(|p| (3000.0..62000.0).contains(&p.x) && (3000.0..62000.0).contains(&p.y)).find(|p| s.growth.is_none() || s.state == "TX" || wooded(*p)).ok_or("there is no wood")?, 1.0 / 60.0);
+    println!("     {} trees, the walk is {:.0} feet from the start", trees.len(), start.distance(h.cam.eye.truncate()) / FOOT);
     let (mut seen, mut most, mut off, mut fast) = (std::collections::BTreeSet::new(), 0, 0.0f32, 0.0f32);
     let mut before: Vec<(&str, &str, Vec3, u32)> = Vec::new();
     let mut whose = String::new();
@@ -1069,6 +1074,7 @@ fn holes(p: &mut Player) -> Any<()> {
     // From so many feet at a place, and what is there then.
     let shoot = |p: &mut Player, name: &str, from: Vec2, at: Vec3| -> Any<Vec<Stuff>> {
         let before = p.game.holes().len();
+        let mut last = None;
         let high = p.game.scene().map_or(0.0, |s| s.floor(from.x, from.y)) + dh2_preview::EYES;
         for button in [true, false] {
             if let Some(h) = &mut p.game.hunt {
@@ -1086,6 +1092,7 @@ fn holes(p: &mut Player) -> Any<()> {
                 p.step(0.02)?;
                 p.game.input(Input::Button(MouseButton::Left, false));
                 p.wait(1.0)?;
+                last = p.game.hunt.as_ref().and_then(|h| h.marks.last()).map(|m| (m.what, m.at - at));
             } else {
                 p.wait(4.0)?;
                 // A step nearer, for a look at it.
@@ -1099,14 +1106,15 @@ fn holes(p: &mut Player) -> Any<()> {
             }
         }
         let all: Vec<Stuff> = p.game.holes().iter().skip(before).map(|h| h.stuff).collect();
-        println!("  {name}: {all:?}");
+        println!("  {name}: {all:?}, the last mark {last:?}");
         Ok(all)
     };
+    // Logs have less wood than what stands.
     let tree = |p: &Player| {
         let s = p.game.scene()?;
         let mid = s.truck?.0;
         let at = |i: &dh2_preview::scene::Instance| Vec2::new(i.pos[0], i.pos[1]);
-        let mut all: Vec<Vec2> = s.plants.iter().filter(|q| s.kinds[q.0].1 > 0 && q.1.size > 150.0).map(|q| at(&q.1)).collect();
+        let mut all: Vec<Vec2> = s.plants.iter().filter(|q| s.kinds[q.0].1 > 2000 && q.1.size > 150.0).map(|q| at(&q.1)).collect();
         all.sort_by(|a, b| a.distance(mid).total_cmp(&b.distance(mid)));
         all.get(3).map(|t| (*t, t.extend(s.ground(t.x, t.y) + 20.0)))
     };
@@ -1122,7 +1130,72 @@ fn holes(p: &mut Player) -> Any<()> {
     }
     check("a bullet goes into the truck's door", door == [Stuff::Metal])?;
     let window = shoot(p, "window", place(0.0, 60.0), place(0.0, 0.0).extend(base + 21.0))?;
-    check("and cracks its window", window == [Stuff::Glass])?;
+    check("and breaks its window", window == [Stuff::Shard])?;
+    let air = |p: &Player| p.game.hunt.as_ref().map_or([0.0; 4], |h| h.tires);
+    let shield = |p: &mut Player, name: &str| shoot(p, name, place(75.0, 0.0), place(14.0, 3.0).extend(base + 20.5));
+    let first = shield(p, "windshield")?;
+    check("a bullet cracks the windshield", first == [Stuff::Glass])?;
+    // The hole goes with the pane.
+    let before = p.game.holes().len();
+    shield(p, "windshield again")?;
+    check("and a second one breaks it", p.game.holes().len() == before && p.game.holes().last().is_some_and(|h| h.stuff == Stuff::Shard))?;
+    for (name, x, y, z) in [("headlight", 31.5, 7.4, 13.3), ("blinker", 31.5, -8.4, 11.2), ("taillight", -35.8, 11.8, 14.5)] {
+        let lamp = shoot(p, name, place(x * 2.4, y * 1.6), place(x, y).extend(base + z - 0.45))?;
+        check(&format!("a bullet breaks the {name}"), lamp == [Stuff::Shard])?;
+    }
+    // One from behind, twice, and the other one from the front.
+    let glass = shoot(p, "mirror", place(-60.0, 21.0), place(10.35, 14.35).extend(base + 18.1))?;
+    check("a bullet breaks the glass of a mirror", glass == [Stuff::Shard])?;
+    if let Some(h) = &mut p.game.hunt {
+        h.cam.eye = place(-14.0, 26.0).extend(base + 22.0);
+    }
+    p.aim(place(12.0, 17.0).extend(base + 15.0));
+    p.wait(0.1)?;
+    p.save("mirror broken.png")?;
+    let off = shoot(p, "mirror again", place(-60.0, 21.0), place(10.35, 14.35).extend(base + 18.1))?;
+    check("and the next one knocks it off", off == [Stuff::Metal])?;
+    let other = shoot(p, "other mirror", place(75.0, -20.0), place(11.8, -14.5).extend(base + 18.1))?;
+    check("the other one falls with its glass", other == [Stuff::Shard, Stuff::Metal])?;
+    for (n, x, y) in [(1, 20.0, 30.0), (2, 4.0, -32.0)] {
+        if let Some(h) = &mut p.game.hunt {
+            h.cam.eye = place(x + 10.0, y * 1.2).extend(base + 22.0);
+        }
+        p.aim(place(x, y * 0.72).extend(base + 4.0));
+        p.wait(0.1)?;
+        p.save(&format!("mirror {n}.png"))?;
+    }
+    check("all tires are full", air(p) == [1.0; 4])?;
+    for (name, k, x, y) in [("front tire", 0, 21.65, 1.0), ("rear tire", 3, -21.65, -1.0), ("other front tire", 1, 21.65, -1.0)] {
+        let tire = shoot(p, name, place(x + 3.0, 62.0 * y), place(x + 3.7, 12.0 * y).extend(base + 3.6))?;
+        check(&format!("a bullet goes into the {name}"), tire.first() == Some(&Stuff::Rubber))?;
+        p.wait(3.0)?;
+        check("which is flat then", air(p)[k] == 0.0 && air(p)[2] == 1.0)?;
+        if let Some(h) = &mut p.game.hunt {
+            h.cam.eye = place(x + 9.0, 34.0 * y).extend(base + 22.0);
+        }
+        p.aim(place(x + 5.0 * y, 12.0 * y).extend(base + 7.0));
+        p.wait(0.1)?;
+        p.save(&format!("hole {name} flat.png"))?;
+        if k == 3 {
+            continue;
+        }
+        // The whole truck, from both sides.
+        for (n, (from, y)) in [(70.0, 60.0), (62.0, -66.0), (-70.0, 55.0)].into_iter().enumerate() {
+            let from = place(from, y);
+            if let Some(h) = &mut p.game.hunt {
+                h.cam.eye = from.extend(base + 22.0);
+            }
+            p.aim(truck.extend(base + 10.0));
+            p.wait(0.1)?;
+            p.save(&format!("truck {k} {n}.png"))?;
+        }
+    }
+    // Where the body is now, and not where it was.
+    let door = shoot(p, "door that came down", place(4.0, -60.0), place(6.0, 0.0).extend(base + 9.0))?;
+    check("a bullet still goes into the other door", door == [Stuff::Metal])?;
+    let count = p.game.holes().len();
+    // The rifle is empty now.
+    p.wait(8.0)?;
     let (at, middle) = tree(p).ok_or("no tree")?;
     let bark = shoot(p, "tree", at + Vec2::from_angle(0.8) * 50.0, middle)?;
     check("a tree has a hole in its bark", bark == [Stuff::Bark])?;
@@ -1130,7 +1203,7 @@ fn holes(p: &mut Player) -> Any<()> {
     check(&format!("on its trunk, {far:.1} from the middle"), far < 12.0)?;
     p.game.set_quality(Some(Quality::Low));
     p.wait(0.2)?;
-    check("holes stay when the quality changes", p.game.holes().len() == 3)?;
+    check("holes stay when the quality changes", p.game.holes().len() == count + 1)?;
     p.game.set_quality(Some(Quality::High));
     leave(p)?;
     weapon(p, "Pump shotgun")?;
@@ -1654,6 +1727,7 @@ fn cheats(p: &mut Player) -> Any<()> {
     p.save("deerzilla.png")?;
     code(p, "deerzilla")?;
 
+    check("no deer that lives is on the map without the code", hunt(p)?.known().is_empty())?;
     code(p, "tracker")?;
     code(p, "supatracker")?;
     let known = hunt(p)?.known().len();
@@ -1729,6 +1803,7 @@ fn cheats(p: &mut Player) -> Any<()> {
     for (state, kind) in [("GA", Weather::Rain), ("WA", Weather::Snow)] {
         enter(p, state, kind)?;
         let h = hunt(p)?;
+        check("no code of the last hunt is left, and no deer is on the map", !h.cheats.used && h.herd.as_ref().is_some_and(|d| d.len() > 2) && h.known().is_empty())?;
         let (at, way) = (h.cam.eye.truncate(), Vec2::from_angle(h.cam.yaw));
         for (n, size) in [1.0, 2.0, 3.0, 6.0].into_iter().enumerate() {
             h.signs.push(crate::hunt::Sign { at: at + way * (4.0 + n as f32 * 2.5) * FOOT + way.perp() * 1.5 * FOOT, blood: true, age: 0.0, size });
@@ -2025,6 +2100,29 @@ fn controller(p: &mut Player) -> Any<()> {
     check("the second choice ends the hunt", !p.game.hunting() && p.game.menu.screen == Screen::Lodge)
 }
 
+/// A start at which nobody touches anything: after the first picture the main menu moves to its
+/// buttons by itself.
+fn begins(dir: &Path, p: &Player) -> Any<()> {
+    let format = wgpu::TextureFormat::Rgba8UnormSrgb;
+    let mut game = Game::new(dir, &p.out.join("Hunter of the start.cfg"), &p.card.device, &p.card.queue, format, crate::ears::Ears::Nothing, 7)?;
+    game.open(&crate::splash::Splash::new(dir, SIZE));
+    let mut times = [0.0_f32; 3];
+    for i in 1..900 {
+        game.step(1.0 / 60.0, &p.view, SIZE)?;
+        if i % 30 == 0 {
+            p.card.device.poll(wgpu::PollType::wait_indefinitely())?;
+        }
+        let now = i as f32 / 60.0;
+        for (t, is) in times.iter_mut().zip([!game.opens(), game.menu.scrolled() > 0, game.menu.scrolled() >= 640]) {
+            if *t == 0.0 && is {
+                *t = now;
+            }
+        }
+    }
+    let [ends, moves, there] = times;
+    check(&format!("untouched, the first picture ends after {ends:.1} seconds, the menu moves after {moves:.1} and is at its buttons after {there:.1}"), ends > 1.0 && moves >= ends && moves < ends + 0.5 && there > moves && there < 8.0)
+}
+
 /// Every page as someone sees it who has just begun, and the end of the program in a hunt.
 fn pages(p: &mut Player, save: &Path) -> Any<()> {
     let mut n = 0;
@@ -2170,7 +2268,9 @@ pub fn play(dir: &Path, out: &Path, part: &str) -> Any<()> {
     });
     let mut game = Game::new(dir, &save, &card.device, &card.queue, format, crate::ears::Ears::Memory(Box::new(crate::ears::sounds(dir)?)), std::env::var("DH2_SEED").ok().and_then(|s| s.parse().ok()).unwrap_or(7))?;
     game.set_quality(Some(Quality::High));
-    let mut p = Player { game, card, view: t.create_view(&Default::default()), out: out.into() };
+    // Never taken apart, like the game's own window (`main.rs`).
+    let mut p = std::mem::ManuallyDrop::new(Player { game, card, view: t.create_view(&Default::default()), out: out.into() });
+    let mut p = &mut *p;
 
     p.wait(0.2)?;
     p.game.input(Input::Key(KeyCode::Space, true));
@@ -2211,18 +2311,29 @@ pub fn play(dir: &Path, out: &Path, part: &str) -> Any<()> {
             _ => wildlife(&mut p, if dh2_formats::pack::is_new(dir) { "WA-High-Meadow" } else { "MI2" }),
         };
     }
-    p.game.open();
+    if dh2_formats::pack::is_new(dir) {
+        for (w, h) in [(1920, 1080), (1920, 1200), (1280, 1024), (1024, 768), (3440, 1440), (5120, 1440), (1080, 1920), (3840, 2160)] {
+            let begin = std::time::Instant::now();
+            let s = crate::splash::Splash::new(dir, (w, h));
+            println!("     the first picture in {w} x {h}: {:.0} ms", begin.elapsed().as_secs_f32() * 1000.0);
+            dh2_formats::export::png(&out.join(format!("0 splash {w} x {h}.png")), w, h, &s.pixels)?;
+        }
+    }
+    p.game.open(&crate::splash::Splash::new(dir, SIZE));
     for i in 0..4 {
         p.wait(0.3)?;
         p.save(&format!("0 title {i}.png"))?;
     }
     check("the title goes on", p.game.opens())?;
     if dh2_formats::pack::is_new(dir) {
-        p.wait(0.6)?;
-    } else {
-        p.key(KeyCode::Space, 0.05)?;
+        p.wait(1.8)?;
+        p.save("0 title fades.png")?;
     }
-    check("and ends", !p.game.opens() && p.game.menu.screen == Screen::Main)?;
+    p.key(KeyCode::Space, 0.05)?;
+    check("and ends with a key", !p.game.opens() && p.game.menu.screen == Screen::Main)?;
+    if dh2_formats::pack::is_new(dir) {
+        begins(dir, &p)?;
+    }
     p.save("1 menu.png")?;
     p.notices()?;
     p.press(1001)?;
@@ -2496,6 +2607,12 @@ pub fn play(dir: &Path, out: &Path, part: &str) -> Any<()> {
             check("and one climbs down again", ground(&p) < 23.0)?;
             p.key(KeyCode::Digit4, 0.1)?;
             check("the decoy is taken back", drawn(&p) == deer)?;
+            // Marks of another hunter, whose GPS isn't here.
+            if let Some(h) = &mut p.game.hunt {
+                h.places.push(('A', h.cam.eye.truncate() + Vec2::new(900.0, 100.0)));
+                check("without the GPS no mark is on the compass", h.bearings(&h.cam).is_empty())?;
+                h.places.clear();
+            }
         } else {
             (0..6).try_for_each(|i| p.key([KeyCode::Digit1, KeyCode::Digit2, KeyCode::Digit3, KeyCode::Digit4, KeyCode::Digit5, KeyCode::Digit6][i], 0.1))?;
             let now = me(&p)?;
@@ -2507,6 +2624,24 @@ pub fn play(dir: &Path, out: &Path, part: &str) -> Any<()> {
             check("a key marks the place on the GPS", places(&p) == 1)?;
             p.key(KeyCode::KeyW, 6.0)?;
             p.save("17 mark.png")?;
+            if let Some(h) = &mut p.game.hunt {
+                check("without a code no deer is on the map", h.known().is_empty() && !h.cheats.used)?;
+                let behind = h.bearings(&h.cam);
+                check(&format!("the mark is behind, {behind:?}"), behind.len() == 1 && behind[0].1.abs() > 90.0 && behind[0].2 > 10.0)?;
+                let (me, yaw, own) = (h.cam.eye.truncate(), h.cam.yaw, h.places.clone());
+                // Two in almost the same direction, and others all around.
+                for (name, right, far) in [('B', 20.0_f32, 300.0), ('C', 23.0, 640.0), ('D', -35.0, 1250.0), ('E', 60.0, 90.0), ('F', 130.0, 210.0)] {
+                    h.places.push((name, me + Vec2::from_angle(yaw - right.to_radians()) * far * FOOT));
+                }
+                let all = h.bearings(&h.cam);
+                let is = |name: char, to: f32, far: f32| all.iter().any(|b| b.0 == name && (b.1 - to).abs() < 0.1 && (b.2 - far).abs() < 1.0);
+                check("marks are on the compass where they are, with how far it is", is('B', 20.0, 300.0) && is('D', -35.0, 1250.0) && is('F', 130.0, 210.0))?;
+                p.step(0.05)?;
+                p.save("17 marks on the compass.png")?;
+                if let Some(h) = &mut p.game.hunt {
+                    h.places = own;
+                }
+            }
             p.key(KeyCode::KeyM, 0.1)?;
             let click = |p: &mut Player| {
                 p.game.input(Input::At(800.0, 300.0));

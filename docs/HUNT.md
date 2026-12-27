@@ -147,6 +147,19 @@ splinters, bark that broke off, chipped stone, cracked glass, cloth or rubber. E
 own. Arrows stay in wood, targets and the ground, but not in metal, glass or stone. There are up to 200,
 then the oldest go. In the preview `--strike COUNT,DEGREES,SIZE` shoots at what is ahead.
 
+The hunter's own truck can be shot up (`dh2-preview/src/truck.rs`), which the original doesn't have. A tire
+that is struck beside its rim loses its air within about four seconds, with a hiss, and the truck leans
+that way. The shader flattens the tire on the ground and lowers the body, and shots and holes follow it
+(`truck::drop`). Side windows, headlights, blinkers and taillights break at the first shot, the windshield
+at the second. What breaks is found by which faces hang together with the one that was struck; jagged
+pieces stay along its edge, and the rest flies off and lies on the ground. Shots then go through. The
+glass of a side mirror breaks the same way; a shot at its housing, or a second one, knocks the whole
+mirror off its arm (`Hole::fallen`), and it lies on the ground with its glass up. The truck is whole
+again at the next hunt.
+
+Surfaces close behind each other need exact depths. The world's own numbers are too large for that in
+32 bits, so objects are drawn from their places as seen from the eye (`view_near`).
+
 ## Weather
 
 `dh2-game/src/weather.rs` has the original's rules (0x44e300 to 0x451940). Eight of the twelve maps
@@ -295,7 +308,7 @@ in Blender: a `.bin` for each weapon, `cloth.png` (camouflage) and `moves.json` 
 - `--range FOLDER` walks through the shelter of the range and rests every weapon on the sandbags.
 - `--rooms FOLDER` walks through a barn and a cabin in the rain, and shoots out of a window and at a wall.
 - `--places FOLDER` climbs the tower, walks through the farmhouse and the ruin, and rests the weapon there.
-- `--holes FOLDER` shoots at the truck, a tree, the barn and a boulder, and sticks an arrow into a trunk.
+- `--holes FOLDER` shoots at the truck with its tires, windows and lamps, a tree, the barn and a boulder, and sticks an arrow into a trunk.
 - `--weapons FOLDER` pictures every moment of every weapon. `DH2_WEAPON` (0 to 8) picks one.
 
 ## Damaged and missing files

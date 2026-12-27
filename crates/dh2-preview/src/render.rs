@@ -5,6 +5,7 @@ use crate::held;
 use crate::holes::{self, Holes};
 use crate::tracks::{self, Tracks};
 use crate::deer::{self, Drawn};
+use crate::truck::{self, Pane};
 use crate::scene::{Any, Instance, Scene, Vertex, PICTURE, POINTS};
 use dh2_formats::map::SIZE;
 use glam::{Mat4, Vec2, Vec3, Vec4};
@@ -128,6 +129,12 @@ struct Globals {
     mill: Vec4,
     /// x: how high still water stands, y: the first layer of what floats on it, z: 1 if there is any
     water: Vec4,
+    /// How far the body of the truck has come down: its middle, for each unit ahead and to the left.
+    sag: Vec4,
+    /// `view_proj` for places from the eye, which are exact.
+    view_near: Mat4,
+    /// How much air its tires have lost.
+    tires: Vec4,
 }
 
 /// Has to be the same as in the shader.
@@ -399,6 +406,8 @@ pub struct Renderer {
     tracks_layout: wgpu::BindGroupLayout,
     pub tracks: Tracks,
     pub holes: Holes,
+    /// How much air is in the tires of the truck.
+    pub air: [f32; 4],
     /// Their corners and places, and how to draw them.
     hole_buffers: [wgpu::Buffer; 2],
     hole: wgpu::RenderPipeline,
@@ -689,7 +698,7 @@ fn load(device: &wgpu::Device, queue: &wgpu::Queue, layout: &wgpu::BindGroupLayo
     let vertices = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
         label: None,
         contents: bytemuck::cast_slice(&scene.vertices),
-        usage: wgpu::BufferUsages::VERTEX,
+        usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
     });
     let own = |size: usize| {
         device.create_buffer(&wgpu::BufferDescriptor { label: None, size: size as u64, usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_DST, mapped_at_creation: false })
@@ -938,7 +947,7 @@ impl Renderer {
         let mood = Mood::on(&loaded.scene);
         let hole_buffers = [stream((holes::CORNERS * size_of::<holes::Corner>()) as u64), stream((holes::MOST * place) as u64)];
         Renderer {
-            holes: Holes::default(), hole_buffers, hole,
+            holes: Holes::default(), air: [1.0; 4], hole_buffers, hole,
             tracks: Tracks::new(if mood.snow { mood.falling } else { 0.0 }), tracks_layout, globals, data_layout, frame_layout, shadow_group, shadow_layers, ground, grass, tuft, low, flake, rain, thing, flat, sky, last, far, water, wet_rain, far_layout, seen_layout, thing_shadow, flat_shadow, deer, held_pipes, held_model: None, held: None, instances, patch, loaded,
             targets: None, mood, weather: Weather::default(), blown: Default::default(), mill: (Vec2::new(0.6, 0.8), 0.0), original: false, sharp: 1.0, quality, format, clock: None, device, queue,
         }
@@ -960,6 +969,18 @@ impl Renderer {
         self.loaded = load(&self.device, &self.queue, &self.data_layout, &self.tracks_layout, scene);
         self.tracks.clear(if self.mood.snow { self.mood.falling } else { 0.0 });
         self.holes.clear();
+        self.air = [1.0; 4];
+    }
+
+    /// Breaks a window or a lamp of the truck, with the holes that it has.
+    pub fn smash(&mut self, p: &Pane) {
+        p.smash(&mut self.loaded.scene);
+        let ends = p.corners.iter().fold((usize::MAX, 0), |(a, b), c| (a.min(c.0), b.max(c.0)));
+        if let Some(all) = self.loaded.scene.vertices.get(ends.0..=ends.1) {
+            self.queue.write_buffer(&self.loaded.vertices, (ends.0 * size_of::<Vertex>()) as u64, bytemuck::cast_slice(all));
+        }
+        self.holes.all.retain(|h| !p.has(h));
+        self.holes.changed = true;
     }
 
     pub fn quality(&self) -> Quality {
@@ -968,11 +989,11 @@ impl Renderer {
 
     /// The same view, drawn with more or less work.
     pub fn with(self, quality: Quality, model: Option<&deer::Model>) -> Renderer {
-        let Renderer { device, queue, format, loaded, deer, mood, weather, blown, mill, original, held_model, held, mut tracks, mut holes, .. } = self;
+        let Renderer { device, queue, format, loaded, deer, mood, weather, blown, mill, original, held_model, held, mut tracks, mut holes, air, .. } = self;
         tracks.renew();
         holes.changed = true;
         let r = Renderer::made(device, queue, format, model, quality, Ground::Kept(Box::new(loaded), deer));
-        let mut r = Renderer { mood, weather, blown, mill, original, held, tracks, holes, ..r };
+        let mut r = Renderer { mood, weather, blown, mill, original, held, tracks, holes, air, ..r };
         r.hold(held_model.map(|h| h.model));
         r
     }
@@ -1132,6 +1153,9 @@ impl Renderer {
             // Where the wind blows to, and how far the wheel has turned.
             mill: Vec4::new(self.mill.0.y, -self.mill.0.x, self.mill.1, 0.0),
             water: scene.level().map_or(Vec4::new(-1e9, 0.0, 0.0, 0.0), |[z, layer]| Vec4::new(z, layer, 1.0, 0.0)),
+            sag: Vec3::from(truck::sag(self.air)).extend(0.0),
+            view_near: Mat4::perspective_rh(fov, aspect, 3.0, 90000.0) * Mat4::look_to_rh(Vec3::ZERO, fwd, Vec3::Z),
+            tires: Vec4::from(self.air.map(|a| 1.0 - a)),
         };
         if let Some(r) = scene.room(cam.eye.truncate()) {
             let mut n = 0;
@@ -1177,6 +1201,7 @@ impl Renderer {
         g.mode.z = 1.0;
         for i in 0..3 {
             g.view_proj = shadow[i];
+            g.view_near = shadow[i] * Mat4::from_translation(cam.eye);
             self.queue.write_buffer(&self.globals[i + 1].0, 0, bytemuck::bytes_of(&g));
         }
 

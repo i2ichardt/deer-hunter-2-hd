@@ -36,6 +36,9 @@ struct Globals {
     truck: vec4f,    // the middle of the truck, and the cosine and sine of its turn
     mill: vec4f,     // the turn of a vane in the wind, and how far the wheel before it has turned
     water: vec4f,    // how high still water stands, the first layer of what floats on it, and 1 if there is any
+    sag: vec4f,      // how far the truck has come down: its middle, for each unit ahead and to the left
+    view_near: mat4x4f, // `view_proj` for places as seen from the eye
+    tires: vec4f,    // how much air its tires have lost: front left and right, rear left and right
 };
 
 @group(0) @binding(0) var<uniform> g: Globals;
@@ -1223,6 +1226,23 @@ fn sway(at: vec4f, up: f32, seed: f32) -> vec2f {
 }
 @vertex
 fn vs_thing(i: Thing) -> Piece { return placed(i); }
+// A wheel around its own middle, whose tire is flat on the ground by so much. See truck.rs.
+const TIRE: f32 = 5.184;
+const RIM: f32 = 2.95;
+fn flat_tire(p: vec3f, lost: f32) -> vec3f {
+    let r = length(p.xz);
+    var q = p;
+    if (p.z < 0.0 && r > RIM) {
+        // Below the rim there is less room between it and the ground, and the sides bulge out.
+        let room = min(TIRE, (TIRE - 1.9 * lost) * r / -p.z);
+        let part = (r - RIM) / (TIRE - RIM);
+        let much = (TIRE - room) / (TIRE - RIM);
+        let to = RIM + (room - RIM) * part;
+        q = vec3f(p.x * to / r, p.y + sign(p.y) * much * 1.5 * sin(3.1416 * clamp(part, 0.0, 1.0)) * step(0.3, abs(p.y)), p.z * to / r);
+        q.x += sign(p.x) * much * 0.25 * part;
+    }
+    return q - vec3f(0.0, 0.0, 1.9 * lost);
+}
 fn placed(i: Thing) -> Piece {
     var o: Piece;
     var c = cos(i.more.x);
@@ -1241,6 +1261,13 @@ fn placed(i: Thing) -> Piece {
         }
     }
     let turn = mat2x2f(c, s, -s, c);
+    if (i.more.w < -1.5) {
+        let lost = g.tires[u32(-i.more.w - 1.5)];
+        if (lost > 0.0) { p = flat_tire(p, lost); }
+    } else if (i.more.w < -0.5) {
+        let d = i.at.xy + turn * p.xy - g.truck.xy;
+        p.z -= g.sag.x + g.sag.y * dot(d, g.truck.zw) + g.sag.z * dot(d, vec2f(-g.truck.w, g.truck.z));
+    }
     if (i.normal.w != 3.0 && i.normal.w < 999.0) {
         let flutter = select(0.0, 0.0035, i.normal.w > 9.5 || i.normal.w == 6.0) * i.at.w;
         p += vec3f(sway(i.at, i.pos.z, i.more.y), 0.0) + flutter * sin(g.eye.w * 3.0 + i.pos.xyz * 50.0 + i.more.y * 9.0) * 0.6;
@@ -1264,7 +1291,8 @@ fn placed(i: Thing) -> Piece {
         o.near.z += up;
     }
     o.open = i.pos.w;
-    o.clip = g.view_proj * vec4f(o.p, 1.0);
+    // The world's own numbers are so large that surfaces close behind each other would flicker.
+    o.clip = g.view_near * vec4f(o.near, 1.0);
     return o;
 }
 
@@ -1433,6 +1461,35 @@ fn struck(mark: vec4f) -> Struck {
     }
     return o;
 }
+// Where on the picture of its bark a place of a tree looks. The picture is small, so every patch of a
+// foot or two shows another part of it, some of them the other way around, and no two trees are alike.
+struct Bark {
+    here: vec4f, // sides and shift of the patch, and of the one that it goes over into
+    next: vec4f,
+    share: f32,
+    look: f32, // how bright the picture is there
+};
+fn bark_patch(k: f32, seed: f32) -> vec4f {
+    let r = vec3f(hash(vec2f(k, seed * 91.0)), hash(vec2f(k + 37.0, seed * 57.0)), hash(vec2f(k + 71.0, seed * 23.0)));
+    return vec4f(select(-1.0, 1.0, r.x > 0.5), 1.0, r.y, r.z);
+}
+fn bark_parts(p: vec3f, seed: f32) -> Bark {
+    let q = vec3f(p.xy * 0.095, p.z * 0.045) + seed * vec3f(53.0, 31.0, 19.0);
+    let k = (noise3(q) * 0.8 + noise(q.xy * 2.3 + q.zz * vec2f(1.7, -1.3)) * 0.2) * 7.0;
+    return Bark(bark_patch(floor(k), seed), bark_patch(floor(k) + 1.0, seed), fract(k), 0.0);
+}
+// How far the pieces of a broken window reach in from its edge at a place: straight edges and points.
+fn jagged(p: vec3f, size: f32) -> f32 {
+    let d = p.xy - g.truck.xy;
+    return pieces(vec3f(dot(d, g.truck.zw), dot(d, vec2f(-g.truck.w, g.truck.z)), p.z), size);
+}
+fn pieces(p: vec3f, size: f32) -> f32 {
+    let q = p / size;
+    let a = abs(fract(dot(q, vec3f(0.41, 0.33, 0.29))) * 2.0 - 1.0);
+    let b = abs(fract(dot(q, vec3f(0.24, -0.27, -0.53))) * 2.0 - 1.0);
+    let c = abs(fract(dot(q, vec3f(0.11, 0.09, 0.13))) * 2.0 - 1.0);
+    return size * (0.06 + 1.9 * min(a, b) * (0.35 + c));
+}
 fn thing(i: Piece, front: bool, mark: vec4f) -> Covered {
     let bark = i.info.y == 0.0 && i.uv.w > 2.5;
     let layer = i32(select(i.info.x, i.uv.z, bark) + 0.5);
@@ -1450,8 +1507,23 @@ fn thing(i: Piece, front: bool, mark: vec4f) -> Covered {
     // Pictures cost the most here, so only the one that shows is read.
     var t: vec4f;
     var leaf = vec4f(0.0);
+    var parts = Bark(vec4f(1.0, 1.0, 0.0, 0.0), vec4f(0.0), 0.0, 0.0);
     if (card) {
         t = bough(i, flat_n, toward, uv_across, uv_down);
+    } else if (bark && i.uv.w < 4.5 && g.mode.x < 0.5) {
+        parts = bark_parts(i.p, i.info.z);
+        t = textureSampleGrad(pictures, smp, i.uv.xy * parts.here.xy + parts.here.zw, layer, uv_across, uv_down);
+        // Only where two patches meet are both of them read. The higher parts of one reach into the cracks of the next.
+        parts.share = clamp((parts.share - 0.66) / 0.34, 0.0, 1.0);
+
+        parts.look = brightness(t.rgb);
+        if (distance(i.p, g.eye.xyz) > 700.0) { parts.share = 0.0; }
+        if (parts.share > 0.0) {
+            let u = textureSampleGrad(pictures, smp, i.uv.xy * parts.next.xy + parts.next.zw, layer, uv_across, uv_down);
+            parts.share = smoothstep(0.20, 0.80, parts.share + 0.9 * (brightness(u.rgb) - brightness(t.rgb)) * (1.0 - abs(2.0 * parts.share - 1.0)));
+            t = mix(t, u, parts.share);
+            if (parts.share > 0.5) { parts.look = brightness(u.rgb); }
+        }
     } else if (!leaves) {
         t = textureSampleGrad(pictures, smp, i.uv.xy, layer, uv_across, uv_down);
     } else {
@@ -1484,6 +1556,16 @@ fn thing(i: Piece, front: bool, mark: vec4f) -> Covered {
         let drifted = 0.05 + 0.12 * noise(i.p.xy * 0.16);
         a *= smoothstep(drifted * 0.35, drifted, i.uv.w + (noise(i.p.xy * 1.7) - 0.5) * 0.06);
     }
+    let broken = i.info.y == 3.0 && i.uv.z > 15.0;
+    let mirror = broken && i.uv.w > 25.0;
+    var inner = select(-9.0, i.uv.z - 20.0 - jagged(i.p, max(i.uv.w, 0.1)), broken);
+    if (mirror) {
+        // Places on its glass: see `marks` in truck.rs.
+        let q = vec2f(i.uv.w - 30.0, i.uv.z - 22.0);
+        inner = min(1.115 - abs(q.x), 0.695 - abs(q.y)) - pieces(vec3f(3.0, q), 0.55);
+    }
+    let thin = max(fwidth(inner), 0.02);
+    if (pane(i.info) && inner > 0.0) { discard; }
     if (pane(i.info)) {
         // Glass shows more of the sky the flatter one looks at it.
         a = mix(0.25, 0.5, smoothstep(0.55, 0.95, 1.0 - abs(dot(flat_n, v))));
@@ -1727,16 +1809,19 @@ fn thing(i: Piece, front: bool, mark: vec4f) -> Covered {
         // Its bumps, in the light.
         let deep = select(0.32, 0.20, south()) * (1.0 - smoothstep(120.0, 700.0, far));
         if (deep > 0.0) {
-            let h = vec2f(brightness(textureSampleGrad(pictures, smp, i.uv.xy + uv_across, layer, uv_across, uv_down).rgb), brightness(textureSampleGrad(pictures, smp, i.uv.xy + uv_down, layer, uv_across, uv_down).rgb)) - brightness(c);
+            let part = select(parts.here, parts.next, parts.share > 0.5);
+            let q = i.uv.xy * part.xy + part.zw;
+            let across = uv_across * part.xy;
+            let down = uv_down * part.xy;
+            let here = select(brightness(c), parts.look, i.uv.w < 4.5);
+            // Where two patches meet there are no bumps of either.
+            let h = (vec2f(brightness(textureSampleGrad(pictures, smp, q + across, layer, uv_across, uv_down).rgb), brightness(textureSampleGrad(pictures, smp, q + down, layer, uv_across, uv_down).rgb)) - here) * abs(2.0 * parts.share - 1.0);
             let r1 = cross(step_down, n);
             let r2 = cross(n, step_across);
             let whole = dot(step_across, r1);
             n = normalize(abs(whole) * n - sign(whole) * (h.x * r1 + h.y * r2) * deep);
         }
         if (i.uv.w < 3.1) {
-            // Another part of the picture here and there, so that nothing repeats, and little orange.
-            let other = textureSampleGrad(pictures, smp, i.uv.xy * vec2f(1.0, 0.63) + vec2f(0.37, 0.21), layer, uv_across, uv_down).rgb;
-            c = mix(c, other, smoothstep(0.42, 0.58, noise(vec2f(i.uv.x * 1.3 + i.info.z * 31.0, i.uv.y * 0.55))));
             if (south()) {
                 // Plates of grey and red, which fires have blackened near the ground.
                 c = mix(vec3f(brightness(c)), c, 0.45 + 0.40 * fract(i.info.z * 7.0)) * vec3f(0.92, 0.90, 0.88);
@@ -1747,6 +1832,10 @@ fn thing(i: Piece, front: bool, mark: vec4f) -> Covered {
                 c = mix(vec3f(brightness(c)), c, 0.55) * vec3f(0.80, 0.77, 0.72);
             }
         }
+        // Lighter and darker, greyer and browner sides, which a small picture can't have.
+        let wide = vec3f(i.p.xy * 0.06, i.p.z * 0.025) + i.info.z * vec3f(61.0, 17.0, 29.0);
+        let tone = noise3(wide * 1.6);
+        c = mix(vec3f(brightness(c)) * vec3f(1.04, 1.02, 0.96), c, 0.45 + 0.75 * noise(wide.xy * 1.7 + wide.zz * vec2f(1.1, 2.3) + 19.0)) * (0.70 + 0.60 * tone);
         c *= (0.62 + 0.24 * i.info.z) * mix(1.0, mix(0.55, 1.0, smoothstep(0.0, 130.0, above)), smoothstep(400.0, 1800.0, far));
         if (i.uv.w > 3.1 && i.uv.w < 3.4) {
             // Birch: the dark bands and scars that one sees from far.
@@ -1762,8 +1851,11 @@ fn thing(i: Piece, front: bool, mark: vec4f) -> Covered {
             c *= mix(vec3f(0.34, 0.32, 0.30), vec3f(1.0), smoothstep(0.5, 4.5, up)) * mix(0.80, 1.0, smoothstep(9.0, 15.0, up));
         }
         // Moss at the foot of a trunk, and on top of one that lies there.
-        let q = i.p.xy * 0.21 + i.p.zz * vec2f(0.13, -0.17) + i.info.z * 37.0;
-        let clump = noise(q) * 0.6 + noise(q * 3.7) * 0.4;
+        let q = vec3f(i.p.xy * 0.21, i.p.z * 0.12) + i.info.z * vec3f(37.0, 11.0, 53.0);
+        let mossy = lying || above < 20.0 || rainy() || old_firs();
+        var clump = 0.0;
+        if (mossy) { clump = noise3(q) * 0.6 + 0.2; }
+        if (mossy && far < 900.0) { clump += (noise3(q * 3.7) - 0.5) * 0.4; }
         var moss = 0.0;
         if (lying) {
             moss = smoothstep(0.52, 0.68, clump + (normalize(i.n).z - 0.75) * 0.30 + (i.info.z - 0.5) * 0.3) * step(i.uv.w, 4.5) * select(select(1.0, 0.5, south()), 0.0, brush());
@@ -1784,7 +1876,10 @@ fn thing(i: Piece, front: bool, mark: vec4f) -> Covered {
             moss = smoothstep(0.50, 0.64, clump + 0.26 * (1.0 - smoothstep(10.0, 160.0, above)) - 0.15 + select(0.0, 0.16, up > 0.1 || up < -0.1)) * select(1.0, 0.6, lying);
             c *= vec3f(1.14, 1.0, 0.88);
         } else if (hardwoods()) { moss *= 0.4; }
-        c = mix(c, select(vec3f(0.062, 0.076, 0.022), vec3f(0.082, 0.094, 0.026), old_firs() || rainy()) * (0.35 + 1.1 * noise(i.p.xy * 2.3 + i.p.z * 1.7)), moss * 0.85);
+        if (moss > 0.004) {
+        let fine = select(0.5, noise3(i.p * vec3f(2.1, 2.1, 1.5)), far < 500.0);
+        c = mix(c, select(vec3f(0.062, 0.076, 0.022), vec3f(0.082, 0.094, 0.026), old_firs() || rainy()) * (0.35 + 0.7 * fine + 0.4 * noise3(i.p * 0.55 + i.info.z * 40.0)), moss * 0.85);
+        }
         open *= mix(0.45, 1.0, smoothstep(0.0, select(14.0, 5.0, lying), above));
     } else if (i.info.y == 0.0 && i.uv.w > 0.5) {
         let around = atan2(i.n.y, i.n.x);
@@ -1850,7 +1945,40 @@ fn thing(i: Piece, front: bool, mark: vec4f) -> Covered {
         c *= mix(1.0, 0.74, g.weather.y);
         shine += 0.05 * g.weather.y;
     }
-    if (mark.z > 7.5) {
+    if (broken) {
+        if (inner > 0.0) {
+            // Into the lamp: a dull bowl, dark towards the edge.
+            c = vec3f(0.17, 0.17, 0.165) * (0.45 + 0.9 * noise(i.p.xy * 1.3 + i.p.z * 1.7)) * smoothstep(-0.1, 0.5, inner);
+            gloss = 0.35;
+            open *= 0.55;
+            if (mirror) {
+                // Behind a mirror there is only a black plate.
+                c = vec3f(0.012, 0.012, 0.013);
+                gloss = 0.1;
+                shine = 0.02;
+            }
+        } else {
+            // The edge of the glass is bright where it broke.
+            let bright = smoothstep(-0.05 - thin, 0.0, inner);
+            c = mix(c, c * 1.6 + vec3f(0.18, 0.21, 0.20), bright);
+            if (pane(i.info)) {
+                // Full of small cracks, it is no longer clear.
+                c = mix(c, vec3f(0.36, 0.42, 0.41), 0.55);
+                a = max(a, max(0.42, 0.85 * bright));
+            }
+        }
+    }
+    if (mark.z > 8.5) {
+        // Pieces of glass on their way or on the ground: some of them catch the light.
+        c = mix(vec3f(0.30, 0.37, 0.36), t.rgb * 1.5, mark.x) * (0.6 + 0.9 * mark.y);
+        n = normalize(i.n);
+        if (dot(n, v) < 0.0) { n = -n; }
+        n = normalize(n + 0.5 * vec3f(hash(vec2f(mark.y, 1.0)) - 0.5, hash(vec2f(mark.y, 2.0)) - 0.5, 0.0));
+        gloss = 0.75;
+        shine = 0.25;
+        open = 1.0;
+        a = 1.0;
+    } else if (mark.z > 7.5) {
         // An arrow: its shaft, the vane that is up, the others and the nock.
         c = select(select(select(vec3f(0.95, 0.30, 0.03), vec3f(0.72, 0.72, 0.66), mark.x < 2.5), vec3f(0.95, 0.25, 0.02), mark.x < 1.5), vec3f(0.055, 0.06, 0.055), mark.x < 0.5);
         n = normalize(i.n);

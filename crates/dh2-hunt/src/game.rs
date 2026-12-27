@@ -81,8 +81,8 @@ const RESULT: [i32; 2] = [70, 51];
 const TURNING: f32 = 1150.0;
 /// 60 pictures a second, with some room.
 const FAST: f32 = 14.0;
-/// For how long the new version fades in at the start.
-const FADES: f32 = 1.6;
+/// For how long the first picture of the new version fades into the menu.
+const FADES: f32 = 0.9;
 
 const GOLD: Color = [0.98, 0.78, 0.42, 1.0];
 const PALE: Color = [0.93, 0.92, 0.88, 1.0];
@@ -166,7 +166,7 @@ pub struct Game {
     smoke: Vec<crate::art::Frame>,
     clock: f32,
     /// What shows when the program starts, and for how much longer.
-    title: Option<(Option<Image>, f32)>,
+    title: Option<(Image, f32)>,
     /// The time the menu was told last.
     ticked: u32,
     /// What is held down.
@@ -222,7 +222,7 @@ pub struct Game {
     pub busy: Option<String>,
 }
 
-fn rgba(p: &Picture) -> Vec<u8> {
+pub fn rgba(p: &Picture) -> Vec<u8> {
     let cover = |i: usize, c: [u8; 3]| match &p.alpha {
         Some(a) => a[i],
         None if c == TRANSPARENT => 0,
@@ -272,6 +272,10 @@ impl Game {
         }
         let count = hunters.list.len();
         let mut menu = Menu::new(assets::read_screens(dir)?, locations, hunters, 0);
+        if pack::is_new(dir) {
+            // The original waits ten seconds for a click, which looks as if nothing goes on.
+            menu.scrolls_after = 300;
+        }
         let settings = Settings::beside(save);
         menu.settings = settings.rows();
         (menu.keys, menu.help) = (settings.keys.rows(), settings.keys.help());
@@ -364,12 +368,14 @@ impl Game {
     }
 
     /// Begins as the program does: the original with its picture and its sound for two seconds
-    /// (0x403b40), the new version by fading in.
-    pub fn open(&mut self) {
+    /// (0x403b40), the new version with its own picture, which fades into the menu.
+    pub fn open(&mut self, splash: &crate::splash::Splash) {
         if pack::is_new(&self.dir) {
-            self.title = Some((None, FADES));
+            // What the window has shown while the game was loading goes on, and fades into the menu.
+            let picture = self.overlay.image(splash.size.0, splash.size.1, &splash.pixels);
+            self.title = Some((picture, splash.left() + FADES));
         } else if let Some(p) = std::fs::read(self.dir.join("splash.bmp")).ok().and_then(|d| Picture::read(&d).ok()) {
-            self.title = Some((Some(self.overlay.image(p.size()[0] as u32, p.size()[1] as u32, &rgba(&p))), 2.0));
+            self.title = Some((self.overlay.image(p.size()[0] as u32, p.size()[1] as u32, &rgba(&p)), 2.0));
             self.ears.once(&self.dir.join("splash.wav"));
         }
     }
@@ -384,15 +390,13 @@ impl Game {
             return Ok(false);
         }
         let ([w, h], (at, k)) = (self.size.into(), self.frame());
-        match picture {
-            Some(i) => {
-                self.overlay.fill([0.0, 0.0, w, h], [0.0, 0.0, 0.0, 1.0]);
-                self.overlay.plain(i, [at.x, at.y, at.x + 640.0 * k, at.y + 480.0 * k], WHITE, 0.0);
-            }
-            None => {
-                self.draw_screen(false)?;
-                self.overlay.fill([0.0, 0.0, w, h], [0.0, 0.0, 0.0, (left / FADES).powi(2)]);
-            }
+        if pack::is_new(&self.dir) {
+            self.draw_screen(false)?;
+            let k = (left / FADES).min(1.0);
+            self.overlay.plain(picture, [0.0, 0.0, w, h], [1.0, 1.0, 1.0, k * k * (3.0 - 2.0 * k)], 0.0);
+        } else {
+            self.overlay.fill([0.0, 0.0, w, h], [0.0, 0.0, 0.0, 1.0]);
+            self.overlay.plain(picture, [at.x, at.y, at.x + 640.0 * k, at.y + 480.0 * k], WHITE, 0.0);
         }
         self.overlay.draw(out, size, true);
         Ok(true)
@@ -465,7 +469,7 @@ impl Game {
             Input::At(x, y) => self.pointer = Some(Vec2::new(x, y)),
             _ => (),
         }
-        if pressed(i).is_some() && self.title.take().is_some_and(|t| t.0.is_some()) {
+        if pressed(i).is_some() && self.title.take().is_some() {
             return;
         }
         if let Some(row) = self.asking {
@@ -1319,6 +1323,9 @@ impl Game {
         if std::mem::take(&mut h.pulled) {
             r.holes.pull();
         }
+        r.air = h.tires;
+        std::mem::take(&mut h.smashed).iter().for_each(|p| r.smash(p));
+        r.holes.fly(dt.min(0.1));
         std::mem::take(&mut h.holes).into_iter().for_each(|p| r.holes.add(p));
         self.noises.append(&mut h.noises);
         if h.tagged.is_some() {
@@ -2000,6 +2007,16 @@ fn compass(o: &mut Overlay, h: &Hunt, view: &dh2_preview::render::Camera, s: Vec
             o.text(name, x, y, if i % 6 == 0 { 26.0 } else { 19.0 } * unit, if i == 0 { GOLD } else { PALE }, Align::Middle);
         } else {
             o.fill([x - unit, y - 5.0 * unit, x + unit, y + 5.0 * unit], [1.0, 1.0, 1.0, 0.5]);
+        }
+    }
+    let mut taken: Vec<f32> = Vec::new();
+    for (name, to, far) in h.bearings(view) {
+        let x = x + (to / 65.0).clamp(-1.0, 1.0) * half;
+        o.fill([x - 1.5 * unit, y + 12.0 * unit, x + 1.5 * unit, y + 24.0 * unit], GREEN);
+        // The nearest ones first, where there is no room for all.
+        if taken.iter().all(|t| (t - x).abs() > 92.0 * unit) {
+            o.text(&format!("{name} {far:.0} ft"), x, y + 38.0 * unit, 18.0 * unit, GREEN, Align::Middle);
+            taken.push(x);
         }
     }
     let Some(herd) = &h.herd else { return };

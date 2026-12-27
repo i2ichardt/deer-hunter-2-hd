@@ -41,13 +41,14 @@ All taken in the game, on High. Those without a rifle were taken without the dis
 | | |
 |---|---|
 | ![texas windmill](images/screens/texas-windmill.jpg) | ![texas deer](images/screens/texas-deer.jpg) |
+| ![texas draw](images/screens/texas-draw.jpg) | |
 
 ## Oregon
 
 | | |
 |---|---|
 | ![oregon river](images/screens/oregon-river.jpg) | ![oregon trestle](images/screens/oregon-trestle.jpg) |
-| ![oregon deer](images/screens/oregon-deer.jpg) | |
+| ![oregon deer](images/screens/oregon-deer.jpg) | ![oregon ravine](images/screens/oregon-ravine.jpg) |
 
 ## Around the hunt
 
@@ -57,4 +58,5 @@ All taken in the game, on High. Those without a rifle were taken without the dis
 | ![lodge](images/screens/lodge.jpg) | ![location](images/screens/location.jpg) |
 | ![controls](images/screens/controls.jpg) | ![map](images/screens/map.jpg) |
 | ![scope](images/screens/scope.jpg) | ![range](images/screens/range.jpg) |
-| ![trophies](images/screens/trophies.jpg) | |
+| ![trophies](images/screens/trophies.jpg) | ![marks on the compass](images/screens/marks.jpg) |
+| ![the picture at the start](images/screens/splash.jpg) | ![the truck, shot up](images/screens/truck.jpg) |

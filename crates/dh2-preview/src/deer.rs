@@ -627,10 +627,12 @@ impl Herd {
             self.world.tick(STEP_MS, 1.0);
             self.keep_out(&goals);
             for ((w, b), d) in self.wedged.iter_mut().zip(&self.bodies).zip(&self.world.deer) {
-                let held = matches!(b.clip, WALK | RUN) && b.before.distance(flat(d.position)) < 0.06;
+                // Between two trunks it may still tremble, but far less than it wants to go. Who runs waits less.
+                let held = matches!(b.clip, WALK | RUN) && b.before.distance(flat(d.position)) < (flat(d.step).length() * 0.15).max(0.06);
+                let long = if b.clip == RUN { 250 } else { 500 };
                 *w = match *w {
                     w if w < 0 => w + STEP_MS,
-                    w if w > 500 => -1500,
+                    w if w > long => -1500,
                     w if held => w + STEP_MS,
                     _ => 0,
                 };

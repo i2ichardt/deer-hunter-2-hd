@@ -95,6 +95,11 @@ All areas have woods as dense as real ones (`thick()` in `maps.py`; `michigan()`
   finished picture of everything else: it follows the reflection through that picture (`mirror`, 10 to 32 steps), darkens what
   is below like tea, and lays duckweed, needles and mist on it. `fs_far` finds out before how far everything is, and
   how much of each pixel is water, so that edges stay smooth. Maps without water skip all of it.
+- `Land.carve()` in `maps.py` shapes the land of every state but Washington (Georgia, Michigan and Pennsylvania keep about two thirds of their older hills below it): it rises while rain wears it down, so
+  that ridges, draws and gullies lead to the creek, the river or the swamp. `RELIEF` says how steep and how fine that is
+  for each map. It has dice of its own: trails, buildings and the edges of the water stay where they are.
+- Every patch of bark shows another part of its picture (`bark_parts()` in `shader.wgsl`), and thick wood has a coarser
+  pattern (`coarse()` in `grown.rs`). Pieces of a limb go on from each other without a seam (`Joint`).
 - `shack()` in `maps.py` shapes the bank and the bed below the fishing shack at Cypress Bend.
 - `SPOTS` in `maps.py` keeps a level place beside a trail for a building, whose open front looks to the trail:
   the ruined cabin at Whitepine Lake, the fire tower at Longleaf Tract, the farmhouse at Cane Hollow and the

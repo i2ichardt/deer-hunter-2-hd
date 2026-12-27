@@ -35,7 +35,7 @@ nothing else.
 
 | Screen | What it does |
 |---|---|
-| Main menu | The picture is 1280 wide. After 10 seconds, or a click or key, it scrolls to the right 3 pixels at a time; another click goes to the end. 1000 Choose Hunter, 1001 help, 1003 credits, 1004 quit |
+| Main menu | The picture is 1280 wide. After 10 seconds (in the new version at once), or a click or key, it scrolls to the right 3 pixels at a time; another click goes to the end. 1000 Choose Hunter, 1001 help, 1003 credits, 1004 quit |
 | Choose Hunter | 2000 new, 2001 delete, 2002 trophies, 2003 back, 2004 lodge, 2005 next, 2006 previous. New ones go first in the list; two can't have the same name |
 | Trophy room | 3000 delete, 3001 back, 3002 print, 3003 next, 3004 previous; 17 is the animal's picture. Texts of 29 letters or more get two lines and move the rest down by 20 (0x44c7f0) |
 | Hunting lodge | 4000 range, 4001 weapon, 4002 location, 4003 equipment, 4004 main menu, 4005 hunt, or Choose Location if there is no map yet |
