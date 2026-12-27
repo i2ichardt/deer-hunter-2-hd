@@ -516,7 +516,7 @@ checksum = "f27ae1dd37df86211c42e150270f82743308803d90a6f6e6651cd730d5e1732f"
 
 [[package]]
 name = "dh2-ddraw"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "dh2-render",
  "windows-link 0.2.1",
@@ -525,11 +525,11 @@ dependencies = [
 
 [[package]]
 name = "dh2-extract"
-version = "2.1.0"
+version = "2.1.1"
 
 [[package]]
 name = "dh2-formats"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "png",
  "serde",
@@ -538,14 +538,14 @@ dependencies = [
 
 [[package]]
 name = "dh2-game"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "dh2-formats",
 ]
 
 [[package]]
 name = "dh2-hunt"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "bytemuck",
  "dh2-formats",
@@ -568,7 +568,7 @@ dependencies = [
 
 [[package]]
 name = "dh2-menu"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "dh2-formats",
  "dh2-sound",
@@ -578,7 +578,7 @@ dependencies = [
 
 [[package]]
 name = "dh2-preview"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "bytemuck",
  "dh2-formats",
@@ -594,11 +594,11 @@ dependencies = [
 
 [[package]]
 name = "dh2-render"
-version = "2.1.0"
+version = "2.1.1"
 
 [[package]]
 name = "dh2-sound"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "dh2-formats",
  "windows-sys 0.61.2",

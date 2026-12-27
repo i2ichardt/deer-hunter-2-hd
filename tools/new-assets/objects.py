@@ -56,7 +56,11 @@ def convert(raw, folder, name, to=None):
     """`to`: another name in the game."""
     m = np.load(raw / f"{name}.npz")
     name = to or name
-    v, t, uv = m["v"], m["t"], m["uv"].copy()
+    v, t, uv = m["v"].copy(), m["t"], m["uv"].copy()
+    if name == "BarnInside":
+        # The top bales under the eaves stay below the roof.
+        out = np.abs(v[:, 0]) > 12.5
+        v[out, 2] = np.minimum(v[out, 2], 17.58 - 1.22 * (np.abs(v[out, 0]) - 12.5))
     assert len(v) < 65536, name
     uv[..., 1] = 1 - uv[..., 1]
     d2m(folder / f"objects/{name}.d2m", v, t, uv, *((m["fine"], m["kind"]) if "fine" in m else ()))
@@ -239,6 +243,7 @@ def make(folder):
     if os.environ.get("ONLY") == "Pale":
         return pale(folder)
     only = os.environ.get("ONLY", "").split()
+    (folder / "objects").mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as raw:
         rest = [n for n in only if n != "Truck" and n not in PLACES]
         made = blender("objects_blender.py", raw, *rest) if rest or not only else []

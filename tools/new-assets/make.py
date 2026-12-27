@@ -24,6 +24,7 @@ CLIPS = [1, 8, 10, 0, 2, 1, 3, 3, 6, 0, 0, 2, 1, 1, 0]
 
 def main():
     wanted = sys.argv[1:] or ["ground", "cards", "plants", "objects", "maps", "smoke", "tracks", "animals"]
+    FOLDER.mkdir(parents=True, exist_ok=True)
     world = FOLDER / "world.json"
     all_ = json.loads(world.read_text()) if world.exists() else {"textures": {}, "models": {}, "animals": {}, "clips": {}}
     for name in wanted:
